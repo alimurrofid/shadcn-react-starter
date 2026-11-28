@@ -56,7 +56,6 @@
     "home": "Home",
     "skipToContent": "Skip to Main Content",
     "openMenu": "Open menu",
-    "toggleSidebar": "Toggle sidebar",
     "searchCommand": "Search",
     "commandPlaceholder": "Type a command or search...",
     "commandEmpty": "No results found.",
@@ -68,7 +67,6 @@
   },
   "userMenu": {
     "profile": "Profile",
-    "settings": "Settings",
     "signOut": "Sign out",
     "confirmSignOutTitle": "Sign out",
     "confirmSignOutDesc": "Are you sure you want to sign out of this session?",
@@ -82,8 +80,6 @@
   },
   "theme": {
     "settings": "Theme Settings",
-    "title": "Customize Appearance",
-    "customColor": "Accent Color",
     "colorPreset": "Color Preset",
     "radius": "Border Radius",
     "mode": "Color Mode",

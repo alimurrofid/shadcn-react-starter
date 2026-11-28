@@ -4,14 +4,12 @@ import { useSidebarNavigation } from '@/hooks/use-sidebar-navigation'
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarHeader,
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar'
 import { AppTitle } from './app-title'
 import { NavGroup } from './nav-group'
-import { NavUser } from './nav-user'
 
 export function AppSidebar() {
   const variant = useSidebarConfigStore((state) => state.variant)
@@ -62,9 +60,6 @@ export function AppSidebar() {
           onExitSubmenu={exitSubmenu}
         />
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )

@@ -7,10 +7,8 @@ import { SearchProvider } from '@/context/search-provider'
 import { useSystemThemeObserver } from '@/hooks/use-system-theme'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { ConfigDrawer } from '@/components/config-drawer'
-import { ThemePopover } from '@/components/custom-theme/theme-popover'
 import { LanguageChange } from '@/components/language-change'
 import { AppSidebar } from '@/components/layout/app-sidebar'
-import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Header } from '@/components/layout/header'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
@@ -45,12 +43,10 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
           )}
         >
           <Header fixed>
-            <Breadcrumbs />
-            <div className='ml-auto flex items-center gap-2'>
-              <Search />
+            <Search />
+            <div className='ml-auto flex shrink-0 items-center gap-2'>
               <LanguageChange />
               <ThemeSwitch />
-              <ThemePopover />
               <ConfigDrawer />
               <ProfileDropdown />
             </div>

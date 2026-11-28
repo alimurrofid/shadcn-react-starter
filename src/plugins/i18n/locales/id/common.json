@@ -56,7 +56,6 @@
     "home": "Beranda",
     "skipToContent": "Lewati ke Konten Utama",
     "openMenu": "Buka menu",
-    "toggleSidebar": "Ubah ukuran sidebar",
     "searchCommand": "Cari",
     "commandPlaceholder": "Ketik perintah atau cari...",
     "commandEmpty": "Tidak ada hasil ditemukan.",
@@ -68,7 +67,6 @@
   },
   "userMenu": {
     "profile": "Profil",
-    "settings": "Pengaturan",
     "signOut": "Keluar",
     "confirmSignOutTitle": "Keluar dari aplikasi",
     "confirmSignOutDesc": "Apakah Anda yakin ingin keluar dari sesi ini?",
@@ -82,8 +80,6 @@
   },
   "theme": {
     "settings": "Pengaturan Tampilan",
-    "title": "Kustomisasi Tema",
-    "customColor": "Warna Tema",
     "colorPreset": "Preset Warna",
     "radius": "Radius Sudut",
     "mode": "Mode Warna",

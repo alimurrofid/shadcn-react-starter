@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
-import { Menu, X } from 'lucide-react'
 import { Logo } from '@/assets/logo'
-import { cn } from '@/lib/utils'
 import { HOME_PATH } from '@/constants/app'
 import {
   SidebarMenu,
@@ -10,7 +8,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar'
-import { Button } from '../ui/button'
 
 export function AppTitle() {
   const { t } = useTranslation('common')
@@ -40,39 +37,9 @@ export function AppTitle() {
                 </span>
               </div>
             </Link>
-            <ToggleSidebar />
           </div>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>
-  )
-}
-
-function ToggleSidebar({
-  className,
-  onClick,
-  ...props
-}: React.ComponentProps<typeof Button>) {
-  const { t } = useTranslation('common')
-  const { toggleSidebar } = useSidebar()
-
-  return (
-    <Button
-      data-sidebar='trigger'
-      data-slot='sidebar-trigger'
-      variant='ghost'
-      size='icon'
-      className={cn('aspect-square size-8 max-md:scale-125', className)}
-      aria-label={t('nav.toggleSidebar')}
-      onClick={(event) => {
-        onClick?.(event)
-        toggleSidebar()
-      }}
-      {...props}
-    >
-      <X className='md:hidden' />
-      <Menu className='max-md:hidden' />
-      <span className='sr-only'>{t('nav.toggleSidebar')}</span>
-    </Button>
   )
 }

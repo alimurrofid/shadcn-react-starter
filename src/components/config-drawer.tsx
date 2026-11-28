@@ -17,13 +17,18 @@ import {
   DEFAULT_SIDEBAR_VARIANT,
   useSidebarConfigStore,
 } from '@/stores/sidebar-config-store'
-import { DEFAULT_THEME_PRESET, useThemeStore } from '@/stores/theme-store'
+import {
+  DEFAULT_THEME_PRESET,
+  DEFAULT_THEME_RADIUS,
+  useThemeStore,
+} from '@/stores/theme-store'
 import { cn } from '@/lib/utils'
 import { DEFAULT_COLOR_MODE } from '@/constants/app'
 import {
   COLOR_MODES,
   MENU_MODES,
   type MenuMode,
+  RADIUS_OPTIONS,
   SIDEBAR_VARIANTS,
   type SidebarCollapsible,
   THEME_PRESETS,
@@ -77,6 +82,7 @@ export function ConfigDrawer() {
         <div className='space-y-6 overflow-y-auto px-4'>
           <ThemeModeConfig />
           <PresetColorConfig />
+          <RadiusConfig />
           <SidebarConfig />
           <LayoutConfig />
           <MenuModeConfig />
@@ -242,6 +248,37 @@ function PresetColorConfig() {
               style={{ backgroundColor: preset.swatch }}
             />
             <span className='truncate'>{preset.label}</span>
+          </Button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function RadiusConfig() {
+  const { t } = useTranslation('common')
+  const radius = useThemeStore((state) => state.radius)
+  const setRadius = useThemeStore((state) => state.setRadius)
+
+  return (
+    <div>
+      <SectionTitle
+        title={t('theme.radius')}
+        showReset={radius !== DEFAULT_THEME_RADIUS}
+        onReset={() => setRadius(DEFAULT_THEME_RADIUS)}
+      />
+      <div className='grid grid-cols-6 gap-1.5'>
+        {RADIUS_OPTIONS.map((value) => (
+          <Button
+            key={value}
+            type='button'
+            size='sm'
+            variant={radius === value ? 'default' : 'outline'}
+            className='h-7 px-0 text-xs'
+            aria-pressed={radius === value}
+            onClick={() => setRadius(value)}
+          >
+            {value}
           </Button>
         ))}
       </div>

@@ -11,7 +11,7 @@ import {
 import { applyThemeToDocument } from '@/hooks/use-system-theme'
 
 export const DEFAULT_THEME_PRESET: ThemePreset = 'default'
-const DEFAULT_THEME_RADIUS: ThemeRadius = 0.625
+export const DEFAULT_THEME_RADIUS: ThemeRadius = 0.625
 
 interface ThemeStoreState {
   theme: ThemePreset

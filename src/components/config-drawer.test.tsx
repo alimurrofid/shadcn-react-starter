@@ -50,6 +50,12 @@ describe('ConfigDrawer', () => {
     await userEvent.click(page.getByRole('button', { name: 'Blue' }))
     expect(document.documentElement.classList.contains('theme-blue')).toBe(true)
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toContain('blue')
+
+    await userEvent.click(page.getByRole('button', { name: '0.25' }))
+    expect(useThemeStore.getState().radius).toBe(0.25)
+    expect(document.documentElement.style.getPropertyValue('--radius')).toBe(
+      '0.25rem'
+    )
   })
 
   it('updates sidebar variant and menu mode and resets defaults', async () => {
@@ -62,6 +68,9 @@ describe('ConfigDrawer', () => {
     await userEvent.click(page.getByRole('radio', { name: 'Select floating' }))
     expect(useSidebarConfigStore.getState().variant).toBe('floating')
 
+    await userEvent.click(page.getByRole('button', { name: '0.75' }))
+    expect(useThemeStore.getState().radius).toBe(0.75)
+
     await userEvent.click(page.getByRole('button', { name: 'Bertingkat' }))
     expect(useSidebarConfigStore.getState().menuMode).toBe('vercel')
     expect(window.localStorage.getItem(SIDEBAR_STORAGE_KEY)).toContain('vercel')
@@ -70,6 +79,7 @@ describe('ConfigDrawer', () => {
       page.getByRole('button', { name: 'Reset Pengaturan' })
     )
     expect(useThemeStore.getState().theme).toBe('default')
+    expect(useThemeStore.getState().radius).toBe(0.625)
     expect(useSidebarConfigStore.getState().menuMode).toBe('collapsible')
     expect(useSidebarConfigStore.getState().variant).toBe('inset')
   })

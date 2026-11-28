@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Main } from '@/components/layout/main'
 import { SettingsLoadErrorCard } from '../components/settings-states'
 import { UserForm } from './components/user-form'
@@ -65,62 +66,67 @@ function UserEditPage({ rawId }: { rawId: string }) {
 
   return (
     <Main>
-      {isValidUserId && isPending ? (
-        <Card className='w-full'>
-          <CardHeader>
-            <Skeleton className='h-6 w-40' />
-            <Skeleton className='h-4 w-64' />
-          </CardHeader>
-          <CardContent className='grid gap-4 md:grid-cols-2'>
-            {Array.from({ length: 4 }, (_, index) => (
-              <Skeleton key={index} className='h-10 w-full' />
-            ))}
-          </CardContent>
-        </Card>
-      ) : !isValidUserId || isError ? (
-        <SettingsLoadErrorCard
-          title={t('settings:users.detailErrorTitle')}
-          description={
-            isValidUserId
-              ? getErrorMessage(error, t('settings:users.detailError'))
-              : t('settings:users.invalidId')
-          }
-          isFetching={isFetching}
-          onRetry={isValidUserId ? () => void refetch() : undefined}
-          extraAction={
-            <Button type='button' variant='outline' onClick={goBack}>
-              {t('common:actions.back')}
-            </Button>
-          }
-        />
-      ) : user ? (
-        <Card className='w-full'>
-          <CardHeader className='flex flex-row items-center gap-4 space-y-0'>
-            <Button
-              type='button'
-              variant='outline'
-              size='icon'
-              className='size-9 shrink-0'
-              aria-label={t('settings:users.backToList')}
-              onClick={goBack}
-            >
-              <ArrowLeft className='size-4' />
-            </Button>
-            <div className='space-y-1'>
-              <CardTitle>{t('settings:users.editTitle')}</CardTitle>
-              <CardDescription>{t('settings:users.editDesc')}</CardDescription>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <UserForm
-              mode='edit'
-              user={user}
-              onSaved={handleSaved}
-              onCancel={goBack}
-            />
-          </CardContent>
-        </Card>
-      ) : null}
+      <div className='space-y-4'>
+        <Breadcrumbs />
+        {isValidUserId && isPending ? (
+          <Card className='w-full'>
+            <CardHeader>
+              <Skeleton className='h-6 w-40' />
+              <Skeleton className='h-4 w-64' />
+            </CardHeader>
+            <CardContent className='grid gap-4 md:grid-cols-2'>
+              {Array.from({ length: 4 }, (_, index) => (
+                <Skeleton key={index} className='h-10 w-full' />
+              ))}
+            </CardContent>
+          </Card>
+        ) : !isValidUserId || isError ? (
+          <SettingsLoadErrorCard
+            title={t('settings:users.detailErrorTitle')}
+            description={
+              isValidUserId
+                ? getErrorMessage(error, t('settings:users.detailError'))
+                : t('settings:users.invalidId')
+            }
+            isFetching={isFetching}
+            onRetry={isValidUserId ? () => void refetch() : undefined}
+            extraAction={
+              <Button type='button' variant='outline' onClick={goBack}>
+                {t('common:actions.back')}
+              </Button>
+            }
+          />
+        ) : user ? (
+          <Card className='w-full'>
+            <CardHeader className='flex flex-row items-center gap-4 space-y-0'>
+              <Button
+                type='button'
+                variant='outline'
+                size='icon'
+                className='size-9 shrink-0'
+                aria-label={t('settings:users.backToList')}
+                onClick={goBack}
+              >
+                <ArrowLeft className='size-4' />
+              </Button>
+              <div className='space-y-1'>
+                <CardTitle>{t('settings:users.editTitle')}</CardTitle>
+                <CardDescription>
+                  {t('settings:users.editDesc')}
+                </CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <UserForm
+                mode='edit'
+                user={user}
+                onSaved={handleSaved}
+                onCancel={goBack}
+              />
+            </CardContent>
+          </Card>
+        ) : null}
+      </div>
     </Main>
   )
 }
