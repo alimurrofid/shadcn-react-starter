@@ -1,7 +1,7 @@
 import { type SVGProps } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Root as Radio, Item } from '@radix-ui/react-radio-group'
 import { CircleCheck, RotateCcw, Settings } from 'lucide-react'
-import { IconDir } from '@/assets/custom/icon-dir'
 import { IconLayoutCompact } from '@/assets/custom/icon-layout-compact'
 import { IconLayoutDefault } from '@/assets/custom/icon-layout-default'
 import { IconLayoutFull } from '@/assets/custom/icon-layout-full'
@@ -11,10 +11,23 @@ import { IconSidebarSidebar } from '@/assets/custom/icon-sidebar-sidebar'
 import { IconThemeDark } from '@/assets/custom/icon-theme-dark'
 import { IconThemeLight } from '@/assets/custom/icon-theme-light'
 import { IconThemeSystem } from '@/assets/custom/icon-theme-system'
+import {
+  DEFAULT_MENU_MODE,
+  DEFAULT_SIDEBAR_COLLAPSIBLE,
+  DEFAULT_SIDEBAR_VARIANT,
+  useSidebarConfigStore,
+} from '@/stores/sidebar-config-store'
+import { DEFAULT_THEME_PRESET, useThemeStore } from '@/stores/theme-store'
 import { cn } from '@/lib/utils'
-import { useDirection } from '@/context/direction-provider'
-import { type Collapsible, useLayout } from '@/context/layout-provider'
-import { useTheme } from '@/context/theme-provider'
+import { DEFAULT_COLOR_MODE } from '@/constants/app'
+import {
+  COLOR_MODES,
+  MENU_MODES,
+  type MenuMode,
+  SIDEBAR_VARIANTS,
+  type SidebarCollapsible,
+  THEME_PRESETS,
+} from '@/constants/themes'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -25,19 +38,20 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
-import { useSidebar } from './ui/sidebar'
+import { useSidebar } from '@/components/ui/sidebar'
 
 export function ConfigDrawer() {
+  const { t } = useTranslation('common')
   const { setOpen } = useSidebar()
-  const { resetDir } = useDirection()
-  const { resetTheme } = useTheme()
-  const { resetLayout } = useLayout()
+  const resetTheme = useThemeStore((state) => state.resetTheme)
+  const resetSidebarConfig = useSidebarConfigStore(
+    (state) => state.resetSidebarConfig
+  )
 
   const handleReset = () => {
     setOpen(true)
-    resetDir()
     resetTheme()
-    resetLayout()
+    resetSidebarConfig()
   }
 
   return (
@@ -46,32 +60,34 @@ export function ConfigDrawer() {
         <Button
           size='icon'
           variant='ghost'
-          aria-label='Open theme settings'
+          aria-label={t('theme.settings')}
+          aria-describedby='config-drawer-description'
           className='rounded-full'
         >
           <Settings aria-hidden='true' />
         </Button>
       </SheetTrigger>
       <SheetContent className='flex flex-col'>
-        <SheetHeader className='pb-0 text-start'>
-          <SheetTitle>Theme Settings</SheetTitle>
-          <SheetDescription>
-            Adjust the appearance and layout to suit your preferences.
+        <SheetHeader className='pb-0 text-left'>
+          <SheetTitle>{t('theme.settings')}</SheetTitle>
+          <SheetDescription id='config-drawer-description'>
+            {t('theme.resetDesc')}
           </SheetDescription>
         </SheetHeader>
         <div className='space-y-6 overflow-y-auto px-4'>
-          <ThemeConfig />
+          <ThemeModeConfig />
+          <PresetColorConfig />
           <SidebarConfig />
           <LayoutConfig />
-          <DirConfig />
+          <MenuModeConfig />
         </div>
         <SheetFooter className='gap-2'>
           <Button
             variant='destructive'
             onClick={handleReset}
-            aria-label='Reset all settings to default values'
+            aria-label={t('theme.reset')}
           >
-            Reset
+            {t('actions.reset')}
           </Button>
         </SheetFooter>
       </SheetContent>
@@ -83,14 +99,11 @@ function SectionTitle({
   title,
   showReset = false,
   onReset,
-  resetAriaLabel,
   className,
 }: {
   title: string
   showReset?: boolean
   onReset?: () => void
-  /** Shown on the small per-section reset (RotateCcw) for accessibility and tests. */
-  resetAriaLabel?: string
   className?: string
 }) {
   return (
@@ -103,12 +116,10 @@ function SectionTitle({
       {title}
       {showReset && onReset && (
         <Button
-          type='button'
           size='icon'
           variant='secondary'
           className='size-4 rounded-full'
           onClick={onReset}
-          aria-label={resetAriaLabel}
         >
           <RotateCcw className='size-3' />
         </Button>
@@ -142,8 +153,7 @@ function RadioGroupItem({
           'group-focus-visible:ring-2'
         )}
         role='img'
-        aria-hidden='false'
-        aria-label={`${item.label} option preview`}
+        aria-hidden='true'
       >
         <CircleCheck
           className={cn(
@@ -151,7 +161,6 @@ function RadioGroupItem({
             'group-data-[state=unchecked]:hidden',
             'absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
           )}
-          aria-hidden='true'
         />
         <item.icon
           className={cn(
@@ -161,108 +170,140 @@ function RadioGroupItem({
           aria-hidden='true'
         />
       </div>
-      <div
-        className='mt-1 text-xs'
-        id={`${item.value}-description`}
-        aria-live='polite'
-      >
-        {item.label}
-      </div>
+      <div className='mt-1 text-xs'>{item.label}</div>
     </Item>
   )
 }
 
-function ThemeConfig() {
-  const { defaultTheme, theme, setTheme } = useTheme()
+function ThemeModeConfig() {
+  const { t } = useTranslation('common')
+  const colorMode = useThemeStore((state) => state.colorMode)
+  const setColorMode = useThemeStore((state) => state.setColorMode)
+
+  const iconMap = {
+    light: IconThemeLight,
+    dark: IconThemeDark,
+    system: IconThemeSystem,
+  }
+
   return (
     <div>
       <SectionTitle
-        title='Theme'
-        showReset={theme !== defaultTheme}
-        onReset={() => setTheme(defaultTheme)}
-        resetAriaLabel='Reset theme preference to default'
+        title={t('theme.mode')}
+        showReset={colorMode !== DEFAULT_COLOR_MODE}
+        onReset={() => setColorMode(DEFAULT_COLOR_MODE)}
       />
       <Radio
-        value={theme}
-        onValueChange={setTheme}
+        value={colorMode}
+        onValueChange={(value) => setColorMode(value as typeof colorMode)}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select theme preference'
-        aria-describedby='theme-description'
+        aria-label={t('theme.mode')}
       >
-        {[
-          {
-            value: 'system',
-            label: 'System',
-            icon: IconThemeSystem,
-          },
-          {
-            value: 'light',
-            label: 'Light',
-            icon: IconThemeLight,
-          },
-          {
-            value: 'dark',
-            label: 'Dark',
-            icon: IconThemeDark,
-          },
-        ].map((item) => (
-          <RadioGroupItem key={item.value} item={item} isTheme />
+        {COLOR_MODES.map((mode) => (
+          <RadioGroupItem
+            key={mode}
+            item={{
+              value: mode,
+              label: t(`theme.${mode}`),
+              icon: iconMap[mode],
+            }}
+            isTheme
+          />
         ))}
       </Radio>
-      <div id='theme-description' className='sr-only'>
-        Choose between system preference, light mode, or dark mode
+    </div>
+  )
+}
+
+function PresetColorConfig() {
+  const { t } = useTranslation('common')
+  const theme = useThemeStore((state) => state.theme)
+  const setTheme = useThemeStore((state) => state.setTheme)
+
+  return (
+    <div>
+      <SectionTitle
+        title={t('theme.colorPreset')}
+        showReset={theme !== DEFAULT_THEME_PRESET}
+        onReset={() => setTheme(DEFAULT_THEME_PRESET)}
+      />
+      <div className='grid grid-cols-4 gap-2'>
+        {THEME_PRESETS.map((preset) => (
+          <Button
+            key={preset.name}
+            type='button'
+            size='sm'
+            variant={theme === preset.name ? 'default' : 'outline'}
+            className='justify-start gap-2 px-2 text-xs'
+            onClick={() => setTheme(preset.name)}
+          >
+            <span
+              className='size-3 shrink-0 rounded-full border'
+              style={{ backgroundColor: preset.swatch }}
+            />
+            <span className='truncate'>{preset.label}</span>
+          </Button>
+        ))}
       </div>
     </div>
   )
 }
 
 function SidebarConfig() {
-  const { defaultVariant, variant, setVariant } = useLayout()
+  const { t } = useTranslation('common')
+  const variant = useSidebarConfigStore((state) => state.variant)
+  const setVariant = useSidebarConfigStore((state) => state.setVariant)
+
+  const iconMap = {
+    inset: IconSidebarInset,
+    floating: IconSidebarFloating,
+    sidebar: IconSidebarSidebar,
+  }
+
   return (
     <div className='max-md:hidden'>
       <SectionTitle
         title='Sidebar'
-        showReset={defaultVariant !== variant}
-        onReset={() => setVariant(defaultVariant)}
-        resetAriaLabel='Reset sidebar style to default'
+        showReset={variant !== DEFAULT_SIDEBAR_VARIANT}
+        onReset={() => setVariant(DEFAULT_SIDEBAR_VARIANT)}
       />
       <Radio
         value={variant}
-        onValueChange={setVariant}
+        onValueChange={(value) => setVariant(value as typeof variant)}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select sidebar style'
-        aria-describedby='sidebar-description'
+        aria-label={t('theme.menuLayout')}
       >
-        {[
-          {
-            value: 'inset',
-            label: 'Inset',
-            icon: IconSidebarInset,
-          },
-          {
-            value: 'floating',
-            label: 'Floating',
-            icon: IconSidebarFloating,
-          },
-          {
-            value: 'sidebar',
-            label: 'Sidebar',
-            icon: IconSidebarSidebar,
-          },
-        ].map((item) => (
-          <RadioGroupItem key={item.value} item={item} />
+        {SIDEBAR_VARIANTS.map((itemVariant) => (
+          <RadioGroupItem
+            key={itemVariant}
+            item={{
+              value: itemVariant,
+              label: itemVariant.charAt(0).toUpperCase() + itemVariant.slice(1),
+              icon: iconMap[itemVariant],
+            }}
+          />
         ))}
       </Radio>
-      <div id='sidebar-description' className='sr-only'>
-        Choose between inset, floating, or standard sidebar layout
-      </div>
     </div>
   )
 }
 
 function LayoutConfig() {
   const { open, setOpen } = useSidebar()
-  const { defaultCollapsible, collapsible, setCollapsible } = useLayout()
+  const collapsible = useSidebarConfigStore((state) => state.collapsible)
+  const setCollapsible = useSidebarConfigStore((state) => state.setCollapsible)
+
+  const iconMap = {
+    offcanvas: IconLayoutFull,
+    icon: IconLayoutCompact,
+    none: IconLayoutDefault,
+  }
+
+  const labelMap = {
+    offcanvas: 'Full layout',
+    icon: 'Compact',
+    none: 'Default',
+  }
 
   const radioState = open ? 'default' : collapsible
 
@@ -273,89 +314,74 @@ function LayoutConfig() {
         showReset={radioState !== 'default'}
         onReset={() => {
           setOpen(true)
-          setCollapsible(defaultCollapsible)
+          setCollapsible(DEFAULT_SIDEBAR_COLLAPSIBLE)
         }}
-        resetAriaLabel='Reset layout options to default'
       />
       <Radio
         value={radioState}
-        onValueChange={(v) => {
-          if (v === 'default') {
+        onValueChange={(value) => {
+          if (value === 'default') {
             setOpen(true)
             return
           }
           setOpen(false)
-          setCollapsible(v as Collapsible)
+          setCollapsible(value as SidebarCollapsible)
         }}
         className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select layout style'
-        aria-describedby='layout-description'
       >
-        {[
-          {
+        <RadioGroupItem
+          item={{
             value: 'default',
             label: 'Default',
             icon: IconLayoutDefault,
-          },
-          {
-            value: 'icon',
-            label: 'Compact',
-            icon: IconLayoutCompact,
-          },
-          {
-            value: 'offcanvas',
-            label: 'Full layout',
-            icon: IconLayoutFull,
-          },
-        ].map((item) => (
-          <RadioGroupItem key={item.value} item={item} />
+          }}
+        />
+        {(['icon', 'offcanvas'] as const).map((item) => (
+          <RadioGroupItem
+            key={item}
+            item={{
+              value: item,
+              label: labelMap[item],
+              icon: iconMap[item],
+            }}
+          />
         ))}
       </Radio>
-      <div id='layout-description' className='sr-only'>
-        Choose between default expanded, compact icon-only, or full layout mode
-      </div>
     </div>
   )
 }
 
-function DirConfig() {
-  const { defaultDir, dir, setDir } = useDirection()
+function MenuModeConfig() {
+  const { t } = useTranslation('common')
+  const menuMode = useSidebarConfigStore((state) => state.menuMode)
+  const setMenuMode = useSidebarConfigStore((state) => state.setMenuMode)
+
+  const labels: Record<MenuMode, string> = {
+    hover: t('theme.hover'),
+    collapsible: t('theme.collapsible'),
+    vercel: t('theme.vercel'),
+  }
+
   return (
     <div>
       <SectionTitle
-        title='Direction'
-        showReset={defaultDir !== dir}
-        onReset={() => setDir(defaultDir)}
-        resetAriaLabel='Reset text direction to default'
+        title={t('theme.menuLayout')}
+        showReset={menuMode !== DEFAULT_MENU_MODE}
+        onReset={() => setMenuMode(DEFAULT_MENU_MODE)}
       />
-      <Radio
-        value={dir}
-        onValueChange={setDir}
-        className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label='Select site direction'
-        aria-describedby='direction-description'
-      >
-        {[
-          {
-            value: 'ltr',
-            label: 'Left to Right',
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir='ltr' {...props} />
-            ),
-          },
-          {
-            value: 'rtl',
-            label: 'Right to Left',
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir='rtl' {...props} />
-            ),
-          },
-        ].map((item) => (
-          <RadioGroupItem key={item.value} item={item} />
+      <div className='grid grid-cols-3 gap-2'>
+        {MENU_MODES.map((mode) => (
+          <Button
+            key={mode}
+            type='button'
+            size='sm'
+            variant={menuMode === mode ? 'default' : 'outline'}
+            className='text-xs'
+            onClick={() => setMenuMode(mode)}
+          >
+            {labels[mode]}
+          </Button>
         ))}
-      </Radio>
-      <div id='direction-description' className='sr-only'>
-        Choose between left-to-right or right-to-left site direction
       </div>
     </div>
   )

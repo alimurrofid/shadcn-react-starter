@@ -1,0 +1,312 @@
+import { type FormEvent, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { toast } from 'sonner'
+import type { Product } from '@/types/api'
+import type { FormDialogMode } from '@/types/ui'
+import { createProduct, updateProduct } from '@/api/services/products'
+import {
+  type ProductFormValues,
+  createProductFormSchema,
+  toProductFormValues,
+  toProductPayload,
+} from '@/validators/product'
+import { focusFirstInvalidField } from '@/lib/focus'
+import { applyFormApiError } from '@/lib/form-errors'
+import { handleServerError } from '@/lib/handle-server-error'
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import { Switch } from '@/components/ui/switch'
+import { Textarea } from '@/components/ui/textarea'
+import { FormDialog } from '@/components/form-dialog'
+
+interface ProductFormDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  mode: FormDialogMode
+  product?: Product | null
+  onSaved: () => void | Promise<void>
+}
+
+export function ProductFormDialog({
+  open,
+  onOpenChange,
+  mode,
+  product,
+  onSaved,
+}: ProductFormDialogProps) {
+  const { t, i18n } = useTranslation(['products', 'common'])
+  const isView = mode === 'view'
+
+  const schema = useMemo(
+    () => createProductFormSchema(),
+    // Rebuild schema when locale switches
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [i18n.language]
+  )
+
+  const form = useForm<ProductFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: toProductFormValues(mode === 'create' ? null : product),
+  })
+
+  useEffect(() => {
+    if (!open) return
+    form.reset(toProductFormValues(mode === 'create' ? null : product))
+    form.clearErrors()
+  }, [form, mode, open, product])
+
+  const { isSubmitting } = form.formState
+  const disabled = isView || isSubmitting
+
+  const title =
+    mode === 'create'
+      ? t('products:form.createTitle')
+      : mode === 'edit'
+        ? t('products:form.editTitle')
+        : t('products:form.detailTitle')
+
+  const description =
+    mode === 'create'
+      ? t('products:form.createDesc')
+      : mode === 'edit'
+        ? t('products:form.editDesc')
+        : undefined
+
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    if (isView) {
+      event.preventDefault()
+      return
+    }
+
+    const formElement = event.currentTarget
+    void form.handleSubmit(
+      async (values) => {
+        try {
+          const payload = toProductPayload(values)
+          if (mode === 'create') {
+            await createProduct(payload)
+            toast.success(t('products:toast.created'))
+          } else {
+            if (!product) return
+            await updateProduct(product.m_products_id, payload)
+            toast.success(t('products:toast.updated'))
+          }
+          await onSaved()
+          onOpenChange(false)
+        } catch (error) {
+          const mapped = applyFormApiError(error, form.setError)
+          if (mapped) {
+            requestAnimationFrame(() => focusFirstInvalidField(formElement))
+            return
+          }
+          handleServerError(error)
+        }
+      },
+      () => {
+        requestAnimationFrame(() => focusFirstInvalidField(formElement))
+      }
+    )(event)
+  }
+
+  return (
+    <FormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      formId='product-form'
+      submitting={isSubmitting}
+      readOnly={isView}
+      size='lg'
+    >
+      <Form {...form}>
+        <form
+          id='product-form'
+          onSubmit={handleFormSubmit}
+          className='grid gap-4 md:grid-cols-2'
+        >
+          <FormField
+            control={form.control}
+            name='code'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('products:form.codeLabel')} *</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('products:form.codePlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='name'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('products:form.nameLabel')} *</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('products:form.namePlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='brand'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('products:form.brandLabel')}</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('products:form.brandPlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='category'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('products:form.categoryLabel')}</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('products:form.categoryPlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='unit'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('products:form.unitLabel')}</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('products:form.unitPlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <div className='grid grid-cols-2 gap-3'>
+            <FormField
+              control={form.control}
+              name='price'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('products:form.priceLabel')} *</FormLabel>
+                  <FormControl>
+                    <Input
+                      type='number'
+                      min={0}
+                      disabled={disabled}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name='stock'
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('products:form.stockLabel')} *</FormLabel>
+                  <FormControl>
+                    <Input
+                      type='number'
+                      min={0}
+                      disabled={disabled}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <FormField
+            control={form.control}
+            name='description'
+            render={({ field }) => (
+              <FormItem className='md:col-span-2'>
+                <FormLabel>{t('products:form.descriptionLabel')}</FormLabel>
+                <FormControl>
+                  <Textarea
+                    rows={3}
+                    placeholder={t('products:form.descriptionPlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='is_active'
+            render={({ field }) => (
+              <FormItem className='flex items-center justify-between rounded-lg border p-3 md:col-span-2'>
+                <div className='space-y-0.5'>
+                  <FormLabel>{t('products:form.isActiveLabel')}</FormLabel>
+                  <FormDescription>
+                    {t('products:form.isActiveDesc')}
+                  </FormDescription>
+                </div>
+                <FormControl>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    disabled={disabled}
+                  />
+                </FormControl>
+              </FormItem>
+            )}
+          />
+        </form>
+      </Form>
+    </FormDialog>
+  )
+}

@@ -1,0 +1,146 @@
+{
+  "app": {
+    "name": "Starter Admin",
+    "subtitle": "Panel Manajemen"
+  },
+  "actions": {
+    "create": "Tambah",
+    "edit": "Ubah",
+    "update": "Perbarui",
+    "delete": "Hapus",
+    "bulkDelete": "Hapus Terpilih",
+    "save": "Simpan",
+    "saving": "Menyimpan...",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "confirm": "Konfirmasi",
+    "reset": "Reset",
+    "back": "Kembali",
+    "backToHome": "Kembali ke Beranda",
+    "retry": "Coba Lagi",
+    "search": "Cari",
+    "view": "Detail",
+    "actions": "Aksi",
+    "copy": "Salin",
+    "refresh": "Muat Ulang",
+    "reorder": "Atur Urutan",
+    "saveOrder": "Simpan Urutan"
+  },
+  "status": {
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "yes": "Ya",
+    "no": "Tidak",
+    "all": "Semua",
+    "loading": "Memuat...",
+    "saving": "Menyimpan..."
+  },
+  "fields": {
+    "code": "Kode",
+    "name": "Nama",
+    "description": "Deskripsi",
+    "status": "Status",
+    "createdAt": "Dibuat Pada",
+    "updatedAt": "Diperbarui Pada"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "products": "Produk",
+    "settings": "Pengaturan",
+    "users": "Pengguna",
+    "roles": "Role",
+    "permissions": "Permission",
+    "rolePermissions": "Hak Akses Role",
+    "userAccess": "Akses Pengguna",
+    "menus": "Manajemen Menu",
+    "home": "Beranda",
+    "skipToContent": "Lewati ke Konten Utama",
+    "openMenu": "Buka menu",
+    "toggleSidebar": "Ubah ukuran sidebar",
+    "searchCommand": "Cari",
+    "commandPlaceholder": "Ketik perintah atau cari...",
+    "commandEmpty": "Tidak ada hasil ditemukan.",
+    "quickActions": "Navigasi",
+    "themeGroup": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem"
+  },
+  "userMenu": {
+    "profile": "Profil",
+    "settings": "Pengaturan",
+    "signOut": "Keluar",
+    "confirmSignOutTitle": "Keluar dari aplikasi",
+    "confirmSignOutDesc": "Apakah Anda yakin ingin keluar dari sesi ini?",
+    "confirmSignOutAction": "Keluar"
+  },
+  "language": {
+    "label": "Bahasa",
+    "switchAriaLabel": "Ganti bahasa",
+    "id": "Indonesia",
+    "en": "English"
+  },
+  "theme": {
+    "settings": "Pengaturan Tampilan",
+    "title": "Kustomisasi Tema",
+    "customColor": "Warna Tema",
+    "colorPreset": "Preset Warna",
+    "radius": "Radius Sudut",
+    "mode": "Mode Warna",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "menuLayout": "Tata Letak Sidebar",
+    "hover": "Melayang",
+    "collapsible": "Lipat",
+    "vercel": "Bertingkat",
+    "reset": "Reset Pengaturan",
+    "resetDesc": "Kembalikan tampilan dan warna ke setelan bawaan"
+  },
+  "dialogs": {
+    "deleteTitle": "Hapus Data",
+    "deleteDesc": "Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.",
+    "bulkDeleteTitle": "Hapus Beberapa Data",
+    "bulkDeleteDesc": "Apakah Anda yakin ingin menghapus {{count}} data terpilih? Tindakan ini tidak dapat dibatalkan.",
+    "unsavedTitle": "Perubahan Belum Disimpan",
+    "unsavedDesc": "Perubahan Anda akan hilang jika Anda menutup formulir ini."
+  },
+  "toast": {
+    "created": "Data berhasil dibuat.",
+    "updated": "Data berhasil diperbarui.",
+    "deleted": "Data berhasil dihapus.",
+    "bulkDeleted": "{{count}} data berhasil dihapus.",
+    "saved": "Perubahan berhasil disimpan.",
+    "errorGeneric": "Terjadi kesalahan. Silakan coba lagi.",
+    "noContent": "Tidak ada perubahan konten.",
+    "networkError": "Gagal terhubung ke server. Periksa koneksi Anda.",
+    "invalidEnv": "Konfigurasi environment tidak valid. Silakan periksa file .env."
+  },
+  "checkboxList": {
+    "searchPlaceholder": "Cari item...",
+    "empty": "Tidak ada item yang cocok.",
+    "selectedCount": "{{count}} dipilih",
+    "selectAll": "Pilih Semua",
+    "clearAll": "Bersihkan"
+  },
+  "searchableSelect": {
+    "placeholder": "Pilih item...",
+    "searchPlaceholder": "Cari opsi...",
+    "empty": "Opsi tidak ditemukan.",
+    "clear": "Kosongkan pilihan"
+  },
+  "validation": {
+    "required": "{{field}} wajib diisi.",
+    "minLength": "{{field}} minimal {{min}} karakter.",
+    "maxLength": "{{field}} maksimal {{max}} karakter.",
+    "codePattern": "{{field}} hanya boleh huruf kecil, angka, titik, underscore, dan strip.",
+    "usernamePattern": "Username hanya boleh huruf, angka, titik, dan underscore.",
+    "emailInvalid": "Format email tidak valid.",
+    "numberInvalid": "{{field}} harus berupa angka yang valid.",
+    "integerInvalid": "{{field}} harus berupa bilangan bulat.",
+    "minZero": "{{field}} tidak boleh negatif.",
+    "maxNumber": "{{field}} melebihi batas maksimum.",
+    "maxItems": "{{field}} maksimal {{max}} item.",
+    "urlInvalid": "URL harus diawali dengan /."
+  }
+}

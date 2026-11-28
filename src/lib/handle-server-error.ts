@@ -1,5 +1,6 @@
-import { AxiosError } from 'axios'
 import { toast } from 'sonner'
+import { getErrorMessage, isApiError } from '@/api/errors'
+import { i18n } from '@/plugins/i18n/setup'
 
 export function handleServerError(error: unknown) {
   if (import.meta.env.DEV) {
@@ -7,23 +8,21 @@ export function handleServerError(error: unknown) {
     console.log(error)
   }
 
-  let errMsg = 'Something went wrong!'
-
   if (
     error &&
     typeof error === 'object' &&
     'status' in error &&
     Number(error.status) === 204
   ) {
-    errMsg = 'No content.'
+    toast.error(i18n.t('common:toast.noContent'))
+    return
   }
 
-  if (error instanceof AxiosError) {
-    const title = error.response?.data?.title
-    if (typeof title === 'string' && title.length > 0) {
-      errMsg = title
-    }
+  const fallback = i18n.t('common:toast.errorGeneric')
+  if (isApiError(error)) {
+    toast.error(getErrorMessage(error, fallback))
+    return
   }
 
-  toast.error(errMsg)
+  toast.error(fallback)
 }

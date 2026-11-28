@@ -1,10 +1,18 @@
+import { useTranslation } from 'react-i18next'
+import type { Column } from '@tanstack/react-table'
 import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  CaretSortIcon,
-  EyeNoneIcon,
-} from '@radix-ui/react-icons'
-import { type Column } from '@tanstack/react-table'
+  ArrowDown,
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUp,
+  ChevronsUpDown,
+  EyeOff,
+  Maximize2,
+  Pin,
+  PinOff,
+  RotateCcw,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
@@ -14,56 +22,129 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useDataTableContext } from './table'
 
-type DataTableColumnHeaderProps<TData, TValue> =
-  React.HTMLAttributes<HTMLDivElement> & {
-    column: Column<TData, TValue>
-    title: string
-  }
+interface DataTableColumnHeaderProps<TData, TValue> {
+  column: Column<TData, TValue>
+  title: string
+  className?: string
+}
 
 export function DataTableColumnHeader<TData, TValue>({
   column,
   title,
   className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
-  if (!column.getCanSort()) {
+  const { t } = useTranslation('table')
+  const dataTableContext = useDataTableContext()
+  const canSort = column.getCanSort()
+  const canPin = column.getCanPin()
+
+  if (!canSort && !canPin) {
     return <div className={cn(className)}>{title}</div>
   }
 
+  const sortDir = column.getIsSorted()
+  const isPinned = column.getIsPinned()
+
   return (
-    <div className={cn('flex items-center space-x-2', className)}>
-      <DropdownMenu>
+    <div className={cn('flex min-w-0 items-center gap-1.5 pr-2', className)}>
+      {canPin && isPinned && <Pin className='size-3.5 shrink-0 text-primary' />}
+      <span
+        data-slot='column-title'
+        className='truncate text-xs font-semibold text-foreground select-none'
+      >
+        {title}
+      </span>
+
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <Button
             variant='ghost'
-            size='sm'
-            className='h-8 data-[state=open]:bg-accent'
+            size='icon'
+            className='size-6 shrink-0 p-0 text-muted-foreground hover:bg-muted hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground'
+            title={t('column.columnOptionsAria', { title })}
+            aria-label={t('column.columnOptionsAria', { title })}
           >
-            <span>{title}</span>
-            {column.getIsSorted() === 'desc' ? (
-              <ArrowDownIcon className='ms-2 h-4 w-4' />
-            ) : column.getIsSorted() === 'asc' ? (
-              <ArrowUpIcon className='ms-2 h-4 w-4' />
+            {canSort ? (
+              sortDir === 'desc' ? (
+                <ArrowDown className='size-3.5 text-primary' />
+              ) : sortDir === 'asc' ? (
+                <ArrowUp className='size-3.5 text-primary' />
+              ) : (
+                <ChevronsUpDown className='size-3.5 opacity-60 hover:opacity-100' />
+              )
             ) : (
-              <CaretSortIcon className='ms-2 h-4 w-4' />
+              <ChevronsUpDown className='size-3.5 opacity-60 hover:opacity-100' />
             )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align='start'>
-          <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
-            <ArrowUpIcon className='size-3.5 text-muted-foreground/70' />
-            Asc
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
-            <ArrowDownIcon className='size-3.5 text-muted-foreground/70' />
-            Desc
-          </DropdownMenuItem>
+          {canSort && (
+            <>
+              <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
+                <ArrowUp className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.asc')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
+                <ArrowDown className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.desc')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => column.clearSorting()}>
+                <ChevronsUpDown className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.clearSort')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+            </>
+          )}
+
           {column.getCanHide() && (
+            <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
+              <EyeOff className='mr-2 size-4 text-muted-foreground/70' />
+              {t('column.hide')}
+            </DropdownMenuItem>
+          )}
+
+          {canPin && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
-                <EyeNoneIcon className='size-3.5 text-muted-foreground/70' />
-                Hide
+              <DropdownMenuItem onClick={() => column.pin('left')}>
+                <ArrowLeft className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.pinLeft')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => column.pin('right')}>
+                <ArrowRight className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.pinRight')}
+              </DropdownMenuItem>
+              {isPinned && (
+                <DropdownMenuItem onClick={() => column.pin(false)}>
+                  <PinOff className='mr-2 size-4 text-muted-foreground/70' />
+                  {t('column.unpin')}
+                </DropdownMenuItem>
+              )}
+            </>
+          )}
+
+          {dataTableContext && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                onClick={() => dataTableContext.autosizeColumn(column.id)}
+              >
+                <ArrowLeftRight className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.autosize')}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => dataTableContext.autosizeAllColumns()}
+              >
+                <Maximize2 className='mr-2 size-4 text-muted-foreground/70' />
+                {t('column.autosizeAll')}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => dataTableContext.resetColumnSizing()}
+              >
+                <RotateCcw className='mr-2 size-4 text-muted-foreground/70' />
+                {t('toolbar.resetColumns')}
               </DropdownMenuItem>
             </>
           )}

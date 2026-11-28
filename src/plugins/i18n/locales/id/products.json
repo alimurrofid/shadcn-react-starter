@@ -1,0 +1,67 @@
+{
+  "title": "Manajemen Produk",
+  "description": "Kelola daftar produk, harga, stok, dan status ketersediaan katalog.",
+  "actions": {
+    "add": "Tambah Produk",
+    "edit": "Ubah Produk",
+    "detail": "Detail Produk",
+    "delete": "Hapus Produk",
+    "bulkDelete": "Hapus Terpilih ({{count}})"
+  },
+  "columns": {
+    "code": "Kode SKU",
+    "name": "Nama Produk",
+    "brand": "Merek",
+    "category": "Kategori",
+    "unit": "Satuan",
+    "price": "Harga",
+    "stock": "Stok",
+    "status": "Status",
+    "updatedAt": "Diperbarui"
+  },
+  "filters": {
+    "searchPlaceholder": "Cari kode, nama, merek, atau kategori...",
+    "statusLabel": "Status"
+  },
+  "form": {
+    "createTitle": "Tambah Produk Baru",
+    "editTitle": "Ubah Data Produk",
+    "detailTitle": "Detail Produk",
+    "createDesc": "Lengkapi informasi produk baru di bawah ini.",
+    "editDesc": "Perbarui informasi produk yang dipilih.",
+    "codeLabel": "Kode SKU",
+    "codePlaceholder": "Contoh: SKU-001",
+    "nameLabel": "Nama Produk",
+    "namePlaceholder": "Masukkan nama produk",
+    "brandLabel": "Merek",
+    "brandPlaceholder": "Opsional",
+    "categoryLabel": "Kategori",
+    "categoryPlaceholder": "Opsional",
+    "unitLabel": "Satuan",
+    "unitPlaceholder": "pcs, botol, pack...",
+    "priceLabel": "Harga (IDR)",
+    "stockLabel": "Stok",
+    "descriptionLabel": "Deskripsi",
+    "descriptionPlaceholder": "Catatan atau deskripsi produk",
+    "isActiveLabel": "Status Aktif",
+    "isActiveDesc": "Produk aktif akan tersedia dalam katalog operasional."
+  },
+  "confirm": {
+    "deleteTitle": "Hapus Produk",
+    "deleteDesc": "Apakah Anda yakin ingin menghapus produk \"{{name}}\"?",
+    "bulkDeleteTitle": "Hapus Produk Terpilih",
+    "bulkDeleteDesc": "Apakah Anda yakin ingin menghapus {{count}} produk yang dipilih?"
+  },
+  "toast": {
+    "created": "Produk berhasil ditambahkan.",
+    "updated": "Produk berhasil diperbarui.",
+    "deleted": "Produk berhasil dihapus.",
+    "bulkDeleted": "{{count}} produk berhasil dihapus."
+  },
+  "validation": {
+    "codeRequired": "Kode SKU wajib diisi.",
+    "nameRequired": "Nama produk wajib diisi.",
+    "priceMin": "Harga tidak boleh negatif.",
+    "stockMin": "Stok tidak boleh negatif."
+  }
+}

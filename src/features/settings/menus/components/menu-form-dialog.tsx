@@ -1,0 +1,433 @@
+import { type FormEvent, useEffect, useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { toast } from 'sonner'
+import type { MenuNode, Permission } from '@/types/api'
+import type { FormDialogMode } from '@/types/ui'
+import { getErrorMessage } from '@/api/errors'
+import { createMenu, updateMenu } from '@/api/services/menus'
+import {
+  type MenuFormValues,
+  createMenuFormSchema,
+  toCreateMenuPayload,
+  toMenuFormValues,
+  toUpdateMenuPayload,
+} from '@/validators/menu'
+import { focusFirstInvalidField } from '@/lib/focus'
+import { applyFormApiError } from '@/lib/form-errors'
+import { findMenuDescendantIds, flattenMenuOptions } from '@/lib/menu-tree'
+import {
+  NAVIGATION_ICON_NAMES,
+  getNavigationIcon,
+} from '@/lib/navigation-icons'
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Switch } from '@/components/ui/switch'
+import { FormDialog } from '@/components/form-dialog'
+import {
+  SearchableSelect,
+  type SearchableSelectOption,
+} from '@/components/searchable-select'
+
+interface MenuFormDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  mode: FormDialogMode
+  menu?: MenuNode | null
+  menus: MenuNode[]
+  permissions: Permission[]
+  onSaved: () => Promise<void> | void
+}
+
+function findMenuById(nodes: readonly MenuNode[], id: number): MenuNode | null {
+  for (const node of nodes) {
+    if (node.m_menus_id === id) return node
+    const found = findMenuById(node.children ?? [], id)
+    if (found) return found
+  }
+  return null
+}
+
+function getNextSortOrder(
+  nodes: readonly MenuNode[],
+  parentId: string
+): string {
+  if (parentId === 'root' || !parentId) {
+    return String(Math.max(0, ...nodes.map((item) => item.sort_order ?? 0)) + 1)
+  }
+  const parent = findMenuById(nodes, Number(parentId))
+  return String(
+    Math.max(
+      0,
+      ...(parent?.children ?? []).map((item) => item.sort_order ?? 0)
+    ) + 1
+  )
+}
+
+export function MenuFormDialog({
+  open,
+  onOpenChange,
+  mode,
+  menu,
+  menus,
+  permissions,
+  onSaved,
+}: MenuFormDialogProps) {
+  const { t, i18n } = useTranslation('settings')
+  const isView = mode === 'view'
+
+  const form = useForm<MenuFormValues>({
+    resolver: zodResolver(createMenuFormSchema()),
+    defaultValues: toMenuFormValues(menu),
+  })
+
+  const { isSubmitting } = form.formState
+  const generalError = form.formState.errors.root?.message ?? ''
+  const disabled = isView || isSubmitting
+
+  useEffect(() => {
+    if (!open) return
+    const nextValues = toMenuFormValues(mode === 'create' ? null : menu)
+    if (mode === 'create') {
+      nextValues.sort_order = getNextSortOrder(menus, nextValues.parent_id)
+    }
+    form.reset(nextValues)
+  }, [form, i18n.language, menu, menus, mode, open])
+
+  const parentOptions = useMemo(() => {
+    const excluded = menu
+      ? new Set([
+          menu.m_menus_id,
+          ...findMenuDescendantIds(menus, menu.m_menus_id),
+        ])
+      : new Set<number>()
+    return flattenMenuOptions(menus).filter(
+      (option) => !excluded.has(option.id)
+    )
+  }, [menu, menus])
+
+  const iconOptions = useMemo<SearchableSelectOption[]>(
+    () => [
+      { value: '', label: t('menus.form.iconPlaceholder') },
+      ...NAVIGATION_ICON_NAMES.map((name) => ({
+        value: name,
+        label: name,
+        icon: getNavigationIcon(name),
+      })),
+    ],
+    [t]
+  )
+
+  const permissionSelectOptions = useMemo<SearchableSelectOption[]>(
+    () => [
+      {
+        value: 'none',
+        label: t('menus.form.permissionPlaceholder'),
+        description: t('menus.form.permissionNone'),
+      },
+      ...permissions
+        .filter((permission) => permission.is_active)
+        .map((permission) => ({
+          value: String(permission.m_permissions_id),
+          label: permission.code,
+          description: permission.name,
+        })),
+    ],
+    [permissions, t]
+  )
+
+  const title =
+    mode === 'create'
+      ? t('menus.createTitle')
+      : mode === 'edit'
+        ? t('menus.editTitle')
+        : t('menus.detailTitle')
+
+  const description = isView
+    ? t('menus.formDescriptionView')
+    : t('menus.formDescriptionEdit')
+
+  function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+    if (isView) {
+      event.preventDefault()
+      return
+    }
+
+    const formElement = event.currentTarget
+    form.clearErrors('root')
+    void form.handleSubmit(
+      async (values) => {
+        try {
+          if (mode === 'create') {
+            await createMenu(toCreateMenuPayload(values))
+            toast.success(t('menus.toast.created'))
+          } else {
+            if (!menu) {
+              form.setError('root', {
+                type: 'server',
+                message: t('menus.toast.missingTarget'),
+              })
+              return
+            }
+            await updateMenu(menu.m_menus_id, toUpdateMenuPayload(values))
+            toast.success(t('menus.toast.updated'))
+          }
+          await onSaved()
+          onOpenChange(false)
+        } catch (err) {
+          const mapped = applyFormApiError(err, form.setError)
+          if (mapped) {
+            requestAnimationFrame(() => focusFirstInvalidField(formElement))
+            return
+          }
+          form.setError('root', {
+            type: 'server',
+            message: getErrorMessage(err, t('menus.toast.saveError')),
+          })
+        }
+      },
+      () => {
+        requestAnimationFrame(() => focusFirstInvalidField(formElement))
+      }
+    )(event)
+  }
+
+  return (
+    <FormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={title}
+      description={description}
+      formId='menu-form'
+      submitLabel={
+        mode === 'create'
+          ? t('menus.form.saveCreate')
+          : t('menus.form.saveEdit')
+      }
+      submitting={isSubmitting}
+      readOnly={isView}
+      size='lg'
+    >
+      <Form {...form}>
+        <form
+          id='menu-form'
+          noValidate
+          onSubmit={handleFormSubmit}
+          className='grid gap-4 sm:grid-cols-2'
+        >
+          {generalError && (
+            <div
+              role='alert'
+              className='rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive sm:col-span-2'
+            >
+              {generalError}
+            </div>
+          )}
+
+          <FormField
+            control={form.control}
+            name='code'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  {t('menus.form.codeLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('menus.form.codePlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='name'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>
+                  {t('menus.form.nameLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('menus.form.namePlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='url'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('menus.form.urlLabel')}</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder={t('menus.form.urlPlaceholder')}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='icon'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('menus.form.iconLabel')}</FormLabel>
+                <FormControl>
+                  <SearchableSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    options={iconOptions}
+                    disabled={disabled}
+                    placeholder={t('menus.form.iconPlaceholder')}
+                    searchPlaceholder={t('menus.form.iconSearch')}
+                    emptyText={t('menus.form.iconEmpty')}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='parent_id'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('menus.form.parentLabel')}</FormLabel>
+                <Select
+                  value={field.value}
+                  disabled={disabled}
+                  onValueChange={(nextParentId) => {
+                    field.onChange(nextParentId)
+                    if (mode === 'create') {
+                      form.setValue(
+                        'sort_order',
+                        getNextSortOrder(menus, nextParentId)
+                      )
+                    }
+                  }}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue
+                        placeholder={t('menus.form.parentPlaceholder')}
+                      />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value='root'>
+                      {t('menus.form.parentNone')}
+                    </SelectItem>
+                    {parentOptions.map((option) => (
+                      <SelectItem key={option.id} value={String(option.id)}>
+                        {'— '.repeat(option.depth)}
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='permission_id'
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('menus.form.permissionLabel')}</FormLabel>
+                <FormControl>
+                  <SearchableSelect
+                    value={field.value}
+                    onChange={field.onChange}
+                    options={permissionSelectOptions}
+                    disabled={disabled}
+                    placeholder={t('menus.form.permissionPlaceholder')}
+                    searchPlaceholder={t('menus.form.permissionSearch')}
+                    emptyText={t('menus.form.permissionEmpty')}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='sort_order'
+            render={({ field }) => (
+              <FormItem className='sm:col-span-2'>
+                <FormLabel>{t('menus.form.sortOrderLabel')}</FormLabel>
+                <FormControl>
+                  <Input
+                    type='number'
+                    min={0}
+                    step={1}
+                    disabled={disabled}
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='is_active'
+            render={({ field }) => (
+              <FormItem className='flex flex-row items-center gap-3 pt-1 sm:col-span-2'>
+                <FormControl>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    disabled={disabled}
+                  />
+                </FormControl>
+                <FormLabel className='cursor-pointer text-sm font-medium'>
+                  {field.value
+                    ? t('menus.form.activeText')
+                    : t('menus.form.inactiveText')}
+                </FormLabel>
+              </FormItem>
+            )}
+          />
+        </form>
+      </Form>
+    </FormDialog>
+  )
+}

@@ -1,0 +1,68 @@
+{
+  "toolbar": {
+    "searchPlaceholder": "Search...",
+    "resetFilters": "Reset",
+    "columnsView": "Columns",
+    "toggleColumns": "Toggle Columns",
+    "resetColumns": "Reset Columns"
+  },
+  "column": {
+    "asc": "Asc",
+    "desc": "Desc",
+    "clearSort": "Clear Sorting",
+    "hide": "Hide",
+    "pinLeft": "Pin Left",
+    "pinRight": "Pin Right",
+    "unpin": "Unpin",
+    "autosize": "Autosize Column",
+    "autosizeAll": "Autosize All Columns",
+    "columnOptionsAria": "Column options for {{title}}"
+  },
+  "pagination": {
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {{page}} of {{totalPages}}",
+    "firstPage": "Go to first page",
+    "prevPage": "Go to previous page",
+    "nextPage": "Go to next page",
+    "lastPage": "Go to last page",
+    "selectedCount": "{{count}} row(s) selected"
+  },
+  "filter": {
+    "clear": "Clear filter",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "operatorLabel": "Filter operator",
+    "valuePlaceholder": "Filter...",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Max",
+    "listPlaceholder": "Comma-separated values"
+  },
+  "operators": {
+    "contains": "Contains",
+    "startsWith": "Starts With",
+    "endsWith": "Ends With",
+    "equals": "Equals",
+    "notEquals": "Not Equal",
+    "in": "In List",
+    "notIn": "Not In List",
+    "blank": "Blank",
+    "notBlank": "Not Blank",
+    "between": "Between",
+    "gt": "Greater Than",
+    "gte": "Greater or Equal",
+    "lt": "Less Than",
+    "lte": "Less or Equal"
+  },
+  "empty": {
+    "title": "No result found.",
+    "description": "Try adjusting your search or filter criteria."
+  },
+  "selection": {
+    "selectAll": "Select all rows",
+    "selectRow": "Select row"
+  },
+  "resize": {
+    "tooltip": "Drag to resize, double-click to autosize"
+  }
+}

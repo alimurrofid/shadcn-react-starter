@@ -1,131 +1,57 @@
-# Shadcn Admin Dashboard
+# Shadcn React Starter
 
-Admin Dashboard UI crafted with Shadcn and Vite. Built with responsiveness and accessibility in mind.
-
-![alt text](public/images/shadcn-admin.png)
-
-I've been creating dashboard UIs at work and for my personal projects. I always wanted to make a reusable collection of dashboard UI for future projects; and here it is now. While I've created a few custom components, some of the code is directly adapted from ShadcnUI examples.
-
-> This is not a starter project (template) though. I'll probably make one in the future.
+Production-ready React admin dashboard template aligned with a NestJS OpenAPI backend contract, built with React 19, Vite, TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Router/Query/Table, Zustand, React Hook Form + Zod, Recharts, i18next, and MSW.
 
 ## Features
 
-- Light/dark mode
-- Responsive
-- Accessible
-- With built-in Sidebar component
-- Global search command
-- 10+ pages
-- Extra custom components
-- RTL support
+- **Contract-First API Client:** OpenAPI types generated from `contract/openapi.json` via `openapi-typescript`, typed `openapi-fetch` client with cookie auth, CSRF double-submit + `419` auto-retry, and structured `ApiError` handling.
+- **Session & RBAC Guards:** In-memory Zustand auth store (`GET /auth/me` bootstrap), TanStack Router `beforeLoad` route & permission guards, dynamic sidebar navigation and breadcrumbs derived from the backend menu tree.
+- **Standalone Development via MSW:** Optional Mock Service Worker (`VITE_USE_MOCK=true`) covering auth, dashboard summary, products, users, roles, permissions, role-permissions, user-access, and menu tree endpoints.
+- **Domain Modules:** Dashboard analytics (`recharts`), Products CRUD, My Profile & Password change, Users (list, create, detail, edit), Roles, Permissions, Role Permissions assignment, User Access (roles & direct permissions), and drag-and-drop Menu Management.
+- **Enterprise DataTable:** Server/client pagination, multi-column operator filters, column sorting, drag-reorder, column resize/autosize, column pinning, row selection, bulk actions, and URL query sync.
+- **Internationalization & Formatting:** Indonesian (`id`, default) and English (`en`) translations across 7 typed namespaces, plus `id-ID` / `Asia/Jakarta` / `IDR` formatters.
+- **Theming & Shell:** Light/dark/system mode, 8 preset color themes, border radius controls, and 3 sidebar navigation modes (`hover`, `collapsible`, `vercel`).
+- **Dual Testing Setup:** Vitest unit suite (`happy-dom`) and real headless Chromium component/integration suite (`playwright`).
 
-<details>
-<summary>Customized Components (click to expand)</summary>
+## Getting Started
 
-This project uses Shadcn UI components, but some have been slightly modified for better RTL (Right-to-Left) support and other improvements. These customized components differ from the original Shadcn UI versions.
+1. **Install dependencies:**
 
-If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest add <component>`), it's generally safe for non-customized components. For the listed customized ones, you may need to manually merge changes to preserve the project's modifications and avoid overwriting RTL support or other updates.
+   ```bash
+   pnpm install
+   ```
 
-> If you don't require RTL support, you can safely update the 'RTL Updated Components' via the Shadcn CLI, as these changes are primarily for RTL compatibility. The 'Modified Components' may have other customizations to consider.
+2. **Configure environment:**
 
-### Modified Components
+   ```bash
+   cp .env.example .env
+   ```
 
-- scroll-area
-- sonner
-- separator
+   Set `VITE_USE_MOCK=true` to run completely standalone with MSW, or `false` to point Vite/API requests at your backend server (`VITE_SERVER_API_URL`, `VITE_SERVER_API_PREFIX`).
 
-### RTL Updated Components
+3. **Install Playwright Chromium (once for browser tests):**
 
-- alert-dialog
-- calendar
-- command
-- dialog
-- dropdown-menu
-- select
-- table
-- sheet
-- sidebar
-- switch
+   ```bash
+   pnpm test:browser:install
+   ```
 
-**Notes:**
+4. **Start the development server:**
 
-- **Modified Components**: These have general updates, potentially including RTL adjustments.
-- **RTL Updated Components**: These have specific changes for RTL language support (e.g., layout, positioning).
-- For implementation details, check the source files in `src/components/ui/`.
-- All other Shadcn UI components in the project are standard and can be safely updated via the CLI.
+   ```bash
+   pnpm dev
+   ```
 
-</details>
+## Scripts
 
-## Tech Stack
-
-**UI:** [ShadcnUI](https://ui.shadcn.com) (TailwindCSS + RadixUI)
-
-**Build Tool:** [Vite](https://vitejs.dev/)
-
-**Routing:** [TanStack Router](https://tanstack.com/router/latest)
-
-**Type Checking:** [TypeScript](https://www.typescriptlang.org/)
-
-**Linting/Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
-
-**Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
-
-## Run Locally
-
-Clone the project
-
-```bash
-  git clone https://github.com/satnaing/shadcn-admin.git
-```
-
-Go to the project directory
-
-```bash
-  cd shadcn-admin
-```
-
-Install dependencies (pnpm 10 or newer)
-
-```bash
-  pnpm install
-```
-
-Start the server
-
-```bash
-  pnpm run dev
-```
-
-## Sponsoring this project ❤️
-
-If you find this project helpful or use this in your own work, consider [sponsoring me](https://github.com/sponsors/satnaing) to support development and maintenance. You can [buy me a coffee](https://buymeacoffee.com/satnaing) as well. Don’t worry, every penny helps. Thank you! 🙏
-
-For questions or sponsorship inquiries, feel free to reach out at [satnaingdev@gmail.com](mailto:satnaingdev@gmail.com).
-
-### Current Sponsors
-
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://www.shadcnblocks.com/admin-dashboard">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/shadcnblocks-white.svg">
-          <img src=".github/assets/sponsors/shadcnblocks.svg" alt="" height="64">
-        </picture>
-        <br>
-        <b>Shadcnblocks</b>
-      </a>
-    </td>
-    <td align="center" width="140">
-      <a href="mailto:satnaingdev@gmail.com?subject=shadcn-admin%20sponsorship">Your logo here</a>
-    </td>
-  </tr>
-</table>
-
-## Author
-
-Crafted with 🤍 by [@satnaing](https://github.com/satnaing)
-
-## License
-
-Licensed under the [MIT License](https://choosealicense.com/licenses/mit/)
+| Command              | Description                                                   |
+| -------------------- | ------------------------------------------------------------- |
+| `pnpm dev`           | Run Vite dev server                                           |
+| `pnpm build`         | Run `tsc -b` and Vite production build                        |
+| `pnpm lint`          | Run ESLint (React Compiler rules enabled)                     |
+| `pnpm format`        | Format all project files with Prettier                        |
+| `pnpm format:check`  | Verify Prettier formatting                                    |
+| `pnpm knip`          | Check for unused files, exports, and dependencies             |
+| `pnpm api:generate`  | Regenerate `src/api/schema.d.ts` from `contract/openapi.json` |
+| `pnpm api:check`     | Verify generated OpenAPI types match `contract/openapi.json`  |
+| `pnpm test`          | Run both Vitest unit and browser test suites                  |
+| `pnpm test:coverage` | Run Vitest suites with V8 coverage                            |

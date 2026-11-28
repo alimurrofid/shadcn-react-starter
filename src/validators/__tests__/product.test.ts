@@ -1,0 +1,77 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { DEFAULT_LOCALE } from '@/plugins/i18n'
+import { setAppLocale } from '@/plugins/i18n/setup'
+import {
+  createProductSchema,
+  toProductFormValues,
+  toProductPayload,
+} from '../product'
+
+describe('product validator', () => {
+  beforeEach(() => {
+    setAppLocale(DEFAULT_LOCALE)
+  })
+
+  it('normalizes optional blank strings to null and parses numeric price/stock', () => {
+    const payload = toProductPayload({
+      code: ' SKU-999 ',
+      name: ' Kopi Robusta ',
+      brand: ' ',
+      category: '',
+      unit: 'bag',
+      description: '',
+      price: '25000',
+      stock: '15',
+      is_active: true,
+    })
+
+    expect(payload).toEqual({
+      code: 'SKU-999',
+      name: 'Kopi Robusta',
+      brand: null,
+      category: null,
+      unit: 'bag',
+      description: null,
+      price: 25000,
+      stock: 15,
+      is_active: true,
+    })
+  })
+
+  it('rejects negative price, decimal stock, and missing required fields', () => {
+    const result = createProductSchema().safeParse({
+      code: '',
+      name: '',
+      brand: '',
+      category: '',
+      unit: '',
+      description: '',
+      price: '-50',
+      stock: '2.5',
+      is_active: true,
+    })
+
+    expect(result.success).toBe(false)
+    if (!result.success) {
+      const fields = result.error.issues.map((issue) => issue.path[0])
+      expect(fields).toContain('code')
+      expect(fields).toContain('name')
+      expect(fields).toContain('price')
+      expect(fields).toContain('stock')
+    }
+  })
+
+  it('maps product entity or null to form defaults cleanly', () => {
+    expect(toProductFormValues(null)).toEqual({
+      code: '',
+      name: '',
+      brand: '',
+      category: '',
+      unit: '',
+      description: '',
+      price: '0',
+      stock: '0',
+      is_active: true,
+    })
+  })
+})

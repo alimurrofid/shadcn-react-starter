@@ -1,0 +1,68 @@
+{
+  "toolbar": {
+    "searchPlaceholder": "Cari...",
+    "resetFilters": "Reset",
+    "columnsView": "Kolom",
+    "toggleColumns": "Tampilkan Kolom",
+    "resetColumns": "Reset Kolom"
+  },
+  "column": {
+    "asc": "Urut Naik",
+    "desc": "Urut Turun",
+    "clearSort": "Hapus Urutan",
+    "hide": "Sembunyikan",
+    "pinLeft": "Sematkan di Kiri",
+    "pinRight": "Sematkan di Kanan",
+    "unpin": "Lepas Sematan",
+    "autosize": "Sesuaikan Lebar",
+    "autosizeAll": "Sesuaikan Semua Kolom",
+    "columnOptionsAria": "Opsi kolom {{title}}"
+  },
+  "pagination": {
+    "rowsPerPage": "Baris per halaman",
+    "pageOf": "Halaman {{page}} dari {{totalPages}}",
+    "firstPage": "Ke halaman pertama",
+    "prevPage": "Ke halaman sebelumnya",
+    "nextPage": "Ke halaman berikutnya",
+    "lastPage": "Ke halaman terakhir",
+    "selectedCount": "{{count}} baris dipilih"
+  },
+  "filter": {
+    "clear": "Bersihkan filter",
+    "all": "Semua",
+    "yes": "Ya",
+    "no": "Tidak",
+    "operatorLabel": "Operator filter",
+    "valuePlaceholder": "Filter...",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Maks",
+    "listPlaceholder": "Pisahkan dengan koma"
+  },
+  "operators": {
+    "contains": "Mengandung",
+    "startsWith": "Diawali",
+    "endsWith": "Diakhiri",
+    "equals": "Sama dengan",
+    "notEquals": "Tidak sama",
+    "in": "Termasuk dalam",
+    "notIn": "Tidak termasuk",
+    "blank": "Kosong",
+    "notBlank": "Tidak kosong",
+    "between": "Di antara",
+    "gt": "Lebih dari",
+    "gte": "Lebih dari / sama",
+    "lt": "Kurang dari",
+    "lte": "Kurang dari / sama"
+  },
+  "empty": {
+    "title": "Tidak ada data ditemukan.",
+    "description": "Coba ubah kata kunci pencarian atau filter Anda."
+  },
+  "selection": {
+    "selectAll": "Pilih semua baris",
+    "selectRow": "Pilih baris"
+  },
+  "resize": {
+    "tooltip": "Seret untuk mengubah lebar, klik ganda untuk otomatis"
+  }
+}

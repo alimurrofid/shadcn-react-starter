@@ -7,7 +7,16 @@ import { defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['dist', 'src/components/ui'] },
+  {
+    ignores: [
+      'dist',
+      'coverage',
+      '.vitest-attachments',
+      'src/components/ui',
+      'src/api/schema.d.ts',
+      'public/mockServiceWorker.js',
+    ],
+  },
   {
     extends: [
       js.configs.recommended,

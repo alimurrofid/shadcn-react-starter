@@ -1,85 +1,149 @@
-import { Cross2Icon } from '@radix-ui/react-icons'
-import { type Table } from '@tanstack/react-table'
+import {
+  type ChangeEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import { useTranslation } from 'react-i18next'
+import type { Table } from '@tanstack/react-table'
+import { X } from 'lucide-react'
+import { isColumnFilterObject } from '@/lib/table-filters'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DataTableFacetedFilter } from './faceted-filter'
+import { type DataTableFacetedFilterConfig, useDataTableContext } from './table'
 import { DataTableViewOptions } from './view-options'
 
-type DataTableToolbarProps<TData> = {
+interface DataTableToolbarProps<TData> {
   table: Table<TData>
   searchPlaceholder?: string
   searchKey?: string
-  filters?: {
-    columnId: string
-    title: string
-    options: {
-      label: string
-      value: string
-      icon?: React.ComponentType<{ className?: string }>
-    }[]
-  }[]
+  filters?: DataTableFacetedFilterConfig[]
+  debounceMs?: number
+  showViewOptions?: boolean
+  children?: ReactNode
+}
+
+function readSearchValue(raw: unknown): string {
+  if (isColumnFilterObject(raw)) return String(raw.value ?? '')
+  if (raw !== undefined && raw !== null) return String(raw)
+  return ''
 }
 
 export function DataTableToolbar<TData>({
   table,
-  searchPlaceholder = 'Filter...',
+  searchPlaceholder,
   searchKey,
   filters = [],
+  debounceMs = 300,
+  showViewOptions = true,
+  children,
 }: DataTableToolbarProps<TData>) {
+  const { t } = useTranslation('table')
+  const dataTableContext = useDataTableContext()
+  const isGlobal = !searchKey
+
+  const targetColumn = searchKey ? table.getColumn(searchKey) : undefined
+  const externalValue = readSearchValue(
+    isGlobal ? table.getState().globalFilter : targetColumn?.getFilterValue()
+  )
+
+  const [draft, setDraft] = useState<string | null>(null)
+  const displayValue = draft ?? externalValue
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const applySearch = (nextValue: string) => {
+    if (isGlobal) {
+      table.setGlobalFilter(nextValue || undefined)
+    } else if (targetColumn) {
+      targetColumn.setFilterValue(nextValue || undefined)
+    }
+    setDraft(null)
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const nextValue = event.target.value
+    setDraft(nextValue)
+    if (timerRef.current) clearTimeout(timerRef.current)
+
+    if (!nextValue.trim()) {
+      applySearch('')
+      return
+    }
+
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null
+      applySearch(nextValue)
+    }, debounceMs)
+  }
+
   const isFiltered =
-    table.getState().columnFilters.length > 0 || table.getState().globalFilter
+    table.getState().columnFilters.length > 0 ||
+    Boolean(table.getState().globalFilter)
+
+  const handleReset = () => {
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = null
+    setDraft(null)
+    if (dataTableContext) {
+      dataTableContext.resetColumnFilters()
+    } else {
+      table.setColumnFilters([])
+    }
+    table.setGlobalFilter(undefined)
+  }
+
+  const placeholder = searchPlaceholder ?? t('toolbar.searchPlaceholder')
 
   return (
-    <div className='flex items-center justify-between'>
-      <div className='flex flex-1 flex-col-reverse items-start gap-y-2 sm:flex-row sm:items-center sm:space-x-2'>
-        {searchKey ? (
-          <Input
-            placeholder={searchPlaceholder}
-            value={
-              (table.getColumn(searchKey)?.getFilterValue() as string) ?? ''
-            }
-            onChange={(event) =>
-              table.getColumn(searchKey)?.setFilterValue(event.target.value)
-            }
-            className='h-8 w-37.5 lg:w-62.5'
-          />
-        ) : (
-          <Input
-            placeholder={searchPlaceholder}
-            value={table.getState().globalFilter ?? ''}
-            onChange={(event) => table.setGlobalFilter(event.target.value)}
-            className='h-8 w-37.5 lg:w-62.5'
-          />
-        )}
-        <div className='flex gap-x-2'>
-          {filters.map((filter) => {
-            const column = table.getColumn(filter.columnId)
-            if (!column) return null
-            return (
-              <DataTableFacetedFilter
-                key={filter.columnId}
-                column={column}
-                title={filter.title}
-                options={filter.options}
-              />
-            )
-          })}
-        </div>
+    <div className='flex flex-wrap items-center justify-between gap-2'>
+      <div className='flex flex-1 flex-wrap items-center gap-2'>
+        <Input
+          value={displayValue}
+          onChange={handleInputChange}
+          placeholder={placeholder}
+          aria-label={placeholder}
+          className='h-8 w-44 lg:w-64'
+        />
+
+        {filters.map((filter) => {
+          const column = table.getColumn(filter.column)
+          if (!column) return null
+          return (
+            <DataTableFacetedFilter
+              key={filter.column}
+              column={column}
+              title={filter.title}
+              options={filter.options}
+            />
+          )
+        })}
+
         {isFiltered && (
           <Button
+            type='button'
             variant='ghost'
-            onClick={() => {
-              table.resetColumnFilters()
-              table.setGlobalFilter('')
-            }}
+            size='sm'
             className='h-8 px-2 lg:px-3'
+            onClick={handleReset}
           >
-            Reset
-            <Cross2Icon className='ms-2 h-4 w-4' />
+            {t('toolbar.resetFilters')}
+            <X className='ml-1 size-4' />
           </Button>
         )}
       </div>
-      <DataTableViewOptions table={table} />
+
+      <div className='flex items-center gap-2'>
+        {showViewOptions && <DataTableViewOptions table={table} />}
+        {children}
+      </div>
     </div>
   )
 }

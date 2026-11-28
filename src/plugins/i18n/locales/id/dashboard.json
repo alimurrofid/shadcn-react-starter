@@ -1,0 +1,34 @@
+{
+  "title": "Dashboard",
+  "description": "Ringkasan metrik katalog, pengguna, dan hak akses sistem.",
+  "kpi": {
+    "productsTitle": "Total Produk",
+    "productsActive": "{{count}} produk aktif",
+    "usersTitle": "Total Pengguna",
+    "usersActive": "{{count}} pengguna aktif",
+    "rolesTitle": "Total Role",
+    "rolesHint": "Peran kontrol akses terdaftar",
+    "permissionsTitle": "Total Permission",
+    "permissionsHint": "Izin granular aktif dalam sistem",
+    "menusTitle": "Total Menu",
+    "menusHint": "Node navigasi terkonfigurasi"
+  },
+  "chart": {
+    "title": "Distribusi Sumber Daya",
+    "description": "Perbandingan jumlah entitas total dan aktif per modul.",
+    "totalLabel": "Total",
+    "activeLabel": "Aktif"
+  },
+  "overview": {
+    "title": "Ringkasan Modul",
+    "description": "Status ketersediaan data utama pada workspace ini.",
+    "module": "Modul",
+    "total": "Total",
+    "active": "Aktif",
+    "ratio": "Rasio Aktif"
+  },
+  "empty": {
+    "title": "Belum Ada Data Ringkasan",
+    "description": "Data statistik akan muncul setelah entitas tersedia."
+  }
+}

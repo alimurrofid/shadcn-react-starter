@@ -1,13 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, type RenderResult } from 'vitest-browser-react'
-import { userEvent } from 'vitest/browser'
-import { SearchProvider } from '@/context/search-provider'
-
-const COMMAND_MENU_PLACEHOLDER = 'Type a command or search...'
+import { I18nextProvider } from 'react-i18next'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { page, userEvent } from 'vitest/browser'
+import type { MenuNode } from '@/types/api'
+import { DEFAULT_LOCALE } from '@/plugins/i18n'
+import { i18n, setAppLocale } from '@/plugins/i18n/setup'
+import { useAuthStore } from '@/stores/auth-store'
+import { useThemeStore } from '@/stores/theme-store'
+import { Search } from '@/components/search'
+import { SearchProvider } from './search-provider'
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
-  setTheme: vi.fn(),
 }))
 
 vi.mock('@tanstack/react-router', async (importOriginal) => {
@@ -18,144 +22,130 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   }
 })
 
-vi.mock('@/context/theme-provider', () => ({
-  useTheme: () => ({ setTheme: mocks.setTheme }),
-}))
+const testMenus: MenuNode[] = [
+  {
+    m_menus_id: 1,
+    code: 'dashboard',
+    name: 'Dashboard',
+    url: '/dashboard',
+    icon: 'LayoutDashboard',
+    parent_id: null,
+    sort_order: 1,
+    permission_id: 1,
+    permission_code: 'dashboard.view',
+    is_active: true,
+    children: [],
+  },
+  {
+    m_menus_id: 4,
+    code: 'settings',
+    name: 'Pengaturan',
+    url: null,
+    icon: 'Settings',
+    parent_id: null,
+    sort_order: 2,
+    permission_id: null,
+    permission_code: null,
+    is_active: true,
+    children: [
+      {
+        m_menus_id: 5,
+        code: 'settings.users',
+        name: 'Pengguna',
+        url: '/settings/users',
+        icon: 'Users',
+        parent_id: 4,
+        sort_order: 1,
+        permission_id: 6,
+        permission_code: 'settings.users.view',
+        is_active: true,
+        children: [],
+      },
+    ],
+  },
+]
 
-type ShortcutModifier = 'Control' | 'Meta'
-
-async function renderWithSearchProvider() {
-  return await render(<SearchProvider>{null}</SearchProvider>)
+async function renderCommandPalette() {
+  return render(
+    <I18nextProvider i18n={i18n}>
+      <SearchProvider>
+        <Search />
+      </SearchProvider>
+    </I18nextProvider>
+  )
 }
 
-/**
- * Open the palette by shortcut, retrying while the keydown listener may not be mounted yet.
- * Waits between attempts so a successful toggle is not immediately undone by a second chord.
- */
-async function openCommandPalette(
-  screen: RenderResult,
-  modifier: ShortcutModifier = 'Control'
-) {
-  await vi.waitFor(
-    async () => {
-      const isCommandPaletteOpen =
-        document.querySelector(
-          `[placeholder="${COMMAND_MENU_PLACEHOLDER}"]`
-        ) !== null
-
-      if (!isCommandPaletteOpen) {
-        await userEvent.keyboard(`{${modifier}>}k{/${modifier}}`)
-      }
-
-      await expect
-        .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-        .toBeInTheDocument()
-    },
-    { interval: 50, timeout: 5000 }
-  )
+async function openPaletteViaShortcut(shortcut = '{Control>}k{/Control}') {
+  await userEvent.keyboard(shortcut)
+  await expect
+    .element(page.getByPlaceholder('Ketik perintah atau cari...'))
+    .toBeInTheDocument()
 }
 
 describe('SearchProvider and CommandMenu', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    window.localStorage.clear()
+    setAppLocale(DEFAULT_LOCALE)
+    useThemeStore.getState().resetTheme()
+    useAuthStore.setState({ menus: testMenus })
   })
 
-  it('renders the command palette when the palette is open', async () => {
-    const screen = await renderWithSearchProvider()
-    const { getByPlaceholder, getByText } = screen
+  afterEach(() => {
+    window.localStorage.clear()
+    setAppLocale(DEFAULT_LOCALE)
+    useAuthStore.setState({ menus: [] })
+  })
 
-    await openCommandPalette(screen)
+  it('opens the command palette via Search button and Ctrl + K / Cmd + K', async () => {
+    await renderCommandPalette()
 
+    await userEvent.click(page.getByRole('button', { name: /Cari/i }))
     await expect
-      .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
       .toBeInTheDocument()
-    await expect.element(getByText('Theme')).toBeInTheDocument()
-    await expect.element(getByText('Light')).toBeInTheDocument()
-    await expect.element(getByText('Dark')).toBeInTheDocument()
-    await expect.element(getByText('System')).toBeInTheDocument()
-    await expect.element(getByText('Dashboard')).toBeInTheDocument()
-  })
 
-  it('does not show the dialog content when search is closed', async () => {
-    const { getByPlaceholder } = await renderWithSearchProvider()
-
+    await userEvent.keyboard('{Escape}')
     await expect
-      .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
       .not.toBeInTheDocument()
+
+    await openPaletteViaShortcut('{Control>}k{/Control}')
+    await userEvent.keyboard('{Escape}')
+    await openPaletteViaShortcut('{Meta>}k{/Meta}')
   })
 
-  it.each([
-    ['Ctrl', 'Control'],
-    ['Cmd', 'Meta'],
-  ] as const)(
-    'opens the command menu when %s + K is pressed',
-    async (_label, modifier) => {
-      const screen = await renderWithSearchProvider()
+  it('navigates to top-level and nested menu items from the palette', async () => {
+    await renderCommandPalette()
+    await openPaletteViaShortcut()
 
-      await expect
-        .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-        .not.toBeInTheDocument()
-
-      await openCommandPalette(screen, modifier)
-
-      await expect
-        .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-        .toBeInTheDocument()
-    }
-  )
-
-  it('navigates to a top-level route and closes the palette when a nav item is selected', async () => {
-    const screen = await renderWithSearchProvider()
-
-    await openCommandPalette(screen)
-
-    await userEvent.click(screen.getByText('Tasks'))
-
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/tasks' })
+    await userEvent.click(page.getByRole('option', { name: /Dashboard/i }))
+    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/dashboard' })
     await expect
-      .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
+      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
       .not.toBeInTheDocument()
-  })
 
-  it('navigates for nested sidebar items (group with sub-items)', async () => {
-    const screen = await renderWithSearchProvider()
-    const { getByPlaceholder, getByRole } = screen
-
-    await openCommandPalette(screen)
-
-    await userEvent.click(getByRole('option', { name: 'Settings Account' }))
-
-    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/settings/account' })
-    await expect
-      .element(getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-      .not.toBeInTheDocument()
-  })
-
-  it('applies theme and closes the palette when a theme command is chosen', async () => {
-    const screen = await renderWithSearchProvider()
-
-    await openCommandPalette(screen)
-
-    await userEvent.click(screen.getByText('Dark'))
-
-    expect(mocks.setTheme).toHaveBeenCalledWith('dark')
-    await expect
-      .element(screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER))
-      .not.toBeInTheDocument()
-  })
-
-  it('shows empty state when the filter matches nothing', async () => {
-    const screen = await renderWithSearchProvider()
-
-    await openCommandPalette(screen)
-
-    await userEvent.fill(
-      screen.getByPlaceholder(COMMAND_MENU_PLACEHOLDER),
-      'zzzz-no-match-xxxx'
+    await openPaletteViaShortcut()
+    await userEvent.click(
+      page.getByRole('option', { name: /Pengaturan \/ Pengguna/i })
     )
+    expect(mocks.navigate).toHaveBeenCalledWith({ to: '/settings/users' })
+  })
 
+  it('applies theme mode and shows localized empty state on unmatched query', async () => {
+    await renderCommandPalette()
+    await openPaletteViaShortcut()
+
+    await userEvent.click(page.getByRole('option', { name: 'Terang' }))
+    expect(useThemeStore.getState().colorMode).toBe('light')
+
+    await openPaletteViaShortcut()
+    await userEvent.fill(
+      page.getByPlaceholder('Ketik perintah atau cari...'),
+      'zzzz-no-match'
+    )
     await expect
-      .element(screen.getByText('No results found.'))
+      .element(page.getByText('Tidak ada hasil ditemukan.'))
       .toBeInTheDocument()
   })
 })

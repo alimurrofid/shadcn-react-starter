@@ -13,7 +13,10 @@
 !README.md
 !eslint.config.js
 !postcss.config.js
+!AGENTS.md
+!knip.config.ts
 !.vscode/
 
-# Ignore auto generated routeTree.gen.ts
+# Ignore auto generated routeTree.gen.ts and schema.d.ts
 /src/routeTree.gen.ts
+/src/api/schema.d.ts

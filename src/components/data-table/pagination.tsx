@@ -1,11 +1,12 @@
+import { useTranslation } from 'react-i18next'
+import type { Table } from '@tanstack/react-table'
 import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  DoubleArrowLeftIcon,
-  DoubleArrowRightIcon,
-} from '@radix-ui/react-icons'
-import { type Table } from '@tanstack/react-table'
-import { cn, getPageNumbers } from '@/lib/utils'
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from 'lucide-react'
+import { PAGE_SIZES } from '@/constants/app'
 import { Button } from '@/components/ui/button'
 import {
   Select,
@@ -15,113 +16,93 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 
-type DataTablePaginationProps<TData> = {
+interface DataTablePaginationProps<TData> {
   table: Table<TData>
-  className?: string
 }
 
 export function DataTablePagination<TData>({
   table,
-  className,
 }: DataTablePaginationProps<TData>) {
-  const currentPage = table.getState().pagination.pageIndex + 1
-  const totalPages = table.getPageCount()
-  const pageNumbers = getPageNumbers(currentPage, totalPages)
+  const { t } = useTranslation('table')
+  const { pageIndex, pageSize } = table.getState().pagination
+  const currentPage = pageIndex + 1
+  const totalPages = Math.max(1, table.getPageCount())
+  const canPrevious = table.getCanPreviousPage()
+  const canNext = table.getCanNextPage()
 
   return (
-    <div
-      className={cn(
-        'flex items-center justify-between overflow-clip px-2',
-        '@max-2xl/content:flex-col-reverse @max-2xl/content:gap-4',
-        className
-      )}
-      style={{ overflowClipMargin: 1 }}
-    >
-      <div className='flex w-full items-center justify-between'>
-        <div className='flex w-25 items-center justify-center text-sm font-medium @2xl/content:hidden'>
-          Page {currentPage} of {totalPages}
-        </div>
-        <div className='flex items-center gap-2 @max-2xl/content:flex-row-reverse'>
+    <div className='flex items-center justify-between bg-background px-2 py-2'>
+      <div className='flex-1 text-xs text-muted-foreground'>
+        {table.getFilteredSelectedRowModel().rows.length > 0 &&
+          t('pagination.selectedCount', {
+            count: table.getFilteredSelectedRowModel().rows.length,
+          })}
+      </div>
+      <div className='flex items-center space-x-6 lg:space-x-8'>
+        <div className='flex items-center space-x-2'>
+          <p className='hidden text-sm font-medium md:block'>
+            {t('pagination.rowsPerPage')}
+          </p>
           <Select
-            value={`${table.getState().pagination.pageSize}`}
+            value={`${pageSize}`}
             onValueChange={(value) => {
-              table.setPageSize(Number(value))
+              const size = Number(value)
+              if (Number.isFinite(size) && size > 0) {
+                table.setPageSize(size)
+              }
             }}
           >
-            <SelectTrigger className='h-8 w-17.5'>
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
+            <SelectTrigger className='h-8 w-20'>
+              <SelectValue placeholder={`${pageSize}`} />
             </SelectTrigger>
             <SelectContent side='top'>
-              {[10, 20, 30, 40, 50].map((pageSize) => (
-                <SelectItem key={pageSize} value={`${pageSize}`}>
-                  {pageSize}
+              {PAGE_SIZES.map((size) => (
+                <SelectItem key={size} value={`${size}`}>
+                  {size}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <p className='hidden text-sm font-medium sm:block'>Rows per page</p>
         </div>
-      </div>
-
-      <div className='flex items-center sm:space-x-6 lg:space-x-8'>
-        <div className='flex w-25 items-center justify-center text-sm font-medium @max-3xl/content:hidden'>
-          Page {currentPage} of {totalPages}
+        <div className='flex items-center justify-center text-sm font-medium whitespace-nowrap'>
+          {t('pagination.pageOf', { page: currentPage, totalPages })}
         </div>
         <div className='flex items-center space-x-2'>
           <Button
             variant='outline'
-            className='size-8 p-0 @max-md/content:hidden'
-            onClick={() => table.setPageIndex(0)}
-            disabled={!table.getCanPreviousPage()}
+            className='hidden size-8 p-0 lg:flex'
+            disabled={!canPrevious}
+            onClick={() => table.firstPage()}
+            aria-label={t('pagination.firstPage')}
           >
-            <span className='sr-only'>Go to first page</span>
-            <DoubleArrowLeftIcon className='h-4 w-4' />
+            <ChevronsLeft className='size-4' />
           </Button>
           <Button
             variant='outline'
             className='size-8 p-0'
+            disabled={!canPrevious}
             onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
+            aria-label={t('pagination.prevPage')}
           >
-            <span className='sr-only'>Go to previous page</span>
-            <ChevronLeftIcon className='h-4 w-4' />
+            <ChevronLeft className='size-4' />
           </Button>
-
-          {/* Page number buttons */}
-          {pageNumbers.map((pageNumber, index) => (
-            <div key={`${pageNumber}-${index}`} className='flex items-center'>
-              {pageNumber === '...' ? (
-                <span className='px-1 text-sm text-muted-foreground'>...</span>
-              ) : (
-                <Button
-                  variant={currentPage === pageNumber ? 'default' : 'outline'}
-                  className='h-8 min-w-8 px-2'
-                  onClick={() => table.setPageIndex((pageNumber as number) - 1)}
-                >
-                  <span className='sr-only'>Go to page {pageNumber}</span>
-                  {pageNumber}
-                </Button>
-              )}
-            </div>
-          ))}
-
           <Button
             variant='outline'
             className='size-8 p-0'
+            disabled={!canNext}
             onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
+            aria-label={t('pagination.nextPage')}
           >
-            <span className='sr-only'>Go to next page</span>
-            <ChevronRightIcon className='h-4 w-4' />
+            <ChevronRight className='size-4' />
           </Button>
           <Button
             variant='outline'
-            className='size-8 p-0 @max-md/content:hidden'
-            onClick={() => table.setPageIndex(table.getPageCount() - 1)}
-            disabled={!table.getCanNextPage()}
+            className='hidden size-8 p-0 lg:flex'
+            disabled={!canNext}
+            onClick={() => table.lastPage()}
+            aria-label={t('pagination.lastPage')}
           >
-            <span className='sr-only'>Go to last page</span>
-            <DoubleArrowRightIcon className='h-4 w-4' />
+            <ChevronsRight className='size-4' />
           </Button>
         </div>
       </div>

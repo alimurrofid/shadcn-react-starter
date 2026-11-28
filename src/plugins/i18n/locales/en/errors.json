@@ -1,0 +1,69 @@
+{
+  "pages": {
+    "401": {
+      "code": "401",
+      "title": "Unauthorized Access",
+      "subtitle": "Authentication Required",
+      "description": "Please sign in with valid credentials to access this resource.",
+      "primaryAction": "Sign In",
+      "secondaryAction": "Go Back"
+    },
+    "403": {
+      "code": "403",
+      "title": "Access Forbidden",
+      "subtitle": "Insufficient Permissions",
+      "description": "You do not have the required permissions to view or manage this resource.",
+      "primaryAction": "Back to Home",
+      "secondaryAction": "Go Back"
+    },
+    "404": {
+      "code": "404",
+      "title": "Page Not Found",
+      "subtitle": "Oops! Page Not Found",
+      "description": "The page you are looking for does not exist or may have been moved.",
+      "primaryAction": "Back to Home",
+      "secondaryAction": "Go Back"
+    },
+    "419": {
+      "code": "419",
+      "title": "Session Expired",
+      "subtitle": "Security Token Expired",
+      "description": "Your security session has expired. Please sign in again to continue.",
+      "primaryAction": "Sign In Again",
+      "secondaryAction": "Go Back"
+    },
+    "500": {
+      "code": "500",
+      "title": "Internal Server Error",
+      "subtitle": "Oops! Something went wrong",
+      "description": "We apologize for the inconvenience. Please try again later.",
+      "primaryAction": "Retry",
+      "secondaryAction": "Back to Home"
+    },
+    "503": {
+      "code": "503",
+      "title": "Service Unavailable",
+      "subtitle": "Website Under Maintenance",
+      "description": "The system is temporarily down for maintenance and will be back shortly.",
+      "primaryAction": "Retry",
+      "secondaryAction": "Go Back"
+    }
+  },
+  "api": {
+    "unauthenticated": "Your session is invalid or has expired.",
+    "forbidden": "You do not have permission to perform this action.",
+    "notFound": "The requested record could not be found.",
+    "conflict": "Data conflict or resource is still in use.",
+    "rateLimited": "Too many requests. Please try again shortly.",
+    "validationFailed": "Validation failed. Please review your input.",
+    "internalError": "An internal server error occurred.",
+    "serviceUnavailable": "Service is currently unavailable.",
+    "generic": "An unexpected error occurred."
+  },
+  "access": {
+    "unauthorizedTitle": "Access Restricted",
+    "unauthorizedDescription": "You do not have permission to access this view or dataset.",
+    "errorTitle": "Failed to Load Data",
+    "errorDescription": "Something went wrong while fetching records from the server."
+  }
+}

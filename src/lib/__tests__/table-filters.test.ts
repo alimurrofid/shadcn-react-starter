@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'vitest'
+import {
+  parseDataTableQuery,
+  serializeDataTableQuery,
+} from '@/hooks/use-data-table-query'
+import {
+  columnFiltersToTableFilters,
+  operatorFilterFn,
+  tableFiltersToColumnFilters,
+} from '../table-filters'
+
+describe('table-filters and data-table-query helpers', () => {
+  it('evaluates all operatorFilterFn modes accurately', () => {
+    const row = (value: unknown) => ({ getValue: () => value })
+
+    expect(
+      operatorFilterFn(row('Indomie Goreng'), 'name', {
+        operator: 'contains',
+        value: 'goren',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Indomie'), 'name', {
+        operator: 'startsWith',
+        value: 'indo',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Indomie'), 'name', {
+        operator: 'endsWith',
+        value: 'mie',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Admin'), 'role', {
+        operator: 'equals',
+        value: 'admin',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Admin'), 'role', {
+        operator: 'notEquals',
+        value: 'Staff',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Snack'), 'category', {
+        operator: 'in',
+        value: ['Snack', 'Minuman'],
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('Snack'), 'category', {
+        operator: 'notIn',
+        value: ['Minuman'],
+      })
+    ).toBe(true)
+    expect(operatorFilterFn(row(''), 'note', { operator: 'blank' })).toBe(true)
+    expect(operatorFilterFn(row('abc'), 'note', { operator: 'notBlank' })).toBe(
+      true
+    )
+    expect(
+      operatorFilterFn(row(500), 'price', {
+        operator: 'between',
+        value: 100,
+        valueTo: 600,
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(500), 'price', { operator: 'gt', value: '400' })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(500), 'price', { operator: 'gte', value: '500' })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(500), 'price', { operator: 'lt', value: '600' })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(500), 'price', { operator: 'lte', value: '500' })
+    ).toBe(true)
+  })
+
+  it('roundtrips ColumnFiltersState and TableFilter[] including between, numbers, and booleans', () => {
+    const columnTypes = {
+      price: 'number' as const,
+      is_active: 'boolean' as const,
+      name: 'text' as const,
+    }
+
+    const tableFilters = columnFiltersToTableFilters(
+      [
+        { id: 'name', value: { operator: 'startsWith', value: 'Indo' } },
+        {
+          id: 'price',
+          value: { operator: 'between', value: '100', valueTo: '500' },
+        },
+        { id: 'is_active', value: { operator: 'equals', value: 'true' } },
+      ],
+      { columnTypes }
+    )
+
+    expect(tableFilters).toEqual([
+      { id: 'name', value: { operator: 'startsWith', value: 'Indo' } },
+      { id: 'price', value: { operator: 'between', value: [100, 500] } },
+      { id: 'is_active', value: { operator: 'equals', value: true } },
+    ])
+
+    const backToColumns = tableFiltersToColumnFilters(tableFilters, {
+      columnTypes,
+    })
+    expect(backToColumns).toEqual([
+      { id: 'name', value: { operator: 'startsWith', value: 'Indo' } },
+      { id: 'price', value: { operator: 'between', value: 100, valueTo: 500 } },
+      { id: 'is_active', value: { operator: 'equals', value: true } },
+    ])
+  })
+
+  it('parses and serializes URL query parameters cleanly with sort allowlist', () => {
+    const defaults = {
+      defaultSort: 'created_at',
+      defaultDir: 'desc' as const,
+      allowedSorts: ['created_at', 'name'] as const,
+    }
+
+    const parsed = parseDataTableQuery(
+      {
+        page: '3',
+        per_page: '20',
+        search: 'kopi',
+        sort: 'forbidden_field',
+        dir: 'asc',
+        filters: JSON.stringify([{ id: 'name', value: 'kopi' }]),
+      },
+      defaults
+    )
+
+    expect(parsed.page).toBe(3)
+    expect(parsed.perPage).toBe(20)
+    expect(parsed.search).toBe('kopi')
+    expect(parsed.sort).toBe('created_at')
+    expect(parsed.dir).toBe('asc')
+    expect(parsed.filters).toHaveLength(1)
+
+    const serialized = serializeDataTableQuery(parsed, defaults)
+    expect(serialized).toEqual({
+      page: 3,
+      per_page: 20,
+      search: 'kopi',
+      sort: 'created_at',
+      dir: 'asc',
+      filters: JSON.stringify([{ id: 'name', value: 'kopi' }]),
+    })
+  })
+})

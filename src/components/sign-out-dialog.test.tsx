@@ -1,16 +1,20 @@
+import { I18nextProvider } from 'react-i18next'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { DEFAULT_LOCALE } from '@/plugins/i18n'
+import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import { SignOutDialog } from './sign-out-dialog'
 
-const navigate = vi.fn()
-const reset = vi.fn()
+const mocks = vi.hoisted(() => ({
+  logout: vi.fn(),
+}))
 
-const MOCK_HREF = 'https://app.test/dashboard?tab=1'
+const MOCK_HREF = '/dashboard?tab=1'
 
-vi.mock('@/stores/auth-store', () => ({
-  useAuthStore: () => ({
-    auth: { reset },
+vi.mock('@/hooks/use-auth', () => ({
+  useAuth: () => ({
+    logout: mocks.logout,
   }),
 }))
 
@@ -18,7 +22,6 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-router')>()
   return {
     ...actual,
-    useNavigate: () => navigate,
     useLocation: () => ({ href: MOCK_HREF }),
   }
 })
@@ -26,31 +29,32 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
 describe('SignOutDialog', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    setAppLocale(DEFAULT_LOCALE)
   })
 
-  it('calls auth.reset and navigates to sign-in with current location as redirect', async () => {
+  it('calls logout with current location when confirm is clicked', async () => {
+    mocks.logout.mockResolvedValueOnce(undefined)
+
     const { getByRole } = await render(
-      <SignOutDialog open onOpenChange={vi.fn()} />
+      <I18nextProvider i18n={i18n}>
+        <SignOutDialog open onOpenChange={vi.fn()} />
+      </I18nextProvider>
     )
 
-    await userEvent.click(getByRole('button', { name: /^Sign out$/i }))
+    await userEvent.click(getByRole('button', { name: /^Keluar$/i }))
 
-    expect(reset).toHaveBeenCalledOnce()
-    expect(navigate).toHaveBeenCalledWith({
-      to: '/sign-in',
-      search: { redirect: MOCK_HREF },
-      replace: true,
-    })
+    expect(mocks.logout).toHaveBeenCalledWith(MOCK_HREF)
   })
 
-  it('does not call reset or navigate when Cancel is clicked', async () => {
+  it('does not call logout when cancel is clicked', async () => {
     const { getByRole } = await render(
-      <SignOutDialog open onOpenChange={vi.fn()} />
+      <I18nextProvider i18n={i18n}>
+        <SignOutDialog open onOpenChange={vi.fn()} />
+      </I18nextProvider>
     )
 
-    await userEvent.click(getByRole('button', { name: /^Cancel$/i }))
+    await userEvent.click(getByRole('button', { name: /^Batal$/i }))
 
-    expect(reset).not.toHaveBeenCalled()
-    expect(navigate).not.toHaveBeenCalled()
+    expect(mocks.logout).not.toHaveBeenCalled()
   })
 })

@@ -28,19 +28,22 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify OpenAPI generated types are up to date
+        run: pnpm api:check
+
       - name: Lint the code
         run: pnpm lint
 
-      # - name: Analyze unused files and dependencies
-      #   run: pnpm knip
-
-      - name: Run Prettier check
+      - name: Check formatting
         run: pnpm format:check
 
-      - name: Install browsers
+      - name: Analyze unused files and dependencies
+        run: pnpm knip
+
+      - name: Install Playwright browsers
         run: pnpm test:browser:install
 
-      - name: Run tests
+      - name: Run unit and browser tests
         run: pnpm test
 
       - name: Build the project

@@ -1,0 +1,67 @@
+{
+  "title": "Products",
+  "description": "Manage product catalog items, pricing, stock, and active state.",
+  "actions": {
+    "add": "Add Product",
+    "edit": "Edit Product",
+    "detail": "Product Details",
+    "delete": "Delete Product",
+    "bulkDelete": "Delete Selected ({{count}})"
+  },
+  "columns": {
+    "code": "SKU Code",
+    "name": "Product Name",
+    "brand": "Brand",
+    "category": "Category",
+    "unit": "Unit",
+    "price": "Price",
+    "stock": "Stock",
+    "status": "Status",
+    "updatedAt": "Updated At"
+  },
+  "filters": {
+    "searchPlaceholder": "Search code, name, brand, or category...",
+    "statusLabel": "Status"
+  },
+  "form": {
+    "createTitle": "Add New Product",
+    "editTitle": "Edit Product",
+    "detailTitle": "Product Details",
+    "createDesc": "Fill in the product details below.",
+    "editDesc": "Update the selected product information.",
+    "codeLabel": "SKU Code",
+    "codePlaceholder": "e.g. SKU-001",
+    "nameLabel": "Product Name",
+    "namePlaceholder": "Enter product name",
+    "brandLabel": "Brand",
+    "brandPlaceholder": "Optional",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "Optional",
+    "unitLabel": "Unit",
+    "unitPlaceholder": "pcs, bottle, box...",
+    "priceLabel": "Price (IDR)",
+    "stockLabel": "Stock",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Notes or product description",
+    "isActiveLabel": "Active Status",
+    "isActiveDesc": "Active products are visible across operational lists."
+  },
+  "confirm": {
+    "deleteTitle": "Delete Product",
+    "deleteDesc": "Are you sure you want to delete product \"{{name}}\"?",
+    "bulkDeleteTitle": "Delete Selected Products",
+    "bulkDeleteDesc": "Are you sure you want to delete {{count}} selected products?"
+  },
+  "toast": {
+    "created": "Product created successfully.",
+    "updated": "Product updated successfully.",
+    "deleted": "Product deleted successfully.",
+    "bulkDeleted": "{{count}} products deleted successfully."
+  },
+  "validation": {
+    "codeRequired": "SKU code is required.",
+    "nameRequired": "Product name is required.",
+    "priceMin": "Price must be zero or greater.",
+    "stockMin": "Stock must be zero or greater."
+  }
+}

@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Check, Moon, Sun } from 'lucide-react'
+import { useThemeStore } from '@/stores/theme-store'
 import { cn } from '@/lib/utils'
-import { useTheme } from '@/context/theme-provider'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -11,15 +11,9 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 export function ThemeSwitch() {
-  const { theme, setTheme } = useTheme()
-
-  /* Update theme-color meta tag
-   * when theme is updated */
-  useEffect(() => {
-    const themeColor = theme === 'dark' ? '#020817' : '#fff'
-    const metaThemeColor = document.querySelector("meta[name='theme-color']")
-    if (metaThemeColor) metaThemeColor.setAttribute('content', themeColor)
-  }, [theme])
+  const { t } = useTranslation('common')
+  const colorMode = useThemeStore((state) => state.colorMode)
+  const setColorMode = useThemeStore((state) => state.setColorMode)
 
   return (
     <DropdownMenu modal={false}>
@@ -27,29 +21,29 @@ export function ThemeSwitch() {
         <Button variant='ghost' size='icon' className='scale-95 rounded-full'>
           <Sun className='size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90' />
           <Moon className='absolute size-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0' />
-          <span className='sr-only'>Toggle theme</span>
+          <span className='sr-only'>{t('theme.mode')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          Light{' '}
+        <DropdownMenuItem onClick={() => setColorMode('light')}>
+          {t('theme.light')}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'light' && 'hidden')}
+            className={cn('ml-auto', colorMode !== 'light' && 'hidden')}
           />
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          Dark
+        <DropdownMenuItem onClick={() => setColorMode('dark')}>
+          {t('theme.dark')}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'dark' && 'hidden')}
+            className={cn('ml-auto', colorMode !== 'dark' && 'hidden')}
           />
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          System
+        <DropdownMenuItem onClick={() => setColorMode('system')}>
+          {t('theme.system')}
           <Check
             size={14}
-            className={cn('ms-auto', theme !== 'system' && 'hidden')}
+            className={cn('ml-auto', colorMode !== 'system' && 'hidden')}
           />
         </DropdownMenuItem>
       </DropdownMenuContent>

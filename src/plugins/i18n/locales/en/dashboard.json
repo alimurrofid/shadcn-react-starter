@@ -1,0 +1,34 @@
+{
+  "title": "Dashboard",
+  "description": "Overview of catalog metrics, user accounts, and RBAC resources.",
+  "kpi": {
+    "productsTitle": "Total Products",
+    "productsActive": "{{count}} active products",
+    "usersTitle": "Total Users",
+    "usersActive": "{{count}} active users",
+    "rolesTitle": "Total Roles",
+    "rolesHint": "Registered RBAC role definitions",
+    "permissionsTitle": "Total Permissions",
+    "permissionsHint": "Granular system permissions",
+    "menusTitle": "Total Menus",
+    "menusHint": "Configured navigation nodes"
+  },
+  "chart": {
+    "title": "Resource Distribution",
+    "description": "Total vs active counts across core modules.",
+    "totalLabel": "Total",
+    "activeLabel": "Active"
+  },
+  "overview": {
+    "title": "Module Summary",
+    "description": "Availability summary across resources in this workspace.",
+    "module": "Module",
+    "total": "Total",
+    "active": "Active",
+    "ratio": "Active Ratio"
+  },
+  "empty": {
+    "title": "No Summary Data",
+    "description": "Statistics will appear once domain records are created."
+  }
+}

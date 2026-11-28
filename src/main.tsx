@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
-import { AxiosError } from 'axios'
+import { I18nextProvider } from 'react-i18next'
 import {
   QueryCache,
   QueryClient,
@@ -8,11 +8,19 @@ import {
 } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { useAuthStore } from '@/stores/auth-store'
+import { registerApiClientHandlers } from '@/api/client'
+import { isApiError } from '@/api/errors'
+import { i18n } from '@/plugins/i18n/setup'
+import {
+  registerSessionClearedHandler,
+  useAuthStore,
+} from '@/stores/auth-store'
+import { hydrateThemeDocument } from '@/stores/theme-store'
 import { handleServerError } from '@/lib/handle-server-error'
-import { DirectionProvider } from './context/direction-provider'
-import { FontProvider } from './context/font-provider'
-import { ThemeProvider } from './context/theme-provider'
+import { sanitizeRedirect } from '@/lib/redirect'
+import { envError } from '@/utils/env'
+import { LOGIN_PATH } from '@/constants/app'
+import { USE_MOCK } from '@/constants/app-config'
 // Generated Routes
 import { routeTree } from './routeTree.gen'
 // Styles
@@ -22,50 +30,57 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: (failureCount, error) => {
-        // eslint-disable-next-line no-console
-        if (import.meta.env.DEV) console.log({ failureCount, error })
+        if (
+          isApiError(error) &&
+          error.status >= 400 &&
+          error.status < 500 &&
+          error.status !== 408 &&
+          error.status !== 429
+        ) {
+          return false
+        }
 
-        if (failureCount >= 0 && import.meta.env.DEV) return false
-        if (failureCount > 3 && import.meta.env.PROD) return false
-
-        return !(
-          error instanceof AxiosError &&
-          [401, 403].includes(error.response?.status ?? 0)
-        )
+        if (import.meta.env.DEV) return false
+        return failureCount < 3
       },
       refetchOnWindowFocus: import.meta.env.PROD,
-      staleTime: 10 * 1000, // 10s
+      staleTime: 5 * 60 * 1000,
     },
     mutations: {
       onError: (error) => {
         handleServerError(error)
 
-        if (error instanceof AxiosError) {
-          if (error.response?.status === 304) {
-            toast.error('Content not modified!')
-          }
+        if (isApiError(error) && error.status === 304) {
+          toast.error(i18n.t('common:toast.noContent'))
         }
       },
     },
   },
   queryCache: new QueryCache({
     onError: (error) => {
-      if (error instanceof AxiosError) {
-        if (error.response?.status === 401) {
-          toast.error('Session expired!')
-          useAuthStore.getState().auth.reset()
-          const redirect = `${router.history.location.href}`
-          router.navigate({ to: '/sign-in', search: { redirect } })
+      if (!isApiError(error)) return
+
+      if (error.status === 401) {
+        const state = useAuthStore.getState()
+        const wasAuthenticated = state.isAuthenticated
+        state.reset()
+        if (wasAuthenticated) {
+          toast.error(i18n.t('auth:signIn.sessionExpired'))
         }
-        if (error.response?.status === 500) {
-          toast.error('Internal Server Error!')
-          // Only navigate to error page in production to avoid disrupting HMR in development
-          if (import.meta.env.PROD) {
-            router.navigate({ to: '/500' })
-          }
+        if (!router.state.location.pathname.startsWith(LOGIN_PATH)) {
+          const redirect = sanitizeRedirect(router.history.location.href)
+          void router.navigate({
+            to: LOGIN_PATH,
+            search: { redirect },
+            replace: true,
+          })
         }
-        if (error.response?.status === 403) {
-          // router.navigate("/forbidden", { replace: true });
+      }
+
+      if (error.status === 500) {
+        toast.error(i18n.t('errors:api.internalError'))
+        if (import.meta.env.PROD) {
+          void router.navigate({ to: '/500' })
         }
       }
     },
@@ -87,21 +102,58 @@ declare module '@tanstack/react-router' {
   }
 }
 
-// Render the app
-const rootElement = document.getElementById('root')!
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement)
-  root.render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <ThemeProvider>
-          <FontProvider>
-            <DirectionProvider>
-              <RouterProvider router={router} />
-            </DirectionProvider>
-          </FontProvider>
-        </ThemeProvider>
-      </QueryClientProvider>
-    </StrictMode>
-  )
+registerSessionClearedHandler(() => {
+  queryClient.clear()
+})
+
+registerApiClientHandlers({
+  onAuthContext: (context) => {
+    useAuthStore.getState().setAuthContext(context)
+  },
+  onSessionExpired: () => {
+    const state = useAuthStore.getState()
+    const wasAuthenticated = state.isAuthenticated
+    state.reset()
+    if (wasAuthenticated) {
+      toast.error(i18n.t('auth:signIn.sessionExpired'))
+    }
+    if (!router.state.location.pathname.startsWith(LOGIN_PATH)) {
+      const redirect = sanitizeRedirect(router.history.location.href)
+      void router.navigate({
+        to: LOGIN_PATH,
+        search: { redirect },
+        replace: true,
+      })
+    }
+  },
+})
+
+async function bootstrapApp() {
+  hydrateThemeDocument()
+
+  if (USE_MOCK) {
+    const { worker } = await import('@/mocks/browser')
+    await worker.start({ onUnhandledFrame: 'bypass' })
+  }
+
+  if (envError) {
+    toast.error(i18n.t('common:toast.invalidEnv'))
+  }
+
+  // Render the app
+  const rootElement = document.getElementById('root')!
+  if (!rootElement.innerHTML) {
+    const root = ReactDOM.createRoot(rootElement)
+    root.render(
+      <StrictMode>
+        <I18nextProvider i18n={i18n}>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </I18nextProvider>
+      </StrictMode>
+    )
+  }
 }
+
+void bootstrapApp()

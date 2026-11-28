@@ -1,76 +1,145 @@
-import { clearCookies } from '@/test-utils/cookies'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import type { AuthContext } from '@/types/api'
+import { ApiError } from '@/api/errors'
+import * as authService from '@/api/services/auth'
+import { registerSessionClearedHandler, useAuthStore } from './auth-store'
 
-async function importAuthStore() {
-  const { useAuthStore } = await import('./auth-store')
-  return useAuthStore
-}
+vi.mock('@/api/services/auth', () => ({
+  getMe: vi.fn(),
+  login: vi.fn(),
+  logout: vi.fn(),
+}))
 
-const sampleUser = {
-  accountNo: 'ACC-1',
-  email: 'user@example.com',
-  role: ['user'],
-  exp: 1_700_000_000,
+const sampleContext: AuthContext = {
+  user: {
+    m_users_id: 1,
+    name: 'Super Admin',
+    username: 'superadmin',
+    email: 'superadmin@example.com',
+    phone: null,
+    address: null,
+    is_active: true,
+    last_login_at: '2026-01-01T00:00:00.000Z',
+    created_at: '2026-01-01T00:00:00.000Z',
+    updated_at: null,
+  },
+  permissions: ['dashboard.view', 'products.view', 'users.view'],
+  menus: [
+    {
+      m_menus_id: 1,
+      code: 'dashboard',
+      name: 'Dashboard',
+      url: '/dashboard',
+      icon: 'LayoutDashboard',
+      parent_id: null,
+      sort_order: 1,
+      permission_id: 1,
+      permission_code: 'dashboard.view',
+      is_active: true,
+      children: [],
+    },
+  ],
 }
 
 describe('useAuthStore', () => {
   beforeEach(() => {
-    clearCookies()
-    vi.resetModules()
+    vi.clearAllMocks()
+    window.localStorage.clear()
+    registerSessionClearedHandler(null)
+    useAuthStore.setState({
+      user: null,
+      permissions: [],
+      menus: [],
+      isAuthenticated: false,
+      isBootstrapped: false,
+      isBootstrapping: false,
+      networkFailure: false,
+    })
   })
 
-  it('starts with an empty access token when nothing is persisted', async () => {
-    const useAuthStore = await importAuthStore()
-
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
-    expect(useAuthStore.getState().auth.user).toBeNull()
+  it('starts unauthenticated in memory without writing user data to storage', () => {
+    const state = useAuthStore.getState()
+    expect(state.user).toBeNull()
+    expect(state.permissions).toEqual([])
+    expect(state.menus).toEqual([])
+    expect(state.isAuthenticated).toBe(false)
+    expect(window.localStorage.length).toBe(0)
   })
 
-  it('persists access token so a new store instance reads it back', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('session-token')
+  it('bootstraps once concurrently and populates user, permissions, and menus', async () => {
+    vi.mocked(authService.getMe).mockResolvedValue(sampleContext)
 
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
+    const [first, second] = await Promise.all([
+      useAuthStore.getState().bootstrap(),
+      useAuthStore.getState().bootstrap(),
+    ])
 
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe(
-      'session-token'
+    expect(first).toBe(true)
+    expect(second).toBe(true)
+    expect(authService.getMe).toHaveBeenCalledTimes(1)
+
+    const state = useAuthStore.getState()
+    expect(state.isAuthenticated).toBe(true)
+    expect(state.user?.username).toBe('superadmin')
+    expect(state.hasPermission('dashboard.view')).toBe(true)
+    expect(state.hasAnyPermission(['missing.perm', 'users.view'])).toBe(true)
+    expect(state.hasAllPermissions(['dashboard.view', 'products.view'])).toBe(
+      true
     )
+    expect(state.hasAllPermissions(['dashboard.view', 'roles.delete'])).toBe(
+      false
+    )
+    expect(window.localStorage.length).toBe(0)
   })
 
-  it('clears persisted access token when resetAccessToken is used', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('to-clear')
-    useAuthStore.getState().auth.resetAccessToken()
+  it('marks bootstrapped and unauthenticated on 401 without setting networkFailure', async () => {
+    vi.mocked(authService.getMe).mockRejectedValue(
+      new ApiError({
+        status: 401,
+        code: 'UNAUTHENTICATED',
+        message: 'Unauthorized',
+      })
+    )
 
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
+    const ok = await useAuthStore.getState().bootstrap()
 
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
+    expect(ok).toBe(false)
+    const state = useAuthStore.getState()
+    expect(state.isAuthenticated).toBe(false)
+    expect(state.isBootstrapped).toBe(true)
+    expect(state.networkFailure).toBe(false)
   })
 
-  it('updates the signed-in user via setUser', async () => {
-    const useAuthStore = await importAuthStore()
+  it('flags networkFailure on non-401 errors so future guards can retry', async () => {
+    vi.mocked(authService.getMe).mockRejectedValue(new Error('Network down'))
 
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
+    const ok = await useAuthStore.getState().bootstrap()
 
-    expect(useAuthStore.getState().auth.user).toEqual(sampleUser)
+    expect(ok).toBe(false)
+    const state = useAuthStore.getState()
+    expect(state.isAuthenticated).toBe(false)
+    expect(state.isBootstrapped).toBe(false)
+    expect(state.networkFailure).toBe(true)
   })
 
-  it('reset clears user and access token and drops persistence', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('will-be-cleared')
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
+  it('logs in, clears session on logout, and triggers reset callback', async () => {
+    const onCleared = vi.fn()
+    registerSessionClearedHandler(onCleared)
+    vi.mocked(authService.login).mockResolvedValue(sampleContext)
+    vi.mocked(authService.logout).mockResolvedValue(undefined)
 
-    useAuthStore.getState().auth.reset()
+    await useAuthStore.getState().login({
+      username: 'superadmin',
+      password: 'password',
+      remember: false,
+    })
+    expect(useAuthStore.getState().isAuthenticated).toBe(true)
 
-    expect(useAuthStore.getState().auth.user).toBeNull()
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
+    await useAuthStore.getState().logout()
 
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.user).toBeNull()
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
+    expect(authService.logout).toHaveBeenCalledOnce()
+    expect(useAuthStore.getState().isAuthenticated).toBe(false)
+    expect(useAuthStore.getState().user).toBeNull()
+    expect(onCleared).toHaveBeenCalledOnce()
   })
 })

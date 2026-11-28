@@ -1,37 +1,69 @@
-import { useLayout } from '@/context/layout-provider'
+import { useState } from 'react'
+import { useSidebarConfigStore } from '@/stores/sidebar-config-store'
+import { useSidebarNavigation } from '@/hooks/use-sidebar-navigation'
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
+  useSidebar,
 } from '@/components/ui/sidebar'
-// import { AppTitle } from './app-title'
-import { sidebarData } from './data/sidebar-data'
+import { AppTitle } from './app-title'
 import { NavGroup } from './nav-group'
 import { NavUser } from './nav-user'
-import { SidebarSponsors } from './sidebar-sponsors'
-import { TeamSwitcher } from './team-switcher'
 
 export function AppSidebar() {
-  const { collapsible, variant } = useLayout()
-  return (
-    <Sidebar collapsible={collapsible} variant={variant}>
-      <SidebarHeader>
-        <TeamSwitcher teams={sidebarData.teams} />
+  const variant = useSidebarConfigStore((state) => state.variant)
+  const collapsible = useSidebarConfigStore((state) => state.collapsible)
+  const { open, setOpen, isMobile } = useSidebar()
+  const [expandedByHover, setExpandedByHover] = useState(false)
 
-        {/* Replace <TeamSwitch /> with the following <AppTitle />
-         /* if you want to use the normal app title instead of TeamSwitch dropdown */}
-        {/* <AppTitle /> */}
+  const {
+    menuMode,
+    visibleItems,
+    activeParentNode,
+    isRouteActive,
+    enterSubmenu,
+    exitSubmenu,
+  } = useSidebarNavigation()
+
+  const handleMouseEnter = () => {
+    if (menuMode === 'hover' && !isMobile && !open) {
+      setExpandedByHover(true)
+      setOpen(true)
+    }
+  }
+
+  const handleMouseLeave = () => {
+    if (expandedByHover) {
+      setExpandedByHover(false)
+      setOpen(false)
+    }
+  }
+
+  return (
+    <Sidebar
+      collapsible={collapsible}
+      variant={variant}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <SidebarHeader>
+        <AppTitle />
       </SidebarHeader>
       <SidebarContent>
-        {sidebarData.navGroups.map((props) => (
-          <NavGroup key={props.title} {...props} />
-        ))}
+        <NavGroup
+          items={visibleItems}
+          menuMode={menuMode}
+          activeParentNode={activeParentNode}
+          isRouteActive={isRouteActive}
+          onEnterSubmenu={enterSubmenu}
+          onExitSubmenu={exitSubmenu}
+        />
       </SidebarContent>
       <SidebarFooter>
-        <SidebarSponsors />
-        <NavUser user={sidebarData.user} />
+        <NavUser />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
