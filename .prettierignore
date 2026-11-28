@@ -15,6 +15,7 @@
 !postcss.config.js
 !AGENTS.md
 !knip.config.ts
+!.agents/
 !.vscode/
 
 # Ignore auto generated routeTree.gen.ts and schema.d.ts

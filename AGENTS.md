@@ -54,3 +54,6 @@ Note: If you add, rename, move, or remove route files in `src/routes/**`, run `p
    - Pair React Hook Form + `@hookform/resolvers/zod` with form-specific schemas (`create*FormSchema()`) and payload normalizers (`to*Payload()`).
    - Map backend `422` validation errors with `applyFormApiError` and focus invalid controls via `focusFirstInvalidField`. Use RHF `form.setError('root', ...)` rather than `setState` inside `useEffect` (React Compiler compliance).
    - Paginated resource tables use `useServerDataTable` + URL-synced search schemas (`dataTableSearchSchema`) + `DataTable`.
+
+7. **Project Skills (`.agents/skills/`):**
+   - Conventional Commits workflow and project commit scopes are documented in [`.agents/skills/conventional-commit/SKILL.md`](.agents/skills/conventional-commit/SKILL.md).
