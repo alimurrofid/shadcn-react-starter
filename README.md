@@ -1,57 +1,180 @@
-# Shadcn React Starter
+<div align="center">
+  <img src="./public/images/favicon.svg" alt="Shadcn React Starter Logo" width="100" />
+  <h1>Shadcn React Starter</h1>
+  <p><i>Admin frontend starter built with React 19, Vite, TypeScript, shadcn/ui, and Tailwind CSS — powered by a contract-first OpenAPI client.</i></p>
 
-Production-ready React admin dashboard template aligned with a NestJS OpenAPI backend contract, built with React 19, Vite, TypeScript, Tailwind CSS v4, shadcn/ui, TanStack Router/Query/Table, Zustand, React Hook Form + Zod, Recharts, i18next, and MSW.
+  <!-- Badges -->
+  <p>
+    <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=18181B" alt="React" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/shadcn%2Fui-18181B?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" />
+    <img src="https://img.shields.io/badge/Zustand-443E38?style=for-the-badge&logo=react&logoColor=white" alt="Zustand" />
+    <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Query" />
+    <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
+  </p>
+</div>
 
-## Features
+---
 
-- **Contract-First API Client:** OpenAPI types generated from `contract/openapi.json` via `openapi-typescript`, typed `openapi-fetch` client with cookie auth, CSRF double-submit + `419` auto-retry, and structured `ApiError` handling.
-- **Session & RBAC Guards:** In-memory Zustand auth store (`GET /auth/me` bootstrap), TanStack Router `beforeLoad` route & permission guards, dynamic sidebar navigation and breadcrumbs derived from the backend menu tree.
-- **Standalone Development via MSW:** Optional Mock Service Worker (`VITE_USE_MOCK=true`) covering auth, dashboard summary, products, users, roles, permissions, role-permissions, user-access, and menu tree endpoints.
-- **Domain Modules:** Dashboard analytics (`recharts`), Products CRUD, My Profile & Password change, Users (list, create, detail, edit), Roles, Permissions, Role Permissions assignment, User Access (roles & direct permissions), and drag-and-drop Menu Management.
-- **Enterprise DataTable:** Server/client pagination, multi-column operator filters, column sorting, drag-reorder, column resize/autosize, column pinning, row selection, bulk actions, and URL query sync.
-- **Internationalization & Formatting:** Indonesian (`id`, default) and English (`en`) translations across 7 typed namespaces, plus `id-ID` / `Asia/Jakarta` / `IDR` formatters.
-- **Theming & Shell:** Light/dark/system mode, 8 preset color themes, border radius controls, and 3 sidebar navigation modes (`hover`, `collapsible`, `vercel`).
-- **Dual Testing Setup:** Vitest unit suite (`happy-dom`) and real headless Chromium component/integration suite (`playwright`).
+## Overview
 
-## Getting Started
+Shadcn React Starter is a frontend foundation for building admin applications with React 19 and TypeScript.
+It combines shadcn/ui components, reusable data tables, form validation, permission-aware navigation, and a contract-first API client into a single starting point.
+The goal is simple: spend less time setting up common admin functionality and more time building the application itself.
 
-1. **Install dependencies:**
+## What's included
 
-   ```bash
-   pnpm install
-   ```
+- **Authentication** — Cookie-based sessions (`GET /auth/me` bootstrap), CSRF protection with `419` auto-retry, and single-flight token refresh.
+- **Access control** — Permission-aware TanStack Router `beforeLoad` guards, navigation, and UI actions.
+- **Navigation** — Dynamic menu trees with nested navigation and drag-and-drop menu management.
+- **Data tables** — Server/client pagination, multi-column filtering, sorting, column visibility, pinning, resizing, drag-reorder, bulk actions, and URL query sync.
+- **Forms** — React Hook Form and Zod integration with server-side `422` validation errors and invalid-field focus.
+- **CRUD modules** — Dashboard analytics, products, profile & password management, users (`list`, `create`, `detail`, `edit`), roles, permissions, role permissions, user access, and menus.
+- **UI customization** — Light, dark, and system themes, preset colors, border radius controls, and sidebar layouts (`hover`, `collapsible`, `vercel`).
+- **Command menu** — Keyboard-accessible navigation with `Ctrl/⌘ + K`.
+- **Localization** — Indonesian (default) and English translations across 7 typed i18next namespaces.
+- **Formatting** — Indonesian locale defaults (`id-ID`), Jakarta timezone (`Asia/Jakarta`), and IDR currency formatting.
+- **API integration** — TypeScript API types generated from an OpenAPI contract.
+- **Mock API** — MSW support for standalone frontend development without a running backend.
 
-2. **Configure environment:**
+## Tech stack
 
-   ```bash
-   cp .env.example .env
-   ```
+| Area            | Technology                                    |
+| --------------- | --------------------------------------------- |
+| Framework       | React 19, TypeScript                          |
+| Build           | Vite 8, TanStack Router                       |
+| Components      | shadcn/ui, Radix UI, Lucide                   |
+| Styling         | Tailwind CSS 4                                |
+| State           | Zustand                                       |
+| Server state    | TanStack React Query                          |
+| Tables          | TanStack React Table                          |
+| Forms           | React Hook Form, Zod                          |
+| Charts          | Recharts                                      |
+| Localization    | i18next, react-i18next                        |
+| API client      | openapi-fetch, openapi-typescript             |
+| Testing         | Vitest, Playwright (Chromium), happy-dom, MSW |
+| Package manager | pnpm                                          |
 
-   Set `VITE_USE_MOCK=true` to run completely standalone with MSW, or `false` to point Vite/API requests at your backend server (`VITE_SERVER_API_URL`, `VITE_SERVER_API_PREFIX`).
+## Getting started
 
-3. **Install Playwright Chromium (once for browser tests):**
+### Prerequisites
 
-   ```bash
-   pnpm test:browser:install
-   ```
+- Node.js `>= 22.15`
+- pnpm `>= 10`
+- A backend implementing the OpenAPI contract, or mock mode enabled
 
-4. **Start the development server:**
+### Installation
 
-   ```bash
-   pnpm dev
-   ```
+```bash
+git clone https://github.com/alimurrofid/shadcn-react-starter.git
+cd shadcn-react-starter
 
-## Scripts
+pnpm install
+cp .env.example .env
 
-| Command              | Description                                                   |
-| -------------------- | ------------------------------------------------------------- |
-| `pnpm dev`           | Run Vite dev server                                           |
-| `pnpm build`         | Run `tsc -b` and Vite production build                        |
-| `pnpm lint`          | Run ESLint (React Compiler rules enabled)                     |
-| `pnpm format`        | Format all project files with Prettier                        |
-| `pnpm format:check`  | Verify Prettier formatting                                    |
-| `pnpm knip`          | Check for unused files, exports, and dependencies             |
-| `pnpm api:generate`  | Regenerate `src/api/schema.d.ts` from `contract/openapi.json` |
-| `pnpm api:check`     | Verify generated OpenAPI types match `contract/openapi.json`  |
-| `pnpm test`          | Run both Vitest unit and browser test suites                  |
-| `pnpm test:coverage` | Run Vitest suites with V8 coverage                            |
+# Required once for Vitest Chromium browser tests
+pnpm test:browser:install
+
+pnpm dev
+```
+
+The development server runs at [http://localhost:5173](http://localhost:5173).
+
+### Configuration
+
+Update `.env` to point to your backend:
+
+```env
+VITE_SERVER_API_URL=http://localhost:3000
+VITE_SERVER_API_PREFIX=/api/v1
+VITE_SERVER_API_TIMEOUT=5000
+VITE_USE_MOCK=false
+```
+
+To work without a backend, enable MSW:
+
+```env
+VITE_USE_MOCK=true
+```
+
+## Development
+
+| Command                 | Description                                               |
+| ----------------------- | --------------------------------------------------------- |
+| `pnpm dev`              | Start development server                                  |
+| `pnpm build`            | Type-check (`tsc -b`) and build for production            |
+| `pnpm preview`          | Preview production build                                  |
+| `pnpm lint`             | Run ESLint                                                |
+| `pnpm lint:fix`         | Fix ESLint issues                                         |
+| `pnpm format`           | Format all project files with Prettier                    |
+| `pnpm format:check`     | Verify Prettier formatting                                |
+| `pnpm knip`             | Check for unused files, exports, and dependencies         |
+| `pnpm test`             | Run unit and headless Chromium browser tests once         |
+| `pnpm test:unit`        | Run unit tests (`happy-dom`)                              |
+| `pnpm test:browser:run` | Run headless Chromium browser tests                       |
+| `pnpm test:watch`       | Run tests in watch mode                                   |
+| `pnpm test:coverage`    | Run tests with V8 coverage                                |
+| `pnpm api:generate`     | Generate API types from `contract/openapi.json`           |
+| `pnpm api:check`        | Check generated API types against `contract/openapi.json` |
+
+Before submitting changes, run:
+
+```bash
+pnpm lint
+pnpm format:check
+pnpm knip
+pnpm test
+pnpm build
+```
+
+## Project structure
+
+```text
+src/
+├── api/              # API client, services, query keys, generated OpenAPI types
+├── assets/           # Logo and custom SVG assets
+├── components/       # Shared UI primitives, data table, layouts, dialogs
+├── constants/        # App config, routes, and theme presets
+├── context/          # React context providers (search command palette)
+├── features/         # Feature modules (auth, dashboard, errors, products, settings)
+├── hooks/            # Reusable React hooks (auth, data tables, sidebar nav, theme)
+├── lib/              # Shared helpers, formatters, cookies, route guards, error handling
+├── mocks/            # MSW handlers and fixtures
+├── plugins/          # Plugin setup and i18next locales (id, en)
+├── routes/           # TanStack Router file-based routes and beforeLoad guards
+├── stores/           # Zustand stores (auth, theme, sidebar config)
+├── styles/           # Tailwind CSS entry, theme tokens, and theme presets
+├── test-utils/       # Shared test helpers
+├── types/            # Shared TypeScript and i18next types
+├── utils/            # Environment validation and utilities
+└── validators/       # Zod schemas and payload normalizers
+```
+
+## API contract
+
+The OpenAPI specification at `contract/openapi.json` is the source of truth for API types, designed to pair with [nestjs-starter](https://github.com/alimurrofid/nestjs-starter).
+
+When the backend contract changes, update the snapshot and regenerate the client types:
+
+```bash
+pnpm api:generate
+pnpm api:check
+```
+
+Generated types in `src/api/schema.d.ts` should not be edited manually.
+
+The frontend and backend must use compatible versions of the API contract.
+
+## Acknowledgements
+
+This project builds on the work of:
+
+- [shadcn-admin](https://github.com/satnaing/shadcn-admin) by [satnaing](https://github.com/satnaing).
+
+Original MIT license and copyright notices are retained in the [`LICENSE`](./LICENSE) file.
+
+## License
+
+[MIT](./LICENSE) © 2026 [alimurrofid](https://github.com/alimurrofid)
