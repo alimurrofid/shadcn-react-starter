@@ -2,7 +2,7 @@ import { type FormEvent, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Loader2, LogIn } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { type SignInFormValues, createSignInSchema } from '@/validators/auth'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
@@ -72,8 +72,9 @@ export function UserAuthForm({
   return (
     <Form {...form}>
       <form
+        noValidate
         onSubmit={handleFormSubmit}
-        className={cn('grid gap-4', className)}
+        className={cn('grid gap-5', className)}
         {...props}
       >
         <FormField
@@ -86,6 +87,8 @@ export function UserAuthForm({
                 <Input
                   autoComplete='username'
                   placeholder={t('signIn.usernamePlaceholder')}
+                  className='h-10 rounded-lg'
+                  tabIndex={1}
                   disabled={isSubmitting}
                   {...field}
                 />
@@ -105,6 +108,8 @@ export function UserAuthForm({
                 <PasswordInput
                   autoComplete='current-password'
                   placeholder={t('signIn.passwordPlaceholder')}
+                  className='h-10 rounded-lg'
+                  tabIndex={2}
                   disabled={isSubmitting}
                   {...field}
                 />
@@ -118,17 +123,18 @@ export function UserAuthForm({
           control={form.control}
           name='remember'
           render={({ field }) => (
-            <FormItem className='flex flex-row items-center space-y-0 space-x-2'>
+            <FormItem className='flex flex-row items-center gap-2 space-y-0 pt-1'>
               <FormControl>
                 <Checkbox
                   checked={field.value}
                   onCheckedChange={(checked) =>
                     field.onChange(Boolean(checked))
                   }
+                  tabIndex={3}
                   disabled={isSubmitting}
                 />
               </FormControl>
-              <FormLabel className='text-sm font-normal'>
+              <FormLabel className='cursor-pointer text-sm font-normal text-muted-foreground hover:text-foreground'>
                 {t('signIn.rememberMe')}
               </FormLabel>
             </FormItem>
@@ -136,7 +142,7 @@ export function UserAuthForm({
         />
 
         {USE_MOCK && (
-          <div className='rounded-md border bg-muted/50 px-3 py-2 text-xs text-muted-foreground'>
+          <div className='rounded-lg border border-border/80 bg-muted/50 px-3.5 py-2.5 text-xs text-muted-foreground'>
             <p className='font-medium text-foreground'>
               {t('signIn.demoTitle')}
             </p>
@@ -144,17 +150,19 @@ export function UserAuthForm({
           </div>
         )}
 
-        <Button type='submit' className='mt-1 w-full' disabled={isSubmitting}>
+        <Button
+          type='submit'
+          className='mt-2 h-10 w-full rounded-lg font-medium shadow transition-all'
+          tabIndex={4}
+          disabled={isSubmitting}
+        >
           {isSubmitting ? (
             <>
               <Loader2 className='mr-2 size-4 animate-spin' />
               {t('signIn.submitting')}
             </>
           ) : (
-            <>
-              <LogIn className='mr-2 size-4' />
-              {t('signIn.submit')}
-            </>
+            t('signIn.submit')
           )}
         </Button>
       </form>

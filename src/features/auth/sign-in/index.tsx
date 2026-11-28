@@ -16,12 +16,14 @@ export function SignIn() {
 
   return (
     <AuthLayout>
-      <Card className='w-full sm:w-sm'>
-        <CardHeader>
-          <CardTitle className='text-lg tracking-tight'>
+      <Card className='w-full max-w-105 rounded-2xl border-border/80 bg-card/85 shadow-lg backdrop-blur-md sm:shadow-xl dark:bg-card/75'>
+        <CardHeader className='space-y-2 pb-6 text-center'>
+          <CardTitle className='text-2xl font-bold tracking-tight'>
             {t('signIn.title')}
           </CardTitle>
-          <CardDescription>{t('signIn.description')}</CardDescription>
+          <CardDescription className='text-sm text-muted-foreground'>
+            {t('signIn.description')}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <UserAuthForm redirectTo={redirect} />
