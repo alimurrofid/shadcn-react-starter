@@ -618,7 +618,7 @@ export interface components {
             /** @example 1 */
             sort_order: number;
             /** @example 1 */
-            permission_id: number | null;
+            permission_id: number;
             /** @example dashboard.view */
             permission_code: string | null;
             /** @example true */
@@ -688,11 +688,11 @@ export interface components {
             /** @example Indomie Goreng */
             name: string;
             /** @example Indofood */
-            brand: string | null;
+            brand: string;
             /** @example Makanan Instan */
-            category: string | null;
+            category: string;
             /** @example pcs */
-            unit: string | null;
+            unit: string;
             /** @example Produk contoh SKU-001 */
             description: string | null;
             /** @example 3500 */
@@ -749,9 +749,9 @@ export interface components {
         CreateProductDto: {
             code: string;
             name: string;
-            brand?: string | null;
-            category?: string | null;
-            unit?: string | null;
+            brand: string;
+            category: string;
+            unit: string;
             description?: string | null;
             price: number;
             stock: number;
@@ -760,9 +760,9 @@ export interface components {
         UpdateProductDto: {
             code?: string;
             name?: string;
-            brand?: string | null;
-            category?: string | null;
-            unit?: string | null;
+            brand?: string;
+            category?: string;
+            unit?: string;
             description?: string | null;
             price?: number;
             stock?: number;
@@ -978,7 +978,7 @@ export interface components {
             /** @example Melihat dashboard */
             name: string;
             /** @example dashboard */
-            group_name: string | null;
+            group_name: string;
             /** @example Akses halaman dashboard */
             description: string | null;
             /** @example true */
@@ -1019,14 +1019,14 @@ export interface components {
         CreatePermissionDto: {
             code: string;
             name: string;
-            group_name?: string | null;
+            group_name: string;
             description?: string | null;
             is_active?: boolean;
         };
         UpdatePermissionDto: {
             code?: string;
             name?: string;
-            group_name?: string | null;
+            group_name?: string;
             description?: string | null;
             is_active?: boolean;
         };
@@ -1180,8 +1180,8 @@ export interface components {
             url?: string | null;
             icon?: string | null;
             parent_id?: number | null;
-            permission_id?: number | null;
-            sort_order?: number;
+            permission_id: number;
+            sort_order: number;
             is_active?: boolean;
         };
         UpdateMenuDto: {
@@ -1190,7 +1190,7 @@ export interface components {
             url?: string | null;
             icon?: string | null;
             parent_id?: number | null;
-            permission_id?: number | null;
+            permission_id?: number;
             sort_order?: number;
             is_active?: boolean;
         };

@@ -8202,16 +8202,9 @@
             "example": 1
           },
           "permission_id": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
             "example": 1
           },
           "permission_code": {
@@ -8448,25 +8441,16 @@
             "example": "Indomie Goreng"
           },
           "brand": {
-            "example": "Indofood",
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "example": "Indofood"
           },
           "category": {
-            "example": "Makanan Instan",
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "example": "Makanan Instan"
           },
           "unit": {
-            "example": "pcs",
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "example": "pcs"
           },
           "description": {
             "example": "Produk contoh SKU-001",
@@ -8626,40 +8610,19 @@
             "maxLength": 150
           },
           "brand": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "category": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "unit": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 30
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
           },
           "description": {
             "anyOf": [
@@ -8690,6 +8653,9 @@
         "required": [
           "code",
           "name",
+          "brand",
+          "category",
+          "unit",
           "price",
           "stock"
         ],
@@ -8709,40 +8675,19 @@
             "maxLength": 150
           },
           "brand": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "category": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "unit": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 30
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30
           },
           "description": {
             "anyOf": [
@@ -9511,11 +9456,8 @@
             "example": "Melihat dashboard"
           },
           "group_name": {
-            "example": "dashboard",
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string",
+            "example": "dashboard"
           },
           "description": {
             "example": "Akses halaman dashboard",
@@ -9639,16 +9581,9 @@
             "maxLength": 150
           },
           "group_name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "description": {
             "anyOf": [
@@ -9668,7 +9603,8 @@
         },
         "required": [
           "code",
-          "name"
+          "name",
+          "group_name"
         ],
         "additionalProperties": false
       },
@@ -9687,16 +9623,9 @@
             "maxLength": 150
           },
           "group_name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 100
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
           },
           "description": {
             "anyOf": [
@@ -10177,16 +10106,9 @@
             ]
           },
           "permission_id": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
           },
           "sort_order": {
             "type": "integer",
@@ -10199,7 +10121,9 @@
         },
         "required": [
           "code",
-          "name"
+          "name",
+          "permission_id",
+          "sort_order"
         ],
         "additionalProperties": false
       },
@@ -10255,16 +10179,9 @@
             ]
           },
           "permission_id": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 9007199254740991
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
           },
           "sort_order": {
             "type": "integer",
