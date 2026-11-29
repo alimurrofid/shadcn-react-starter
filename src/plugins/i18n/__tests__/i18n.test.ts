@@ -31,25 +31,25 @@ describe('i18n setup', () => {
     setAppLocale(DEFAULT_LOCALE)
   })
 
-  it('defaults to Indonesian locale when storage is empty or invalid', () => {
-    expect(DEFAULT_LOCALE).toBe('id')
-    expect(readStoredLocale()).toBe('id')
+  it('defaults to English locale when storage is empty or invalid', () => {
+    expect(DEFAULT_LOCALE).toBe('en')
+    expect(readStoredLocale()).toBe('en')
 
     window.localStorage.setItem(LOCALE_STORAGE_KEY, 'fr')
-    expect(readStoredLocale()).toBe('id')
+    expect(readStoredLocale()).toBe('en')
   })
 
   it('persists locale and updates i18n + document.documentElement.lang', async () => {
-    setAppLocale('en')
-
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
-    expect(document.documentElement.lang).toBe('en')
-    expect(i18n.language).toBe('en')
-    expect(i18n.t('common:actions.save')).toBe('Save')
-
     setAppLocale('id')
+
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('id')
+    expect(document.documentElement.lang).toBe('id')
     expect(i18n.language).toBe('id')
     expect(i18n.t('common:actions.save')).toBe('Simpan')
+
+    setAppLocale('en')
+    expect(i18n.language).toBe('en')
+    expect(i18n.t('common:actions.save')).toBe('Save')
   })
 
   it('keeps identical translation keys across id and en for every namespace', () => {

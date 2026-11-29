@@ -41,7 +41,7 @@ describe('SignOutDialog', () => {
       </I18nextProvider>
     )
 
-    await userEvent.click(getByRole('button', { name: /^Keluar$/i }))
+    await userEvent.click(getByRole('button', { name: /^Sign out$/i }))
 
     expect(mocks.logout).toHaveBeenCalledWith(MOCK_HREF)
   })
@@ -53,7 +53,7 @@ describe('SignOutDialog', () => {
       </I18nextProvider>
     )
 
-    await userEvent.click(getByRole('button', { name: /^Batal$/i }))
+    await userEvent.click(getByRole('button', { name: /^Cancel$/i }))
 
     expect(mocks.logout).not.toHaveBeenCalled()
   })

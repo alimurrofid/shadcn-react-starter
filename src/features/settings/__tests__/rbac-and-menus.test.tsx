@@ -177,20 +177,20 @@ describe('RBAC and Menu Management pages', () => {
       .element(page.getByText('Admin', { exact: true }))
       .toBeInTheDocument()
 
-    const editButtons = page.getByRole('button', { name: 'Ubah Permission' })
+    const editButtons = page.getByRole('button', { name: 'Edit Permissions' })
     await expect.element(editButtons.nth(0)).toBeDisabled()
     await userEvent.click(editButtons.nth(1))
 
     await expect
-      .element(page.getByRole('heading', { name: 'Permission — Admin' }))
+      .element(page.getByRole('heading', { name: 'Permissions — Admin' }))
       .toBeInTheDocument()
 
     await expect
       .element(page.getByText('products', { exact: true }))
       .toBeInTheDocument()
-    const groupButtons = page.getByRole('button', { name: 'Pilih grup' })
+    const groupButtons = page.getByRole('button', { name: 'Select Group' })
     await userEvent.click(groupButtons.nth(0))
-    await userEvent.click(page.getByRole('button', { name: 'Simpan' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save' }))
 
     await vi.waitFor(() =>
       expect(accessService.setRolePermissions).toHaveBeenCalledWith(2, [1, 2])
@@ -232,12 +232,12 @@ describe('RBAC and Menu Management pages', () => {
 
     await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
     await userEvent.click(
-      page.getByRole('button', { name: 'Atur Direct Permission' })
+      page.getByRole('button', { name: 'Manage Direct Permissions' })
     )
     await expect
       .element(
         page.getByRole('heading', {
-          name: 'Atur Direct Permission: Operator Satu',
+          name: 'Manage Direct Permissions: Operator Satu',
         })
       )
       .toBeInTheDocument()
@@ -245,10 +245,10 @@ describe('RBAC and Menu Management pages', () => {
     await expect
       .element(page.getByText('products', { exact: true }))
       .toBeInTheDocument()
-    const groupButtons = page.getByRole('button', { name: 'Pilih grup' })
+    const groupButtons = page.getByRole('button', { name: 'Select Group' })
     await userEvent.click(groupButtons.nth(0))
     await userEvent.click(
-      page.getByRole('button', { name: 'Simpan Direct Permission' })
+      page.getByRole('button', { name: 'Save Direct Permissions' })
     )
 
     await vi.waitFor(() =>
@@ -321,9 +321,9 @@ describe('RBAC and Menu Management pages', () => {
     await renderWithProviders(<UserAccessPage />)
 
     await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
-    await userEvent.click(page.getByRole('button', { name: 'Atur Role' }))
+    await userEvent.click(page.getByRole('button', { name: 'Manage Roles' }))
     await userEvent.click(page.getByText('operator', { exact: true }))
-    await userEvent.click(page.getByRole('button', { name: 'Simpan Role' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save Roles' }))
 
     await vi.waitFor(() =>
       expect(accessService.setUserAccess).toHaveBeenCalledWith(2, {
@@ -362,11 +362,11 @@ describe('RBAC and Menu Management pages', () => {
 
     const checkboxes = page.getByRole('checkbox')
     await userEvent.click(checkboxes.nth(1))
-    await userEvent.click(page.getByRole('button', { name: 'Hapus Terpilih' }))
+    await userEvent.click(page.getByRole('button', { name: 'Delete Selected' }))
 
     const confirmBtn = page
       .getByRole('alertdialog')
-      .getByRole('button', { name: 'Hapus' })
+      .getByRole('button', { name: 'Delete' })
     await expect.element(confirmBtn).toBeDisabled()
 
     await userEvent.fill(page.getByPlaceholder('DELETE'), 'DELETE')
@@ -417,27 +417,27 @@ describe('RBAC and Menu Management pages', () => {
       .element(page.getByText('Dashboard', { exact: true }))
       .toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('button', { name: 'Tambah Menu' }))
-    await userEvent.fill(page.getByLabelText(/Kode Menu/), 'reports')
-    await userEvent.fill(page.getByLabelText(/Nama Menu/), 'Reports')
-    await userEvent.fill(page.getByLabelText('URL Rute'), '/reports')
+    await userEvent.click(page.getByRole('button', { name: 'Add Menu' }))
+    await userEvent.fill(page.getByLabelText(/Menu Code/), 'reports')
+    await userEvent.fill(page.getByLabelText(/Menu Name/), 'Reports')
+    await userEvent.fill(page.getByLabelText('Route URL'), '/reports')
 
-    await userEvent.click(page.getByRole('combobox', { name: 'Parent' }))
+    await userEvent.click(page.getByRole('combobox', { name: 'Parent Menu' }))
     await userEvent.click(page.getByRole('option', { name: /Dashboard/i }))
 
-    await userEvent.click(page.getByRole('button', { name: 'Tambah' }))
+    await userEvent.click(page.getByRole('button', { name: 'Add' }))
     await expect
-      .element(page.getByText('Permission wajib diisi.'))
+      .element(page.getByText('Permission is required.'))
       .toBeInTheDocument()
     expect(menusService.createMenu).not.toHaveBeenCalled()
 
     await userEvent.click(page.getByRole('combobox', { name: 'Permission' }))
     await expect
-      .element(page.getByRole('option', { name: /Semua user/i }))
+      .element(page.getByRole('option', { name: /Root/i }))
       .not.toBeInTheDocument()
     await userEvent.click(page.getByRole('option', { name: /products\.view/i }))
 
-    await userEvent.click(page.getByRole('button', { name: 'Tambah' }))
+    await userEvent.click(page.getByRole('button', { name: 'Add' }))
 
     await vi.waitFor(() =>
       expect(menusService.createMenu).toHaveBeenCalledWith({

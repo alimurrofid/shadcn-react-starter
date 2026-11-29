@@ -193,10 +193,10 @@ describe('Settings profile, users, roles, and permissions pages', () => {
 
     await renderWithProviders(<SettingsProfile />)
 
-    const nameInput = page.getByLabelText(/Nama Lengkap/)
+    const nameInput = page.getByLabelText(/Full Name/)
     await userEvent.clear(nameInput)
     await userEvent.fill(nameInput, 'Admin Baru')
-    await userEvent.click(page.getByRole('button', { name: 'Simpan Profil' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save Profile' }))
 
     await vi.waitFor(() =>
       expect(authService.updateProfile).toHaveBeenCalledWith({
@@ -209,21 +209,21 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     )
 
     await userEvent.fill(
-      page.getByLabelText(/Password Saat Ini/),
+      page.getByLabelText(/Current Password/),
       'old-secret-pw'
     )
     await userEvent.fill(
-      page.getByLabelText(/^Password Baru/),
+      page.getByLabelText(/^New Password/),
       'new-strong-password'
     )
     await userEvent.fill(
-      page.getByLabelText(/Konfirmasi Password Baru/),
+      page.getByLabelText(/Confirm New Password/),
       'mismatch-password'
     )
-    await userEvent.click(page.getByRole('button', { name: 'Simpan Password' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save Password' }))
 
     await expect
-      .element(page.getByText('Konfirmasi password baru tidak cocok.'))
+      .element(page.getByText('New password confirmation does not match.'))
       .toBeInTheDocument()
     expect(authService.changePassword).not.toHaveBeenCalled()
   })
@@ -247,13 +247,16 @@ describe('Settings profile, users, roles, and permissions pages', () => {
       .element(page.getByText('Super Admin', { exact: true }).first())
       .toBeInTheDocument()
     await expect
-      .element(page.getByRole('button', { name: 'Hapus' }))
+      .element(page.getByRole('button', { name: 'Delete' }))
       .toBeDisabled()
 
-    await userEvent.click(page.getByRole('button', { name: 'Tambah Role' }))
-    await userEvent.fill(page.getByLabelText(/Kode Role/), 'auditor')
-    await userEvent.fill(page.getByLabelText(/Nama Role/), 'Auditor')
-    await userEvent.click(page.getByRole('button', { name: 'Tambah' }))
+    await userEvent.click(page.getByRole('button', { name: 'Add Role' }))
+    await userEvent.fill(page.getByLabelText(/Role Code/), 'auditor')
+    await userEvent.fill(
+      page.getByRole('textbox', { name: /Role Name/ }),
+      'Auditor'
+    )
+    await userEvent.click(page.getByRole('button', { name: 'Add' }))
 
     await vi.waitFor(() =>
       expect(rolesService.createRole).toHaveBeenCalledWith({
@@ -275,9 +278,9 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     const permView = await renderWithProviders(<PermissionsPage />)
     await expect.element(page.getByText('Lihat Produk')).toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('button', { name: 'Hapus' }))
+    await userEvent.click(page.getByRole('button', { name: 'Delete' }))
     await userEvent.click(
-      page.getByRole('alertdialog').getByRole('button', { name: 'Hapus' })
+      page.getByRole('alertdialog').getByRole('button', { name: 'Delete' })
     )
     await vi.waitFor(() =>
       expect(permissionsService.deletePermission).toHaveBeenCalledWith(2)
@@ -292,9 +295,9 @@ describe('Settings profile, users, roles, and permissions pages', () => {
 
     await renderWithProviders(<UsersPage />)
     await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
-    await userEvent.click(page.getByRole('button', { name: 'Hapus' }))
+    await userEvent.click(page.getByRole('button', { name: 'Delete' }))
     await userEvent.click(
-      page.getByRole('alertdialog').getByRole('button', { name: 'Hapus' })
+      page.getByRole('alertdialog').getByRole('button', { name: 'Delete' })
     )
     await vi.waitFor(() =>
       expect(usersService.deleteUser).toHaveBeenCalledWith(2)
@@ -313,14 +316,14 @@ describe('Settings profile, users, roles, and permissions pages', () => {
       .toBeInTheDocument()
 
     const roleDescBtn = page.getByRole('button', {
-      name: 'Opsi kolom Deskripsi',
+      name: 'Column options for Description',
     })
     expect(
       roleDescBtn.element().querySelector('.lucide-chevrons-up-down')
     ).not.toBeNull()
 
     await userEvent.click(roleDescBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Asc' }))
     await vi.waitFor(() =>
       expect(rolesService.listRoles).toHaveBeenLastCalledWith(
         expect.objectContaining({ sort: 'description', dir: 'asc' })
@@ -331,7 +334,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     ).not.toBeNull()
 
     await userEvent.click(roleDescBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Desc' }))
     await vi.waitFor(() =>
       expect(rolesService.listRoles).toHaveBeenLastCalledWith(
         expect.objectContaining({ sort: 'description', dir: 'desc' })
@@ -352,14 +355,14 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await expect.element(page.getByText('Lihat Produk')).toBeInTheDocument()
 
     const permDescBtn = page.getByRole('button', {
-      name: 'Opsi kolom Deskripsi',
+      name: 'Column options for Description',
     })
     expect(
       permDescBtn.element().querySelector('.lucide-chevrons-up-down')
     ).not.toBeNull()
 
     await userEvent.click(permDescBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Asc' }))
     await vi.waitFor(() =>
       expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
         expect.objectContaining({ sort: 'description', dir: 'asc' })
@@ -370,7 +373,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     ).not.toBeNull()
 
     await userEvent.click(permDescBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Desc' }))
     await vi.waitFor(() =>
       expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
         expect.objectContaining({ sort: 'description', dir: 'desc' })

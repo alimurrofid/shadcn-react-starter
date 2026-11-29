@@ -114,20 +114,20 @@ describe('ProductsPage', () => {
 
     await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('button', { name: 'Tambah Produk' }))
+    await userEvent.click(page.getByRole('button', { name: 'Add Product' }))
     await expect
-      .element(page.getByRole('heading', { name: 'Tambah Produk Baru' }))
+      .element(page.getByRole('heading', { name: 'Add New Product' }))
       .toBeInTheDocument()
 
-    await userEvent.fill(page.getByLabelText('Kode SKU *'), 'SKU-002')
-    await userEvent.fill(page.getByLabelText('Nama Produk *'), 'Aqua 600ml')
-    await userEvent.fill(page.getByLabelText('Merek *'), 'Aqua')
-    await userEvent.fill(page.getByLabelText('Kategori *'), 'Minuman')
-    await userEvent.fill(page.getByLabelText('Satuan *'), 'botol')
-    await userEvent.fill(page.getByLabelText('Harga (IDR) *'), '4000')
-    await userEvent.fill(page.getByLabelText('Stok *'), '50')
+    await userEvent.fill(page.getByLabelText('SKU Code *'), 'SKU-002')
+    await userEvent.fill(page.getByLabelText('Product Name *'), 'Aqua 600ml')
+    await userEvent.fill(page.getByLabelText('Brand *'), 'Aqua')
+    await userEvent.fill(page.getByLabelText('Category *'), 'Minuman')
+    await userEvent.fill(page.getByLabelText('Unit *'), 'botol')
+    await userEvent.fill(page.getByLabelText('Price (IDR) *'), '4000')
+    await userEvent.fill(page.getByLabelText('Stock *'), '50')
 
-    await userEvent.click(page.getByRole('button', { name: 'Simpan' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save' }))
 
     await vi.waitFor(() =>
       expect(productsService.createProduct).toHaveBeenCalledWith({
@@ -155,13 +155,13 @@ describe('ProductsPage', () => {
 
     await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('button', { name: 'Hapus' }))
+    await userEvent.click(page.getByRole('button', { name: 'Delete' }))
     await expect
-      .element(page.getByRole('heading', { name: 'Hapus Produk' }))
+      .element(page.getByRole('heading', { name: 'Delete Product' }))
       .toBeInTheDocument()
 
     await userEvent.click(
-      page.getByRole('alertdialog').getByRole('button', { name: 'Hapus' })
+      page.getByRole('alertdialog').getByRole('button', { name: 'Delete' })
     )
 
     await vi.waitFor(() =>
@@ -178,25 +178,27 @@ describe('ProductsPage', () => {
     await renderProducts()
 
     await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
-    await expect.element(page.getByText('Diperbarui')).not.toBeInTheDocument()
+    await expect.element(page.getByText('Updated At')).not.toBeInTheDocument()
     expect(document.querySelector('th[data-col-id="updated_at"]')).toBeNull()
 
     const actionsTh = document.querySelector(
       'thead tr:first-child th[data-col-id="actions"]'
     )
-    expect(actionsTh?.textContent?.trim()).toBe('Aksi')
+    expect(actionsTh?.textContent?.trim()).toBe('Actions')
     expect(actionsTh?.querySelector('.sr-only')).toBeNull()
-    await expect.element(page.getByText('Aksi', { exact: true })).toBeVisible()
+    await expect
+      .element(page.getByText('Actions', { exact: true }))
+      .toBeVisible()
 
     const unitSortBtn = page.getByRole('button', {
-      name: 'Opsi kolom Satuan',
+      name: 'Column options for Unit',
     })
     expect(
       unitSortBtn.element().querySelector('.lucide-chevrons-up-down')
     ).not.toBeNull()
 
     await userEvent.click(unitSortBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Asc' }))
 
     await vi.waitFor(() =>
       expect(productsService.listProducts).toHaveBeenLastCalledWith(
@@ -208,7 +210,7 @@ describe('ProductsPage', () => {
     ).not.toBeNull()
 
     await userEvent.click(unitSortBtn)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Desc' }))
 
     await vi.waitFor(() =>
       expect(productsService.listProducts).toHaveBeenLastCalledWith(

@@ -42,7 +42,9 @@ describe('Dashboard page', () => {
       </I18nextProvider>
     )
 
-    await expect.element(page.getByText('Akses Terbatas')).toBeInTheDocument()
+    await expect
+      .element(page.getByText('Access Restricted'))
+      .toBeInTheDocument()
     expect(dashboardService.getDashboardSummary).not.toHaveBeenCalled()
   })
 
@@ -66,11 +68,13 @@ describe('Dashboard page', () => {
     )
 
     await expect
-      .element(page.getByText('Gagal Memuat Data'))
+      .element(page.getByText('Failed to Load Data'))
       .toBeInTheDocument()
-    await userEvent.click(page.getByRole('button', { name: 'Coba Lagi' }))
+    await userEvent.click(page.getByRole('button', { name: 'Retry' }))
 
-    await expect.element(page.getByText('25 produk aktif')).toBeInTheDocument()
-    await expect.element(page.getByText('3 pengguna aktif')).toBeInTheDocument()
+    await expect
+      .element(page.getByText('25 active products'))
+      .toBeInTheDocument()
+    await expect.element(page.getByText('3 active users')).toBeInTheDocument()
   })
 })

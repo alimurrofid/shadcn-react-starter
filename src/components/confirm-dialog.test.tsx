@@ -32,10 +32,10 @@ describe('ConfirmDialog', () => {
       .element(getByText('Tindakan ini tidak dapat dibatalkan.'))
       .toBeInTheDocument()
     await expect
-      .element(getByRole('button', { name: 'Batal' }))
+      .element(getByRole('button', { name: 'Cancel' }))
       .toBeInTheDocument()
     await expect
-      .element(getByRole('button', { name: 'Konfirmasi' }))
+      .element(getByRole('button', { name: 'Confirm' }))
       .toBeInTheDocument()
   })
 
@@ -73,9 +73,9 @@ describe('ConfirmDialog', () => {
       </I18nextProvider>
     )
 
-    await expect.element(getByRole('button', { name: 'Batal' })).toBeDisabled()
+    await expect.element(getByRole('button', { name: 'Cancel' })).toBeDisabled()
     await expect
-      .element(getByRole('button', { name: 'Konfirmasi' }))
+      .element(getByRole('button', { name: 'Confirm' }))
       .toBeDisabled()
   })
 

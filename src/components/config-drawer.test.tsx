@@ -38,20 +38,21 @@ describe('ConfigDrawer', () => {
   it('opens the drawer and switches color mode and preset', async () => {
     await renderConfigDrawer()
 
-    await userEvent.click(
-      page.getByRole('button', { name: 'Pengaturan Tampilan' })
-    )
+    await userEvent.click(page.getByRole('button', { name: 'Theme Settings' }))
     await expect.element(page.getByRole('dialog')).toBeInTheDocument()
     await expect
-      .element(page.getByRole('heading', { name: 'Tampilan', exact: true }))
+      .element(page.getByRole('heading', { name: 'Appearance', exact: true }))
       .toBeInTheDocument()
     await expect
       .element(
-        page.getByRole('heading', { name: 'Sidebar & Navigasi', exact: true })
+        page.getByRole('heading', {
+          name: 'Sidebar & Navigation',
+          exact: true,
+        })
       )
       .toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('radio', { name: 'Select terang' }))
+    await userEvent.click(page.getByRole('radio', { name: 'Select light' }))
     expect(document.documentElement.classList.contains('light')).toBe(true)
     expect(useThemeStore.getState().colorMode).toBe('light')
 
@@ -83,9 +84,7 @@ describe('ConfigDrawer', () => {
   it('updates sidebar variant and menu mode with SVG previews and resets defaults', async () => {
     await renderConfigDrawer(true)
 
-    await userEvent.click(
-      page.getByRole('button', { name: 'Pengaturan Tampilan' })
-    )
+    await userEvent.click(page.getByRole('button', { name: 'Theme Settings' }))
 
     expect(
       document.querySelector('[data-name="icon-menu-hover"]')
@@ -103,14 +102,12 @@ describe('ConfigDrawer', () => {
     await userEvent.click(page.getByRole('button', { name: '0.75' }))
     expect(useThemeStore.getState().radius).toBe(0.75)
 
-    await userEvent.click(
-      page.getByRole('radio', { name: 'Select bertingkat' })
-    )
+    await userEvent.click(page.getByRole('radio', { name: 'Select stacked' }))
     expect(useSidebarConfigStore.getState().menuMode).toBe('vercel')
     expect(window.localStorage.getItem(SIDEBAR_STORAGE_KEY)).toContain('vercel')
 
     await userEvent.click(
-      page.getByRole('button', { name: 'Reset Pengaturan' })
+      page.getByRole('button', { name: 'Reset Preferences' })
     )
     expect(useThemeStore.getState().theme).toBe('default')
     expect(useThemeStore.getState().radius).toBe(0.625)

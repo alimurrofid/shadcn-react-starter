@@ -24,15 +24,15 @@ describe('LanguageChange', () => {
       </I18nextProvider>
     )
 
-    const trigger = page.getByRole('button', { name: 'Ganti bahasa' })
+    const trigger = page.getByRole('button', { name: 'Switch language' })
     await userEvent.click(trigger)
-    await userEvent.click(page.getByRole('menuitem', { name: 'English' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Indonesia' }))
 
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('en')
-    expect(document.documentElement.lang).toBe('en')
-    expect(i18n.language).toBe('en')
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('id')
+    expect(document.documentElement.lang).toBe('id')
+    expect(i18n.language).toBe('id')
     await expect
-      .element(page.getByRole('button', { name: 'Switch language' }))
+      .element(page.getByRole('button', { name: 'Ganti bahasa' }))
       .toBeInTheDocument()
   })
 })

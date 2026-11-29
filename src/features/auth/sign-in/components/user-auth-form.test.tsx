@@ -33,14 +33,14 @@ describe('UserAuthForm', () => {
     )
     usernameInput = screen.getByLabelText('Username')
     passwordInput = screen.getByLabelText('Password')
-    submitButton = screen.getByRole('button', { name: 'Masuk' })
+    submitButton = screen.getByRole('button', { name: 'Sign In' })
   })
 
   it('renders localized username, password, remember checkbox, and submit button', async () => {
     await expect.element(usernameInput).toBeInTheDocument()
     await expect.element(passwordInput).toBeInTheDocument()
     await expect
-      .element(screen.getByLabelText('Ingat sesi saya'))
+      .element(screen.getByLabelText('Remember me'))
       .toBeInTheDocument()
     await expect.element(submitButton).toBeInTheDocument()
   })
@@ -49,10 +49,10 @@ describe('UserAuthForm', () => {
     await userEvent.click(submitButton)
 
     await expect
-      .element(screen.getByText('Username wajib diisi.'))
+      .element(screen.getByText('Username is required.'))
       .toBeInTheDocument()
     await expect
-      .element(screen.getByText('Password wajib diisi.'))
+      .element(screen.getByText('Password is required.'))
       .toBeInTheDocument()
     expect(mocks.login).not.toHaveBeenCalled()
   })

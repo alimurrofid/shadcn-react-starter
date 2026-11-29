@@ -64,7 +64,7 @@ describe('settings validators', () => {
     expect(mismatch.success).toBe(false)
     if (!mismatch.success) {
       expect(mismatch.error.issues[0]?.message).toBe(
-        'Konfirmasi password baru tidak cocok.'
+        'New password confirmation does not match.'
       )
     }
   })

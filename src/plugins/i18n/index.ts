@@ -13,7 +13,7 @@ import idProducts from './locales/id/products.json'
 import idSettings from './locales/id/settings.json'
 import idTable from './locales/id/table.json'
 
-export const DEFAULT_LOCALE = 'id' as const
+export const DEFAULT_LOCALE = 'en' as const
 export const SUPPORTED_LOCALES = ['id', 'en'] as const
 export const LOCALE_STORAGE_KEY = 'app-locale' as const
 

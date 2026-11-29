@@ -47,7 +47,7 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
       </I18nextProvider>
     )
 
-    await userEvent.click(page.getByRole('button', { name: 'Simpan' }))
+    await userEvent.click(page.getByRole('button', { name: 'Save' }))
     expect(onSubmit).toHaveBeenCalledOnce()
 
     await rerender(
@@ -64,10 +64,10 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
     )
 
     await expect
-      .element(page.getByRole('button', { name: 'Simpan' }))
+      .element(page.getByRole('button', { name: 'Save' }))
       .not.toBeInTheDocument()
     await expect
-      .element(page.getByRole('button', { name: 'Tutup' }))
+      .element(page.getByRole('button', { name: 'Close' }).first())
       .toBeInTheDocument()
   })
 
@@ -89,12 +89,12 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
       </I18nextProvider>
     )
 
-    await expect.element(page.getByText('1 dipilih')).toBeInTheDocument()
+    await expect.element(page.getByText('1 selected')).toBeInTheDocument()
 
-    await userEvent.click(page.getByRole('button', { name: 'Pilih Semua' }))
-    await expect.element(page.getByText('2 dipilih')).toBeInTheDocument()
+    await userEvent.click(page.getByRole('button', { name: 'Select All' }))
+    await expect.element(page.getByText('2 selected')).toBeInTheDocument()
 
-    await userEvent.fill(page.getByPlaceholder('Cari item...'), 'Membuat')
+    await userEvent.fill(page.getByPlaceholder('Search items...'), 'Membuat')
     await expect.element(page.getByText('products.create')).toBeInTheDocument()
     await expect
       .element(page.getByText('products.view'))
@@ -160,11 +160,11 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
       </I18nextProvider>
     )
 
-    const groupToggles = page.getByRole('button', { name: 'Pilih grup' })
+    const groupToggles = page.getByRole('button', { name: 'Select Group' })
     await userEvent.click(groupToggles.nth(0))
-    await expect.element(page.getByText('2 dipilih')).toBeInTheDocument()
+    await expect.element(page.getByText('2 selected')).toBeInTheDocument()
 
-    await userEvent.fill(page.getByPlaceholder('Cari item...'), 'dashboard')
+    await userEvent.fill(page.getByPlaceholder('Search items...'), 'dashboard')
     await expect.element(page.getByText('Lihat Dashboard')).toBeInTheDocument()
     await expect.element(page.getByText('Lihat Produk')).not.toBeInTheDocument()
   })

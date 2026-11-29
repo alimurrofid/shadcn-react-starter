@@ -44,12 +44,16 @@ describe('SignIn page layout', () => {
     await expect
       .element(page.getByText('Starter Admin', { exact: true }))
       .toBeInTheDocument()
-    await expect.element(page.getByText('Panel Manajemen')).toBeInTheDocument()
-    await expect.element(page.getByText('Masuk ke Akun')).toBeInTheDocument()
+    await expect
+      .element(page.getByText('Management Console'))
+      .toBeInTheDocument()
+    await expect
+      .element(page.getByText('Sign In', { exact: true }).first())
+      .toBeInTheDocument()
     await expect
       .element(
         page.getByText(
-          'Masukkan username dan password Anda untuk mengakses aplikasi.'
+          'Enter your username and password to access the application.'
         )
       )
       .toBeInTheDocument()
@@ -60,13 +64,13 @@ describe('SignIn page layout', () => {
       .toBeInTheDocument()
 
     expect(
-      document.querySelector('button[aria-label="Ganti bahasa"]')
+      document.querySelector('button[aria-label="Switch language"]')
     ).toBeNull()
 
-    const themeButton = page.getByRole('button', { name: 'Mode Warna' })
+    const themeButton = page.getByRole('button', { name: 'Color Mode' })
     await expect.element(themeButton).toBeInTheDocument()
     await userEvent.click(themeButton)
-    await userEvent.click(page.getByRole('menuitem', { name: 'Gelap' }))
+    await userEvent.click(page.getByRole('menuitem', { name: 'Dark' }))
 
     expect(useThemeStore.getState().colorMode).toBe('dark')
   })

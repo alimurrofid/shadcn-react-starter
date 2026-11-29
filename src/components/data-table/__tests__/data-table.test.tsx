@@ -61,7 +61,7 @@ describe('DataTable', () => {
       </I18nextProvider>
     )
 
-    await expect.element(page.getByText('Halaman 1 dari 1')).toBeInTheDocument()
+    await expect.element(page.getByText('Page 1 of 1')).toBeInTheDocument()
     await expect.element(page.getByText('Ada')).toBeInTheDocument()
 
     await rerender(
@@ -72,9 +72,7 @@ describe('DataTable', () => {
       </I18nextProvider>
     )
 
-    await expect
-      .element(page.getByText('Halaman 1 dari 1'))
-      .not.toBeInTheDocument()
+    await expect.element(page.getByText('Page 1 of 1')).not.toBeInTheDocument()
   })
 
   it('renders loading skeletons and empty state without crashing', async () => {
@@ -98,9 +96,7 @@ describe('DataTable', () => {
       </I18nextProvider>
     )
 
-    await expect
-      .element(page.getByText('Tidak ada data ditemukan.'))
-      .toBeInTheDocument()
+    await expect.element(page.getByText('No result found.')).toBeInTheDocument()
   })
 
   it('supports controlled server pagination, sorting, filtering, and Escape bulk-clear', async () => {
@@ -141,22 +137,20 @@ describe('DataTable', () => {
       </I18nextProvider>
     )
 
-    await expect.element(page.getByText('Halaman 1 dari 3')).toBeInTheDocument()
+    await expect.element(page.getByText('Page 1 of 3')).toBeInTheDocument()
 
-    await userEvent.click(
-      page.getByRole('button', { name: 'Ke halaman berikutnya' })
-    )
-    await expect.element(page.getByText('Halaman 2 dari 3')).toBeInTheDocument()
+    await userEvent.click(page.getByRole('button', { name: 'Go to next page' }))
+    await expect.element(page.getByText('Page 2 of 3')).toBeInTheDocument()
 
     const firstRowCheckbox = page
       .getByRole('checkbox', {
-        name: 'Pilih baris',
+        name: 'Select row',
       })
       .first()
     await userEvent.click(firstRowCheckbox)
     const bulkToolbar = page.getByRole('toolbar', { name: 'person' })
     await expect
-      .element(bulkToolbar.getByText('1 baris dipilih'))
+      .element(bulkToolbar.getByText('1 row(s) selected'))
       .toBeInTheDocument()
 
     await userEvent.keyboard('{Escape}')

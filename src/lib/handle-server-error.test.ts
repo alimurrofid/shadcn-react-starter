@@ -22,7 +22,7 @@ describe('handleServerError', () => {
     handleServerError(new Error('network'))
 
     expect(toastError).toHaveBeenCalledWith(
-      'Terjadi kesalahan. Silakan coba lagi.'
+      'Something went wrong. Please try again.'
     )
   })
 

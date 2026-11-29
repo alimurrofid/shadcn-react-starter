@@ -78,7 +78,7 @@ async function renderCommandPalette() {
 async function openPaletteViaShortcut(shortcut = '{Control>}k{/Control}') {
   await userEvent.keyboard(shortcut)
   await expect
-    .element(page.getByPlaceholder('Ketik perintah atau cari...'))
+    .element(page.getByPlaceholder('Type a command or search...'))
     .toBeInTheDocument()
 }
 
@@ -100,14 +100,14 @@ describe('SearchProvider and CommandMenu', () => {
   it('opens the command palette via Search button and Ctrl + K / Cmd + K', async () => {
     await renderCommandPalette()
 
-    await userEvent.click(page.getByRole('button', { name: /Cari/i }))
+    await userEvent.click(page.getByRole('button', { name: /Search/i }))
     await expect
-      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
+      .element(page.getByPlaceholder('Type a command or search...'))
       .toBeInTheDocument()
 
     await userEvent.keyboard('{Escape}')
     await expect
-      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
+      .element(page.getByPlaceholder('Type a command or search...'))
       .not.toBeInTheDocument()
 
     await openPaletteViaShortcut('{Control>}k{/Control}')
@@ -122,12 +122,12 @@ describe('SearchProvider and CommandMenu', () => {
     await userEvent.click(page.getByRole('option', { name: /Dashboard/i }))
     expect(mocks.navigate).toHaveBeenCalledWith({ to: '/dashboard' })
     await expect
-      .element(page.getByPlaceholder('Ketik perintah atau cari...'))
+      .element(page.getByPlaceholder('Type a command or search...'))
       .not.toBeInTheDocument()
 
     await openPaletteViaShortcut()
     await userEvent.click(
-      page.getByRole('option', { name: /Pengaturan \/ Pengguna/i })
+      page.getByRole('option', { name: /Settings \/ Users/i })
     )
     expect(mocks.navigate).toHaveBeenCalledWith({ to: '/settings/users' })
   })
@@ -136,16 +136,16 @@ describe('SearchProvider and CommandMenu', () => {
     await renderCommandPalette()
     await openPaletteViaShortcut()
 
-    await userEvent.click(page.getByRole('option', { name: 'Terang' }))
+    await userEvent.click(page.getByRole('option', { name: 'Light' }))
     expect(useThemeStore.getState().colorMode).toBe('light')
 
     await openPaletteViaShortcut()
     await userEvent.fill(
-      page.getByPlaceholder('Ketik perintah atau cari...'),
+      page.getByPlaceholder('Type a command or search...'),
       'zzzz-no-match'
     )
     await expect
-      .element(page.getByText('Tidak ada hasil ditemukan.'))
+      .element(page.getByText('No results found.'))
       .toBeInTheDocument()
   })
 })
