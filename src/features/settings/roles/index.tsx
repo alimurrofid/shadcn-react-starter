@@ -41,7 +41,13 @@ import {
 import { RoleFormDialog } from './components/role-form-dialog'
 import { createRoleColumns } from './data/columns'
 
-const ROLE_SORT_FIELDS = ['code', 'name', 'is_active', 'created_at'] as const
+const ROLE_SORT_FIELDS = [
+  'code',
+  'name',
+  'description',
+  'is_active',
+  'created_at',
+] as const
 
 export function RolesPage() {
   const { t } = useTranslation(['settings', 'common'])

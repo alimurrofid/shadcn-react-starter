@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -53,12 +54,36 @@ vi.mock('@/api/services/users', () => ({
   bulkDeleteUsers: vi.fn(),
 }))
 
+let mockRouterSearch: Record<string, unknown> = {}
+const routerSearchListeners = new Set<() => void>()
+
+function updateMockRouterSearch(next: Record<string, unknown>) {
+  mockRouterSearch = next
+  for (const listener of routerSearchListeners) listener()
+}
+
 vi.mock('@tanstack/react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-router')>()
   return {
     ...actual,
-    useNavigate: () => vi.fn(),
-    useSearch: () => ({}),
+    useNavigate:
+      () =>
+      (opts: {
+        search?: (prev: Record<string, unknown>) => Record<string, unknown>
+      }) => {
+        if (typeof opts?.search === 'function') {
+          updateMockRouterSearch(opts.search(mockRouterSearch))
+        }
+        return Promise.resolve()
+      },
+    useSearch: () =>
+      useSyncExternalStore(
+        (listener) => {
+          routerSearchListeners.add(listener)
+          return () => routerSearchListeners.delete(listener)
+        },
+        () => mockRouterSearch
+      ),
   }
 })
 
@@ -117,6 +142,7 @@ const sampleUserRow = {
 describe('Settings profile, users, roles, and permissions pages', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mockRouterSearch = {}
     setAppLocale(DEFAULT_LOCALE)
     useAuthStore.setState({
       isAuthenticated: true,
@@ -273,5 +299,85 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await vi.waitFor(() =>
       expect(usersService.deleteUser).toHaveBeenCalledWith(2)
     )
+  })
+
+  it('sorts description asc/desc and updates header sort arrow on Roles and Permissions', async () => {
+    vi.mocked(rolesService.listRoles).mockResolvedValue({
+      data: [sampleRole],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+
+    const rolesView = await renderWithProviders(<RolesPage />)
+    await expect
+      .element(page.getByText('Super Admin', { exact: true }).first())
+      .toBeInTheDocument()
+
+    const roleDescBtn = page.getByRole('button', {
+      name: 'Opsi kolom Deskripsi',
+    })
+    expect(
+      roleDescBtn.element().querySelector('.lucide-chevrons-up-down')
+    ).not.toBeNull()
+
+    await userEvent.click(roleDescBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+    await vi.waitFor(() =>
+      expect(rolesService.listRoles).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'description', dir: 'asc' })
+      )
+    )
+    expect(
+      roleDescBtn.element().querySelector('.lucide-arrow-up')
+    ).not.toBeNull()
+
+    await userEvent.click(roleDescBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+    await vi.waitFor(() =>
+      expect(rolesService.listRoles).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'description', dir: 'desc' })
+      )
+    )
+    expect(
+      roleDescBtn.element().querySelector('.lucide-arrow-down')
+    ).not.toBeNull()
+    await rolesView.unmount()
+
+    mockRouterSearch = {}
+    vi.mocked(permissionsService.listPermissions).mockResolvedValue({
+      data: [samplePermission],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+
+    await renderWithProviders(<PermissionsPage />)
+    await expect.element(page.getByText('Lihat Produk')).toBeInTheDocument()
+
+    const permDescBtn = page.getByRole('button', {
+      name: 'Opsi kolom Deskripsi',
+    })
+    expect(
+      permDescBtn.element().querySelector('.lucide-chevrons-up-down')
+    ).not.toBeNull()
+
+    await userEvent.click(permDescBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+    await vi.waitFor(() =>
+      expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'description', dir: 'asc' })
+      )
+    )
+    expect(
+      permDescBtn.element().querySelector('.lucide-arrow-up')
+    ).not.toBeNull()
+
+    await userEvent.click(permDescBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+    await vi.waitFor(() =>
+      expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'description', dir: 'desc' })
+      )
+    )
+    expect(
+      permDescBtn.element().querySelector('.lucide-arrow-down')
+    ).not.toBeNull()
   })
 })

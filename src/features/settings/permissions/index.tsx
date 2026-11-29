@@ -49,6 +49,7 @@ const PERMISSION_SORT_FIELDS = [
   'code',
   'name',
   'group_name',
+  'description',
   'is_active',
   'created_at',
 ] as const
