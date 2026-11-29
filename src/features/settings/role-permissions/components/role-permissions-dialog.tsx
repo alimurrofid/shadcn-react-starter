@@ -68,6 +68,7 @@ export function RolePermissionsDialog({
           ? permission.name
           : `${permission.name} (${t('rolePermissions.inactiveTag')})`,
         description: permission.code,
+        group: permission.group_name,
       }))
   }, [permissions, role?.permission_ids, t])
 
@@ -118,23 +119,24 @@ export function RolePermissionsDialog({
       submitLabel={t('rolePermissions.saveAction')}
       submitting={isSubmitting}
       size='lg'
+      scrollBody={false}
     >
       <form
         id='role-permissions-form'
-        className='space-y-4'
+        className='flex min-h-0 flex-1 flex-col space-y-4 overflow-hidden'
         onSubmit={handleFormSubmit}
       >
         {generalError && (
           <div
             role='alert'
-            className='rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
+            className='shrink-0 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
           >
             {generalError}
           </div>
         )}
 
         {isSuperAdmin && (
-          <p className='text-sm text-muted-foreground'>
+          <p className='shrink-0 text-sm text-muted-foreground'>
             {t('rolePermissions.superAdminLocked')}
           </p>
         )}
@@ -143,8 +145,9 @@ export function RolePermissionsDialog({
           control={form.control}
           name='permissions'
           render={({ field, fieldState }) => (
-            <div className='space-y-2'>
+            <div className='flex min-h-0 flex-1 flex-col space-y-2'>
               <EntityCheckboxList
+                fillHeight
                 items={permissionItems}
                 value={field.value}
                 onChange={field.onChange}
@@ -153,7 +156,7 @@ export function RolePermissionsDialog({
                 emptyText={t('rolePermissions.emptyPermissions')}
               />
               {fieldState.error?.message && (
-                <p className='text-sm text-destructive'>
+                <p className='shrink-0 text-sm text-destructive'>
                   {fieldState.error.message}
                 </p>
               )}

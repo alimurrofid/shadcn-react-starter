@@ -73,6 +73,7 @@ export function UserDirectPermissionDialog({
           ? permission.name
           : `${permission.name} (${t('userAccess.inactiveTag')})`,
         description: permission.code,
+        group: permission.group_name,
       }))
   }, [permissions, t, userAccess?.direct_permission_ids])
 
@@ -133,16 +134,17 @@ export function UserDirectPermissionDialog({
       submitLabel={t('userAccess.savePermissionsAction')}
       submitting={isSubmitting}
       size='lg'
+      scrollBody={false}
     >
       <form
         id='user-direct-permission-form'
-        className='space-y-4'
+        className='flex min-h-0 flex-1 flex-col space-y-4 overflow-hidden'
         onSubmit={handleFormSubmit}
       >
         {generalError && (
           <div
             role='alert'
-            className='rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
+            className='shrink-0 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
           >
             {generalError}
           </div>
@@ -152,8 +154,9 @@ export function UserDirectPermissionDialog({
           control={form.control}
           name='direct_permissions'
           render={({ field, fieldState }) => (
-            <div className='space-y-2'>
+            <div className='flex min-h-0 flex-1 flex-col space-y-2'>
               <EntityCheckboxList
+                fillHeight
                 items={permissionItems}
                 value={field.value}
                 onChange={field.onChange}
@@ -162,7 +165,7 @@ export function UserDirectPermissionDialog({
                 emptyText={t('userAccess.emptyPermissions')}
               />
               {fieldState.error?.message && (
-                <p className='text-sm text-destructive'>
+                <p className='shrink-0 text-sm text-destructive'>
                   {fieldState.error.message}
                 </p>
               )}

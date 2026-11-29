@@ -129,7 +129,10 @@
     "empty": "No matching items.",
     "selectedCount": "{{count}} selected",
     "selectAll": "Select All",
-    "clearAll": "Clear"
+    "clearAll": "Clear",
+    "selectGroup": "Select Group",
+    "clearGroup": "Clear",
+    "otherGroup": "Other"
   },
   "searchableSelect": {
     "placeholder": "Select option...",

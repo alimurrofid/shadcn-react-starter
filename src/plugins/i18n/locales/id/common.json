@@ -129,7 +129,10 @@
     "empty": "Tidak ada item yang cocok.",
     "selectedCount": "{{count}} dipilih",
     "selectAll": "Pilih Semua",
-    "clearAll": "Bersihkan"
+    "clearAll": "Bersihkan",
+    "selectGroup": "Pilih grup",
+    "clearGroup": "Bersihkan",
+    "otherGroup": "Lainnya"
   },
   "searchableSelect": {
     "placeholder": "Pilih item...",
