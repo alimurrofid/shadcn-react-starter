@@ -1,7 +1,7 @@
 import type { TFunction } from 'i18next'
 import type { ColumnDef } from '@tanstack/react-table'
 import type { Product } from '@/types/api'
-import { formatCurrency, formatDateTime, formatNumber } from '@/lib/formatters'
+import { formatCurrency, formatNumber } from '@/lib/formatters'
 import { Badge } from '@/components/ui/badge'
 import {
   DataTableColumnHeader,
@@ -81,7 +81,6 @@ export function createProductColumns({
     {
       accessorKey: 'unit',
       meta: { label: t('products:columns.unit'), filterType: 'text' },
-      enableSorting: false,
       header: ({ column }) => (
         <DataTableColumnHeader
           column={column}
@@ -146,33 +145,16 @@ export function createProductColumns({
       ),
     },
     {
-      accessorKey: 'updated_at',
-      meta: { label: t('products:columns.updatedAt') },
-      enableColumnFilter: false,
-      enableSorting: false,
-      header: ({ column }) => (
-        <DataTableColumnHeader
-          column={column}
-          title={t('products:columns.updatedAt')}
-        />
-      ),
-      cell: ({ row }) => (
-        <span className='text-xs text-muted-foreground'>
-          {formatDateTime(row.original.updated_at ?? row.original.created_at)}
-        </span>
-      ),
-    },
-    {
       id: 'actions',
       enableHiding: false,
       enableSorting: false,
       enableColumnFilter: false,
+      enableGlobalFilter: false,
+      enablePinning: false,
       enableResizing: false,
-      size: 112,
-      minSize: 112,
-      maxSize: 112,
+      size: 128,
       header: () => (
-        <span className='sr-only'>{t('common:actions.actions')}</span>
+        <div className='text-right'>{t('common:actions.actions')}</div>
       ),
       cell: ({ row }) => (
         <DataTableRowActions

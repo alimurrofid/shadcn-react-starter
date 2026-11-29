@@ -16,8 +16,7 @@
     "unit": "Unit",
     "price": "Price",
     "stock": "Stock",
-    "status": "Status",
-    "updatedAt": "Updated At"
+    "status": "Status"
   },
   "filters": {
     "searchPlaceholder": "Search code, name, brand, or category...",

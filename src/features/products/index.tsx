@@ -46,6 +46,7 @@ const PRODUCT_SORT_FIELDS = [
   'name',
   'brand',
   'category',
+  'unit',
   'price',
   'stock',
   'is_active',

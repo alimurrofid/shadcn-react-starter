@@ -16,8 +16,7 @@
     "unit": "Satuan",
     "price": "Harga",
     "stock": "Stok",
-    "status": "Status",
-    "updatedAt": "Diperbarui"
+    "status": "Status"
   },
   "filters": {
     "searchPlaceholder": "Cari kode, nama, merek, atau kategori...",

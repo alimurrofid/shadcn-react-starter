@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -18,12 +19,36 @@ vi.mock('@/api/services/products', () => ({
   bulkDeleteProducts: vi.fn(),
 }))
 
+let mockRouterSearch: Record<string, unknown> = {}
+const routerSearchListeners = new Set<() => void>()
+
+function updateMockRouterSearch(next: Record<string, unknown>) {
+  mockRouterSearch = next
+  for (const listener of routerSearchListeners) listener()
+}
+
 vi.mock('@tanstack/react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-router')>()
   return {
     ...actual,
-    useNavigate: () => vi.fn(),
-    useSearch: () => ({}),
+    useNavigate:
+      () =>
+      (opts: {
+        search?: (prev: Record<string, unknown>) => Record<string, unknown>
+      }) => {
+        if (typeof opts?.search === 'function') {
+          updateMockRouterSearch(opts.search(mockRouterSearch))
+        }
+        return Promise.resolve()
+      },
+    useSearch: () =>
+      useSyncExternalStore(
+        (listener) => {
+          routerSearchListeners.add(listener)
+          return () => routerSearchListeners.delete(listener)
+        },
+        () => mockRouterSearch
+      ),
   }
 })
 
@@ -60,6 +85,7 @@ function renderProducts() {
 describe('ProductsPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mockRouterSearch = {}
     setAppLocale(DEFAULT_LOCALE)
     useAuthStore.setState({
       permissions: [
@@ -138,5 +164,56 @@ describe('ProductsPage', () => {
     await vi.waitFor(() =>
       expect(productsService.deleteProduct).toHaveBeenCalledWith(1)
     )
+  })
+
+  it('hides updated_at column, renders visible actions header, and supports unit sorting', async () => {
+    vi.mocked(productsService.listProducts).mockResolvedValue({
+      data: [sampleProduct],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+
+    await renderProducts()
+
+    await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
+    await expect.element(page.getByText('Diperbarui')).not.toBeInTheDocument()
+    expect(document.querySelector('th[data-col-id="updated_at"]')).toBeNull()
+
+    const actionsTh = document.querySelector(
+      'thead tr:first-child th[data-col-id="actions"]'
+    )
+    expect(actionsTh?.textContent?.trim()).toBe('Aksi')
+    expect(actionsTh?.querySelector('.sr-only')).toBeNull()
+    await expect.element(page.getByText('Aksi', { exact: true })).toBeVisible()
+
+    const unitSortBtn = page.getByRole('button', {
+      name: 'Opsi kolom Satuan',
+    })
+    expect(
+      unitSortBtn.element().querySelector('.lucide-chevrons-up-down')
+    ).not.toBeNull()
+
+    await userEvent.click(unitSortBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Naik' }))
+
+    await vi.waitFor(() =>
+      expect(productsService.listProducts).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'unit', dir: 'asc' })
+      )
+    )
+    expect(
+      unitSortBtn.element().querySelector('.lucide-arrow-up')
+    ).not.toBeNull()
+
+    await userEvent.click(unitSortBtn)
+    await userEvent.click(page.getByRole('menuitem', { name: 'Urut Turun' }))
+
+    await vi.waitFor(() =>
+      expect(productsService.listProducts).toHaveBeenLastCalledWith(
+        expect.objectContaining({ sort: 'unit', dir: 'desc' })
+      )
+    )
+    expect(
+      unitSortBtn.element().querySelector('.lucide-arrow-down')
+    ).not.toBeNull()
   })
 })
