@@ -53,32 +53,36 @@ export function RolePermissionsViewDialog({
       }
       description={t('rolePermissions.viewDesc')}
       size='md'
+      scrollBody={false}
     >
-      <div className='space-y-4'>
+      <div className='flex min-h-0 flex-1 flex-col space-y-4 overflow-hidden'>
         <Input
+          className='shrink-0'
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t('rolePermissions.searchPermissions')}
         />
 
         {filtered.length > 0 ? (
-          <div className='grid max-h-[50vh] gap-2 overflow-y-auto pr-1 sm:grid-cols-2'>
-            {filtered.map((permission) => (
-              <div
-                key={permission.m_permissions_id}
-                className='flex items-start gap-2 rounded-lg border bg-muted/20 p-2.5 text-sm'
-              >
-                <KeyRound className='mt-0.5 size-4 shrink-0 text-muted-foreground' />
-                <div className='grid gap-0.5'>
-                  <span className='text-xs leading-tight font-medium text-foreground'>
-                    {permission.name}
-                  </span>
-                  <span className='font-mono text-[11px] text-muted-foreground'>
-                    {permission.code}
-                  </span>
+          <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1'>
+            <div className='grid gap-2 sm:grid-cols-2'>
+              {filtered.map((permission) => (
+                <div
+                  key={permission.m_permissions_id}
+                  className='flex items-start gap-2 rounded-lg border bg-muted/20 p-2.5 text-sm'
+                >
+                  <KeyRound className='mt-0.5 size-4 shrink-0 text-muted-foreground' />
+                  <div className='grid gap-0.5'>
+                    <span className='text-xs leading-tight font-medium text-foreground'>
+                      {permission.name}
+                    </span>
+                    <span className='font-mono text-[11px] text-muted-foreground'>
+                      {permission.code}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         ) : (
           <div className='py-8 text-center text-sm text-muted-foreground'>

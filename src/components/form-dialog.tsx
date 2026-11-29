@@ -25,6 +25,7 @@ interface FormDialogProps {
   submitting?: boolean
   readOnly?: boolean
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  scrollBody?: boolean
   className?: string
   footer?: ReactNode
 }
@@ -49,6 +50,7 @@ export function FormDialog({
   submitting = false,
   readOnly = false,
   size = 'lg',
+  scrollBody = true,
   className,
   footer,
 }: FormDialogProps) {
@@ -58,12 +60,12 @@ export function FormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          'flex max-h-[90vh] flex-col gap-0 p-0',
+          'flex max-h-[90vh] flex-col gap-0 overflow-hidden p-0',
           SIZE_CLASSES[size],
           className
         )}
       >
-        <DialogHeader className='border-b px-6 py-4 text-left'>
+        <DialogHeader className='shrink-0 border-b px-6 py-4 text-left'>
           <DialogTitle>{title}</DialogTitle>
           {description ? (
             <DialogDescription>{description}</DialogDescription>
@@ -72,9 +74,17 @@ export function FormDialog({
           )}
         </DialogHeader>
 
-        <div className='flex-1 overflow-y-auto px-6 py-4'>{children}</div>
+        <div
+          className={cn(
+            scrollBody
+              ? 'min-h-0 flex-1 overflow-y-auto px-6 py-4'
+              : 'flex min-h-0 flex-1 flex-col overflow-hidden px-6 py-4'
+          )}
+        >
+          {children}
+        </div>
 
-        <DialogFooter className='border-t px-6 py-3'>
+        <DialogFooter className='shrink-0 border-t px-6 py-3'>
           {footer ?? (
             <>
               <Button

@@ -9,6 +9,7 @@ const config: KnipConfig = {
   ],
   ignoreDependencies: [
     // Consumed by ignored shadcn UI primitives in src/components/ui/**
+    '@radix-ui/react-scroll-area',
     '@radix-ui/react-tabs',
     'input-otp',
     'react-day-picker',

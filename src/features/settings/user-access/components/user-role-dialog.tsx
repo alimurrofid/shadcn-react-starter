@@ -116,23 +116,24 @@ export function UserRoleDialog({
       submitLabel={t('userAccess.saveRolesAction')}
       submitting={isSubmitting}
       size='lg'
+      scrollBody={false}
     >
       <form
         id='user-role-form'
-        className='space-y-4'
+        className='flex min-h-0 flex-1 flex-col space-y-4 overflow-hidden'
         onSubmit={handleFormSubmit}
       >
         {generalError && (
           <div
             role='alert'
-            className='rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
+            className='shrink-0 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'
           >
             {generalError}
           </div>
         )}
 
         {isSelf && (
-          <p className='text-sm text-muted-foreground'>
+          <p className='shrink-0 text-sm text-muted-foreground'>
             {t('userAccess.selfSuperAdminNote')}
           </p>
         )}
@@ -141,39 +142,41 @@ export function UserRoleDialog({
           control={form.control}
           name='roles'
           render={({ field, fieldState }) => (
-            <div className='space-y-2'>
-              <div className='grid max-h-[50vh] gap-2 overflow-y-auto pr-1 sm:grid-cols-2'>
-                {availableRoles.map((role) => {
-                  const checked = field.value.includes(role.m_roles_id)
-                  return (
-                    <label
-                      key={role.m_roles_id}
-                      className='flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm transition-colors hover:bg-muted/50'
-                    >
-                      <Checkbox
-                        checked={checked}
-                        disabled={isSubmitting}
-                        onCheckedChange={(state) => {
-                          const next = new Set(field.value)
-                          if (state === true) next.add(role.m_roles_id)
-                          else next.delete(role.m_roles_id)
-                          field.onChange(Array.from(next))
-                        }}
-                      />
-                      <div className='grid'>
-                        <span className='font-medium text-foreground'>
-                          {role.name}
-                        </span>
-                        <span className='font-mono text-xs text-muted-foreground'>
-                          {role.code}
-                        </span>
-                      </div>
-                    </label>
-                  )
-                })}
+            <div className='flex min-h-0 flex-1 flex-col space-y-2'>
+              <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain pr-1'>
+                <div className='grid gap-2 sm:grid-cols-2'>
+                  {availableRoles.map((role) => {
+                    const checked = field.value.includes(role.m_roles_id)
+                    return (
+                      <label
+                        key={role.m_roles_id}
+                        className='flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm transition-colors hover:bg-muted/50'
+                      >
+                        <Checkbox
+                          checked={checked}
+                          disabled={isSubmitting}
+                          onCheckedChange={(state) => {
+                            const next = new Set(field.value)
+                            if (state === true) next.add(role.m_roles_id)
+                            else next.delete(role.m_roles_id)
+                            field.onChange(Array.from(next))
+                          }}
+                        />
+                        <div className='grid'>
+                          <span className='font-medium text-foreground'>
+                            {role.name}
+                          </span>
+                          <span className='font-mono text-xs text-muted-foreground'>
+                            {role.code}
+                          </span>
+                        </div>
+                      </label>
+                    )
+                  })}
+                </div>
               </div>
               {fieldState.error?.message && (
-                <p className='text-sm text-destructive'>
+                <p className='shrink-0 text-sm text-destructive'>
                   {fieldState.error.message}
                 </p>
               )}
