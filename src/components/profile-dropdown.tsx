@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
+import { ChevronDown } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
 import useDialogState from '@/hooks/use-dialog-state'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -37,10 +38,26 @@ export function ProfileDropdown() {
     <>
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant='ghost' className='relative h-8 w-8 rounded-full'>
-            <Avatar className='h-8 w-8'>
-              <AvatarFallback>{initials}</AvatarFallback>
+          <Button
+            variant='ghost'
+            className='flex h-9 items-center gap-2 rounded-lg px-2 transition-colors hover:bg-accent'
+          >
+            <Avatar className='size-7 rounded-full'>
+              <AvatarFallback className='rounded-full text-xs font-medium'>
+                {initials}
+              </AvatarFallback>
             </Avatar>
+            <div className='hidden flex-col text-left leading-tight md:flex'>
+              <span className='max-w-30 truncate text-xs font-semibold text-foreground'>
+                {displayName}
+              </span>
+              {user?.username && (
+                <span className='max-w-30 truncate text-[10px] text-muted-foreground'>
+                  {user.username}
+                </span>
+              )}
+            </div>
+            <ChevronDown className='hidden size-3.5 text-muted-foreground md:block' />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className='w-56' align='end' forceMount>

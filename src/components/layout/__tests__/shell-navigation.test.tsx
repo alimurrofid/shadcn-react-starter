@@ -154,7 +154,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     const main = document.querySelector('main')
     expect(document.querySelector('[data-sidebar="footer"]')).toBeNull()
     expect(sidebarTrigger).not.toBeNull()
-    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Tutup sidebar')
+    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Collapse sidebar')
     expect(
       sidebarTrigger?.querySelector('.lucide-panel-left-close')
     ).not.toBeNull()
@@ -168,7 +168,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(main?.className).not.toContain('max-w-7xl')
     expect(document.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull()
 
-    const searchButton = page.getByRole('button', { name: /Cari/ })
+    const searchButton = page.getByRole('button', { name: /Search/ })
     await expect.element(searchButton).toBeInTheDocument()
     const headerActions = document.querySelector('header .ml-auto')
     expect(headerActions).not.toBeNull()
@@ -176,7 +176,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(searchButton.element().nextElementSibling).toBe(headerActions)
     expect(searchButton.element().className).toContain('size-9')
     expect(searchButton.element().className).toContain('sm:w-48')
-    const searchLabel = page.getByText('Cari', { exact: true }).element()
+    const searchLabel = page.getByText('Search', { exact: true }).element()
     expect(searchLabel.className).toContain('hidden')
     expect(searchLabel.className).toContain('sm:inline')
 
@@ -192,7 +192,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(kbdTexts).toEqual(['Ctrl', 'K'])
 
     await userEvent.click(sidebarTrigger!)
-    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Buka sidebar')
+    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Expand sidebar')
     expect(
       sidebarTrigger?.querySelector('.lucide-panel-left-open')
     ).not.toBeNull()
@@ -200,7 +200,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(document.querySelector('main')?.className).not.toContain('max-w-7xl')
 
     await expect
-      .element(page.getByRole('button', { name: 'Pengaturan Tampilan' }))
+      .element(page.getByRole('button', { name: 'Theme Settings' }))
       .toBeInTheDocument()
     await expect.element(page.getByText('Dashboard Body')).toBeInTheDocument()
   })
@@ -270,27 +270,33 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     )
   })
 
-  it('renders only Profile and Sign out items without keyboard shortcuts in ProfileDropdown', async () => {
+  it('renders name, username, and only Profile and Sign out items without keyboard shortcuts in ProfileDropdown', async () => {
+    await page.viewport(1280, 720)
     await render(
       <I18nextProvider i18n={i18n}>
         <ProfileDropdown />
       </I18nextProvider>
     )
 
-    await userEvent.click(page.getByRole('button', { name: 'AU' }))
+    const profileTrigger = page.getByRole('button', { name: /Admin Utama/ })
+    await expect.element(profileTrigger).toBeInTheDocument()
+    expect(profileTrigger.element().textContent).toContain('Admin Utama')
+    expect(profileTrigger.element().textContent).toContain('admin')
+
+    await userEvent.click(profileTrigger)
 
     await expect
-      .element(page.getByRole('menuitem', { name: /Profil/ }))
+      .element(page.getByRole('menuitem', { name: /Profile/ }))
       .toBeInTheDocument()
     await expect
-      .element(page.getByRole('menuitem', { name: /Keluar/ }))
+      .element(page.getByRole('menuitem', { name: /Sign out/ }))
       .toBeInTheDocument()
     expect(
       document.querySelector('[data-slot="dropdown-menu-shortcut"]')
     ).toBeNull()
     expect(document.body.textContent?.includes('⇧⌘P')).toBe(false)
     expect(document.body.textContent?.includes('⇧⌘Q')).toBe(false)
-    expect(document.body.textContent?.includes('Pengaturan')).toBe(false)
+    expect(document.body.textContent?.includes('Settings')).toBe(false)
   })
 
   it('renders Breadcrumbs without Home icon on user subpages and keeps Users clickable', async () => {
@@ -310,31 +316,31 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     const breadcrumb = document.querySelector('nav[aria-label="Breadcrumb"]')
     expect(breadcrumb).not.toBeNull()
     expect(breadcrumb?.querySelector('.lucide-house')).toBeNull()
-    expect(breadcrumb?.querySelector('a[aria-label="Beranda"]')).toBeNull()
-    expect(breadcrumb?.textContent).toContain('Pengaturan')
-    expect(breadcrumb?.textContent).toContain('Pengguna')
-    expect(breadcrumb?.textContent).toContain('Tambah User')
+    expect(breadcrumb?.querySelector('a[aria-label="Home"]')).toBeNull()
+    expect(breadcrumb?.textContent).toContain('Settings')
+    expect(breadcrumb?.textContent).toContain('Users')
+    expect(breadcrumb?.textContent).toContain('Create User')
 
     const usersLink = breadcrumb?.querySelector('a[href="/settings/users"]')
-    expect(usersLink?.textContent).toBe('Pengguna')
+    expect(usersLink?.textContent).toBe('Users')
 
-    setAppLocale('en')
+    setAppLocale('id')
     routerState.pathname = '/settings/users/42/edit'
     await render(
       <I18nextProvider i18n={i18n}>
-        <Breadcrumbs current='Edit User' />
+        <Breadcrumbs current='Ubah Pengguna' />
       </I18nextProvider>
     )
 
     const editBreadcrumb = document.querySelectorAll(
       'nav[aria-label="Breadcrumb"]'
     )[1]
-    expect(editBreadcrumb?.textContent).toContain('Settings')
-    expect(editBreadcrumb?.textContent).toContain('Users')
-    expect(editBreadcrumb?.textContent).toContain('Edit User')
+    expect(editBreadcrumb?.textContent).toContain('Pengaturan')
+    expect(editBreadcrumb?.textContent).toContain('Pengguna')
+    expect(editBreadcrumb?.textContent).toContain('Ubah Pengguna')
     expect(
       editBreadcrumb?.querySelector('a[href="/settings/users"]')?.textContent
-    ).toBe('Users')
+    ).toBe('Pengguna')
   })
 
   it('uses square rounded-[4px] corners on Checkbox', async () => {
