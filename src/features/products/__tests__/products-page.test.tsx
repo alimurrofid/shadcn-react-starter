@@ -121,6 +121,9 @@ describe('ProductsPage', () => {
 
     await userEvent.fill(page.getByLabelText('Kode SKU *'), 'SKU-002')
     await userEvent.fill(page.getByLabelText('Nama Produk *'), 'Aqua 600ml')
+    await userEvent.fill(page.getByLabelText('Merek *'), 'Aqua')
+    await userEvent.fill(page.getByLabelText('Kategori *'), 'Minuman')
+    await userEvent.fill(page.getByLabelText('Satuan *'), 'botol')
     await userEvent.fill(page.getByLabelText('Harga (IDR) *'), '4000')
     await userEvent.fill(page.getByLabelText('Stok *'), '50')
 
@@ -130,9 +133,9 @@ describe('ProductsPage', () => {
       expect(productsService.createProduct).toHaveBeenCalledWith({
         code: 'SKU-002',
         name: 'Aqua 600ml',
-        brand: null,
-        category: null,
-        unit: null,
+        brand: 'Aqua',
+        category: 'Minuman',
+        unit: 'botol',
         description: null,
         price: 4000,
         stock: 50,

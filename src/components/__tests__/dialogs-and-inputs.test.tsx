@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { I18nextProvider } from 'react-i18next'
+import '@/styles/index.css'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
@@ -120,5 +121,123 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
     await userEvent.click(page.getByRole('combobox', { name: 'Parent menu' }))
     await userEvent.click(page.getByRole('option', { name: /Pengaturan/i }))
     expect(onChange).toHaveBeenCalledWith('4')
+  })
+
+  it('groups EntityCheckboxList items and toggles per group', async () => {
+    function GroupedHarness() {
+      const [selected, setSelected] = useState<number[]>([])
+      return (
+        <EntityCheckboxList
+          items={[
+            {
+              id: 1,
+              label: 'Lihat Produk',
+              description: 'products.view',
+              group: 'products',
+            },
+            {
+              id: 2,
+              label: 'Tambah Produk',
+              description: 'products.create',
+              group: 'products',
+            },
+            {
+              id: 3,
+              label: 'Lihat Dashboard',
+              description: 'dashboard.view',
+              group: 'dashboard',
+            },
+          ]}
+          value={selected}
+          onChange={setSelected}
+        />
+      )
+    }
+
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <GroupedHarness />
+      </I18nextProvider>
+    )
+
+    const groupToggles = page.getByRole('button', { name: 'Pilih grup' })
+    await userEvent.click(groupToggles.nth(0))
+    await expect.element(page.getByText('2 dipilih')).toBeInTheDocument()
+
+    await userEvent.fill(page.getByPlaceholder('Cari item...'), 'dashboard')
+    await expect.element(page.getByText('Lihat Dashboard')).toBeInTheDocument()
+    await expect.element(page.getByText('Lihat Produk')).not.toBeInTheDocument()
+  })
+
+  it('keeps SearchableSelect wheel-scrollable inside a modal FormDialog and avoids nested double scroll', async () => {
+    const manyOptions = Array.from({ length: 40 }, (_, index) => ({
+      value: String(index + 1),
+      label: `Option ${index + 1}`,
+      description: `desc-${index + 1}`,
+    }))
+
+    function ModalSelectHarness() {
+      const [val, setVal] = useState('')
+      return (
+        <FormDialog
+          open
+          onOpenChange={() => {}}
+          title='Modal Select Test'
+          scrollBody={false}
+        >
+          <SearchableSelect
+            ariaLabel='Scrollable options'
+            value={val}
+            onChange={setVal}
+            options={manyOptions}
+          />
+          <EntityCheckboxList
+            fillHeight
+            items={manyOptions.map((item, idx) => ({
+              id: idx + 1,
+              label: item.label,
+              group: idx < 20 ? 'alpha' : 'beta',
+            }))}
+            value={[]}
+            onChange={() => {}}
+          />
+        </FormDialog>
+      )
+    }
+
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <ModalSelectHarness />
+      </I18nextProvider>
+    )
+
+    const scrollableInDialog = Array.from(
+      document.querySelectorAll('[role="dialog"] *')
+    ).filter((el) => {
+      const ov = getComputedStyle(el).overflowY
+      return ov === 'auto' || ov === 'scroll'
+    })
+    expect(scrollableInDialog).toHaveLength(1)
+
+    await userEvent.click(
+      page.getByRole('combobox', { name: 'Scrollable options' })
+    )
+    const cmdList = document.querySelector<HTMLElement>(
+      '[data-slot="command-list"]'
+    )
+    expect(cmdList).not.toBeNull()
+    expect(cmdList!.scrollHeight).toBeGreaterThan(cmdList!.clientHeight)
+
+    const wheelEvent = new WheelEvent('wheel', {
+      deltaY: 120,
+      bubbles: true,
+      cancelable: true,
+    })
+    const notCanceled = cmdList!.dispatchEvent(wheelEvent)
+    expect(notCanceled).toBe(true)
+    expect(wheelEvent.defaultPrevented).toBe(false)
+
+    cmdList!.scrollTop = 100
+    expect(cmdList!.scrollTop).toBeGreaterThan(0)
   })
 })

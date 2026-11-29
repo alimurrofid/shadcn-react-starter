@@ -76,7 +76,12 @@ describe('menus service', () => {
 
     await expect(getMenuTree()).resolves.toEqual([menu])
     await expect(
-      createMenu({ code: 'products', name: 'Produk' })
+      createMenu({
+        code: 'products',
+        name: 'Produk',
+        permission_id: 2,
+        sort_order: 2,
+      })
     ).resolves.toEqual(menu)
     await expect(updateMenu(3, { name: 'Produk Baru' })).resolves.toEqual(menu)
     await expect(deleteMenu(3)).resolves.toBeUndefined()

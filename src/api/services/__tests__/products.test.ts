@@ -129,6 +129,9 @@ describe('products service', () => {
       createProduct({
         code: 'SKU-001',
         name: 'Indomie Goreng',
+        brand: 'Indofood',
+        category: 'Makanan Instan',
+        unit: 'pcs',
         price: 3500,
         stock: 100,
       })
@@ -146,6 +149,9 @@ describe('products service', () => {
       body: {
         code: 'SKU-001',
         name: 'Indomie Goreng',
+        brand: 'Indofood',
+        category: 'Makanan Instan',
+        unit: 'pcs',
         price: 3500,
         stock: 100,
       },

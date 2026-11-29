@@ -12,12 +12,12 @@ describe('product validator', () => {
     setAppLocale(DEFAULT_LOCALE)
   })
 
-  it('normalizes optional blank strings to null and parses numeric price/stock', () => {
+  it('normalizes optional description blank string to null and parses numeric price/stock', () => {
     const payload = toProductPayload({
       code: ' SKU-999 ',
       name: ' Kopi Robusta ',
-      brand: ' ',
-      category: '',
+      brand: ' Kapal Api ',
+      category: ' Minuman ',
       unit: 'bag',
       description: '',
       price: '25000',
@@ -28,8 +28,8 @@ describe('product validator', () => {
     expect(payload).toEqual({
       code: 'SKU-999',
       name: 'Kopi Robusta',
-      brand: null,
-      category: null,
+      brand: 'Kapal Api',
+      category: 'Minuman',
       unit: 'bag',
       description: null,
       price: 25000,
@@ -56,6 +56,9 @@ describe('product validator', () => {
       const fields = result.error.issues.map((issue) => issue.path[0])
       expect(fields).toContain('code')
       expect(fields).toContain('name')
+      expect(fields).toContain('brand')
+      expect(fields).toContain('category')
+      expect(fields).toContain('unit')
       expect(fields).toContain('price')
       expect(fields).toContain('stock')
     }

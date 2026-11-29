@@ -185,11 +185,77 @@ describe('RBAC and Menu Management pages', () => {
       .element(page.getByRole('heading', { name: 'Permission — Admin' }))
       .toBeInTheDocument()
 
-    await userEvent.click(page.getByText('Lihat Produk'))
+    await expect
+      .element(page.getByText('products', { exact: true }))
+      .toBeInTheDocument()
+    const groupButtons = page.getByRole('button', { name: 'Pilih grup' })
+    await userEvent.click(groupButtons.nth(0))
     await userEvent.click(page.getByRole('button', { name: 'Simpan' }))
 
     await vi.waitFor(() =>
       expect(accessService.setRolePermissions).toHaveBeenCalledWith(2, [1, 2])
+    )
+  })
+
+  it('updates user direct permissions with grouped checkboxes from UserAccessPage dialog', async () => {
+    vi.mocked(accessService.listUserAccess).mockResolvedValue({
+      data: [
+        {
+          m_users_id: 2,
+          name: 'Operator Satu',
+          username: 'operator1',
+          email: 'op@example.com',
+          is_active: true,
+          roles: [{ m_roles_id: 2, code: 'admin', name: 'Admin' }],
+          direct_permission_ids: [1],
+          effective_permissions: ['dashboard.view'],
+        },
+      ],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+    vi.mocked(rolesService.listAllRoles).mockResolvedValue([])
+    vi.mocked(permissionsService.listAllPermissions).mockResolvedValue(
+      samplePermissions
+    )
+    vi.mocked(accessService.setUserAccess).mockResolvedValue({
+      m_users_id: 2,
+      name: 'Operator Satu',
+      username: 'operator1',
+      email: 'op@example.com',
+      is_active: true,
+      roles: [{ m_roles_id: 2, code: 'admin', name: 'Admin' }],
+      direct_permission_ids: [1, 2],
+      effective_permissions: ['dashboard.view', 'products.view'],
+    })
+
+    await renderWithProviders(<UserAccessPage />)
+
+    await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
+    await userEvent.click(
+      page.getByRole('button', { name: 'Atur Direct Permission' })
+    )
+    await expect
+      .element(
+        page.getByRole('heading', {
+          name: 'Atur Direct Permission: Operator Satu',
+        })
+      )
+      .toBeInTheDocument()
+
+    await expect
+      .element(page.getByText('products', { exact: true }))
+      .toBeInTheDocument()
+    const groupButtons = page.getByRole('button', { name: 'Pilih grup' })
+    await userEvent.click(groupButtons.nth(0))
+    await userEvent.click(
+      page.getByRole('button', { name: 'Simpan Direct Permission' })
+    )
+
+    await vi.waitFor(() =>
+      expect(accessService.setUserAccess).toHaveBeenCalledWith(2, {
+        roles: [2],
+        direct_permissions: [1, 2],
+      })
     )
   })
 
@@ -309,6 +375,81 @@ describe('RBAC and Menu Management pages', () => {
 
     await vi.waitFor(() =>
       expect(menusService.bulkDeleteMenus).toHaveBeenCalledWith([1])
+    )
+  })
+
+  it('creates a menu using searchable parent select and required permission & sort order', async () => {
+    vi.mocked(menusService.getMenuTree).mockResolvedValue([
+      {
+        m_menus_id: 1,
+        code: 'dashboard',
+        name: 'Dashboard',
+        url: '/dashboard',
+        icon: 'LayoutDashboard',
+        parent_id: null,
+        sort_order: 1,
+        permission_id: 1,
+        permission_code: 'dashboard.view',
+        is_active: true,
+        children: [],
+      },
+    ])
+    vi.mocked(permissionsService.listAllPermissions).mockResolvedValue(
+      samplePermissions
+    )
+    vi.mocked(menusService.createMenu).mockResolvedValue({
+      m_menus_id: 2,
+      code: 'reports',
+      name: 'Reports',
+      url: '/reports',
+      icon: null,
+      parent_id: 1,
+      sort_order: 1,
+      permission_id: 2,
+      permission_code: 'products.view',
+      is_active: true,
+      children: [],
+    })
+
+    await renderWithProviders(<MenusPage />)
+
+    await expect
+      .element(page.getByText('Dashboard', { exact: true }))
+      .toBeInTheDocument()
+
+    await userEvent.click(page.getByRole('button', { name: 'Tambah Menu' }))
+    await userEvent.fill(page.getByLabelText(/Kode Menu/), 'reports')
+    await userEvent.fill(page.getByLabelText(/Nama Menu/), 'Reports')
+    await userEvent.fill(page.getByLabelText('URL Rute'), '/reports')
+
+    await userEvent.click(page.getByRole('combobox', { name: 'Parent' }))
+    await userEvent.click(page.getByRole('option', { name: /Dashboard/i }))
+
+    await userEvent.click(page.getByRole('button', { name: 'Tambah' }))
+    await expect
+      .element(page.getByText('Permission wajib diisi.'))
+      .toBeInTheDocument()
+    expect(menusService.createMenu).not.toHaveBeenCalled()
+
+    await userEvent.click(page.getByRole('combobox', { name: 'Permission' }))
+    await expect
+      .element(page.getByRole('option', { name: /Semua user/i }))
+      .not.toBeInTheDocument()
+    await userEvent.click(page.getByRole('option', { name: /products\.view/i }))
+
+    await userEvent.click(page.getByRole('button', { name: 'Tambah' }))
+
+    await vi.waitFor(() =>
+      expect(menusService.createMenu).toHaveBeenCalledWith({
+        code: 'reports',
+        name: 'Reports',
+        url: '/reports',
+        icon: null,
+        parent_id: 1,
+        permission_id: 2,
+        sort_order: 1,
+        is_active: true,
+      })
     )
   })
 })

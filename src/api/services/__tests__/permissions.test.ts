@@ -96,7 +96,11 @@ describe('permissions service', () => {
     })
 
     await expect(
-      createPermission({ code: 'products.create', name: 'Menambah produk' })
+      createPermission({
+        code: 'products.create',
+        name: 'Menambah produk',
+        group_name: 'products',
+      })
     ).resolves.toEqual(permission)
     await expect(
       updatePermission(5, { name: 'Tambah produk' })
@@ -105,7 +109,11 @@ describe('permissions service', () => {
     await expect(bulkDeletePermissions([5])).resolves.toEqual({ deleted: 1 })
 
     expect(api.POST).toHaveBeenNthCalledWith(1, '/permissions', {
-      body: { code: 'products.create', name: 'Menambah produk' },
+      body: {
+        code: 'products.create',
+        name: 'Menambah produk',
+        group_name: 'products',
+      },
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
     expect(api.PATCH).toHaveBeenCalledWith('/permissions/{id}', {

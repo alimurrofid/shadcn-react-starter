@@ -30,8 +30,8 @@ const sampleMenus: MenuNode[] = [
     icon: null,
     parent_id: null,
     sort_order: 2,
-    permission_id: null,
-    permission_code: null,
+    permission_id: 2,
+    permission_code: 'products.view',
     is_active: false,
     children: [
       {
@@ -42,8 +42,8 @@ const sampleMenus: MenuNode[] = [
         icon: null,
         parent_id: 2,
         sort_order: 1,
-        permission_id: null,
-        permission_code: null,
+        permission_id: 2,
+        permission_code: 'products.view',
         is_active: true,
         children: [],
       },
@@ -57,8 +57,8 @@ const sampleMenus: MenuNode[] = [
     icon: 'Settings',
     parent_id: null,
     sort_order: 3,
-    permission_id: null,
-    permission_code: null,
+    permission_id: 6,
+    permission_code: 'settings.users.view',
     is_active: true,
     children: [
       {

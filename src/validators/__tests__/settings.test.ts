@@ -152,14 +152,27 @@ describe('settings validators', () => {
       }).success
     ).toBe(true)
     expect(
-      toCreatePermissionPayload({
-        code: 'PRODUCTS.EXPORT',
+      createPermissionFormSchema().safeParse({
+        code: 'products.export',
         name: 'Export Products',
         group_name: '',
         description: '',
         is_active: true,
-      }).code
-    ).toBe('products.export')
+      }).success
+    ).toBe(false)
+    expect(
+      toCreatePermissionPayload({
+        code: 'PRODUCTS.EXPORT',
+        name: 'Export Products',
+        group_name: 'products',
+        description: '',
+        is_active: true,
+      })
+    ).toMatchObject({
+      code: 'products.export',
+      group_name: 'products',
+      description: null,
+    })
 
     expect(
       createMenuFormSchema().safeParse({
@@ -174,13 +187,41 @@ describe('settings validators', () => {
       }).success
     ).toBe(false)
 
+    expect(
+      createMenuFormSchema().safeParse({
+        code: 'products',
+        name: 'Produk',
+        url: '/products',
+        icon: '',
+        parent_id: 'root',
+        permission_id: '',
+        sort_order: '1',
+        is_active: true,
+      }).success
+    ).toBe(false)
+
+    expect(
+      createMenuFormSchema().safeParse({
+        code: 'products',
+        name: 'Produk',
+        url: '/products',
+        icon: '',
+        parent_id: 'root',
+        permission_id: '2',
+        sort_order: '',
+        is_active: true,
+      }).success
+    ).toBe(false)
+
     const defaults = toMenuFormValues(null)
+    expect(defaults.permission_id).toBe('')
     expect(
       toCreateMenuPayload({
         ...defaults,
         code: 'REPORTS',
         name: 'Reports',
         url: '/reports',
+        permission_id: '2',
         sort_order: '3',
       })
     ).toEqual({
@@ -189,7 +230,7 @@ describe('settings validators', () => {
       url: '/reports',
       icon: null,
       parent_id: null,
-      permission_id: null,
+      permission_id: 2,
       sort_order: 3,
       is_active: true,
     })
