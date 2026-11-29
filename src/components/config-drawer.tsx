@@ -5,6 +5,9 @@ import { CircleCheck, RotateCcw, Settings } from 'lucide-react'
 import { IconLayoutCompact } from '@/assets/custom/icon-layout-compact'
 import { IconLayoutDefault } from '@/assets/custom/icon-layout-default'
 import { IconLayoutFull } from '@/assets/custom/icon-layout-full'
+import { IconMenuCollapsible } from '@/assets/custom/icon-menu-collapsible'
+import { IconMenuHover } from '@/assets/custom/icon-menu-hover'
+import { IconMenuVercel } from '@/assets/custom/icon-menu-vercel'
 import { IconSidebarFloating } from '@/assets/custom/icon-sidebar-floating'
 import { IconSidebarInset } from '@/assets/custom/icon-sidebar-inset'
 import { IconSidebarSidebar } from '@/assets/custom/icon-sidebar-sidebar'
@@ -34,6 +37,7 @@ import {
   THEME_PRESETS,
 } from '@/constants/themes'
 import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import {
   Sheet,
   SheetContent,
@@ -72,32 +76,78 @@ export function ConfigDrawer() {
           <Settings aria-hidden='true' />
         </Button>
       </SheetTrigger>
-      <SheetContent className='flex flex-col'>
-        <SheetHeader className='pb-0 text-left'>
+      <SheetContent className='flex w-full flex-col gap-0 p-0 sm:max-w-md'>
+        <SheetHeader className='border-b px-5 py-4 text-left'>
           <SheetTitle>{t('theme.settings')}</SheetTitle>
           <SheetDescription id='config-drawer-description'>
             {t('theme.resetDesc')}
           </SheetDescription>
         </SheetHeader>
-        <div className='space-y-6 overflow-y-auto px-4'>
-          <ThemeModeConfig />
-          <PresetColorConfig />
-          <RadiusConfig />
-          <SidebarConfig />
-          <LayoutConfig />
-          <MenuModeConfig />
+        <div className='flex-1 space-y-6 overflow-y-auto px-5 py-5'>
+          <section className='space-y-4'>
+            <h3 className='text-xs font-semibold tracking-wider text-muted-foreground uppercase'>
+              {t('theme.appearanceGroup')}
+            </h3>
+            <div className='space-y-5'>
+              <ThemeModeConfig />
+              <PresetColorConfig />
+              <RadiusConfig />
+            </div>
+          </section>
+          <Separator />
+          <section className='space-y-4'>
+            <h3 className='text-xs font-semibold tracking-wider text-muted-foreground uppercase'>
+              {t('theme.navigationGroup')}
+            </h3>
+            <div className='space-y-5'>
+              <SidebarConfig />
+              <LayoutConfig />
+              <MenuModeConfig />
+            </div>
+          </section>
         </div>
-        <SheetFooter className='gap-2'>
+        <SheetFooter className='border-t px-5 py-4'>
           <Button
-            variant='destructive'
+            type='button'
+            variant='outline'
+            className='w-full gap-2'
             onClick={handleReset}
             aria-label={t('theme.reset')}
           >
+            <RotateCcw className='size-4' />
             {t('actions.reset')}
           </Button>
         </SheetFooter>
       </SheetContent>
     </Sheet>
+  )
+}
+
+function SelectionCheck({
+  size = 'md',
+  className,
+}: {
+  size?: 'sm' | 'md'
+  className?: string
+}) {
+  return (
+    <CircleCheck
+      data-slot='selection-check'
+      aria-hidden='true'
+      className={cn(
+        'pointer-events-none absolute top-0 right-0 z-10 translate-x-1/2 -translate-y-1/2 fill-primary stroke-primary-foreground',
+        size === 'sm' ? 'size-4' : 'size-6',
+        className
+      )}
+    />
+  )
+}
+
+function getOptionPillClass(selected: boolean) {
+  return cn(
+    'relative overflow-visible text-xs transition-colors',
+    selected &&
+      'border-primary bg-primary/10 font-medium text-foreground ring-1 ring-primary hover:bg-primary/15 hover:text-foreground dark:bg-primary/20 dark:hover:bg-primary/25'
   )
 }
 
@@ -115,7 +165,7 @@ function SectionTitle({
   return (
     <div
       className={cn(
-        'mb-2 flex items-center gap-2 text-sm font-semibold text-muted-foreground',
+        'mb-2.5 flex items-center gap-2 text-sm font-medium text-foreground',
         className
       )}
     >
@@ -161,13 +211,7 @@ function RadioGroupItem({
         role='img'
         aria-hidden='true'
       >
-        <CircleCheck
-          className={cn(
-            'size-6 fill-primary stroke-white',
-            'group-data-[state=unchecked]:hidden',
-            'absolute top-0 right-0 translate-x-1/2 -translate-y-1/2'
-          )}
-        />
+        <SelectionCheck className='group-data-[state=unchecked]:hidden' />
         <item.icon
           className={cn(
             !isTheme &&
@@ -176,7 +220,7 @@ function RadioGroupItem({
           aria-hidden='true'
         />
       </div>
-      <div className='mt-1 text-xs'>{item.label}</div>
+      <div className='mt-1.5 text-xs'>{item.label}</div>
     </Item>
   )
 }
@@ -202,7 +246,7 @@ function ThemeModeConfig() {
       <Radio
         value={colorMode}
         onValueChange={(value) => setColorMode(value as typeof colorMode)}
-        className='grid w-full max-w-md grid-cols-3 gap-4'
+        className='grid w-full grid-cols-3 gap-4 pt-1'
         aria-label={t('theme.mode')}
       >
         {COLOR_MODES.map((mode) => (
@@ -233,23 +277,31 @@ function PresetColorConfig() {
         showReset={theme !== DEFAULT_THEME_PRESET}
         onReset={() => setTheme(DEFAULT_THEME_PRESET)}
       />
-      <div className='grid grid-cols-4 gap-2'>
-        {THEME_PRESETS.map((preset) => (
-          <Button
-            key={preset.name}
-            type='button'
-            size='sm'
-            variant={theme === preset.name ? 'default' : 'outline'}
-            className='justify-start gap-2 px-2 text-xs'
-            onClick={() => setTheme(preset.name)}
-          >
-            <span
-              className='size-3 shrink-0 rounded-full border'
-              style={{ backgroundColor: preset.swatch }}
-            />
-            <span className='truncate'>{preset.label}</span>
-          </Button>
-        ))}
+      <div className='grid grid-cols-4 gap-2.5 pt-1'>
+        {THEME_PRESETS.map((preset) => {
+          const isSelected = theme === preset.name
+          return (
+            <Button
+              key={preset.name}
+              type='button'
+              size='sm'
+              variant='outline'
+              aria-pressed={isSelected}
+              className={cn(
+                getOptionPillClass(isSelected),
+                'h-9 justify-start gap-2 px-2.5'
+              )}
+              onClick={() => setTheme(preset.name)}
+            >
+              {isSelected && <SelectionCheck size='sm' />}
+              <span
+                className='size-3 shrink-0 rounded-full border border-black/10 dark:border-white/20'
+                style={{ backgroundColor: preset.swatch }}
+              />
+              <span className='truncate'>{preset.label}</span>
+            </Button>
+          )
+        })}
       </div>
     </div>
   )
@@ -267,20 +319,24 @@ function RadiusConfig() {
         showReset={radius !== DEFAULT_THEME_RADIUS}
         onReset={() => setRadius(DEFAULT_THEME_RADIUS)}
       />
-      <div className='grid grid-cols-6 gap-1.5'>
-        {RADIUS_OPTIONS.map((value) => (
-          <Button
-            key={value}
-            type='button'
-            size='sm'
-            variant={radius === value ? 'default' : 'outline'}
-            className='h-7 px-0 text-xs'
-            aria-pressed={radius === value}
-            onClick={() => setRadius(value)}
-          >
-            {value}
-          </Button>
-        ))}
+      <div className='grid grid-cols-6 gap-2 pt-1'>
+        {RADIUS_OPTIONS.map((value) => {
+          const isSelected = radius === value
+          return (
+            <Button
+              key={value}
+              type='button'
+              size='sm'
+              variant='outline'
+              aria-pressed={isSelected}
+              className={cn(getOptionPillClass(isSelected), 'h-8 px-0')}
+              onClick={() => setRadius(value)}
+            >
+              {isSelected && <SelectionCheck size='sm' />}
+              {value}
+            </Button>
+          )
+        })}
       </div>
     </div>
   )
@@ -300,22 +356,22 @@ function SidebarConfig() {
   return (
     <div className='max-md:hidden'>
       <SectionTitle
-        title='Sidebar'
+        title={t('theme.sidebarStyle')}
         showReset={variant !== DEFAULT_SIDEBAR_VARIANT}
         onReset={() => setVariant(DEFAULT_SIDEBAR_VARIANT)}
       />
       <Radio
         value={variant}
         onValueChange={(value) => setVariant(value as typeof variant)}
-        className='grid w-full max-w-md grid-cols-3 gap-4'
-        aria-label={t('theme.menuLayout')}
+        className='grid w-full grid-cols-3 gap-4 pt-1'
+        aria-label={t('theme.sidebarStyle')}
       >
         {SIDEBAR_VARIANTS.map((itemVariant) => (
           <RadioGroupItem
             key={itemVariant}
             item={{
               value: itemVariant,
-              label: itemVariant.charAt(0).toUpperCase() + itemVariant.slice(1),
+              label: t(`theme.${itemVariant}`),
               icon: iconMap[itemVariant],
             }}
           />
@@ -326,28 +382,17 @@ function SidebarConfig() {
 }
 
 function LayoutConfig() {
+  const { t } = useTranslation('common')
   const { open, setOpen } = useSidebar()
   const collapsible = useSidebarConfigStore((state) => state.collapsible)
   const setCollapsible = useSidebarConfigStore((state) => state.setCollapsible)
-
-  const iconMap = {
-    offcanvas: IconLayoutFull,
-    icon: IconLayoutCompact,
-    none: IconLayoutDefault,
-  }
-
-  const labelMap = {
-    offcanvas: 'Full layout',
-    icon: 'Compact',
-    none: 'Default',
-  }
 
   const radioState = open ? 'default' : collapsible
 
   return (
     <div className='max-md:hidden'>
       <SectionTitle
-        title='Layout'
+        title={t('theme.collapseLayout')}
         showReset={radioState !== 'default'}
         onReset={() => {
           setOpen(true)
@@ -364,25 +409,30 @@ function LayoutConfig() {
           setOpen(false)
           setCollapsible(value as SidebarCollapsible)
         }}
-        className='grid w-full max-w-md grid-cols-3 gap-4'
+        className='grid w-full grid-cols-3 gap-4 pt-1'
+        aria-label={t('theme.collapseLayout')}
       >
         <RadioGroupItem
           item={{
             value: 'default',
-            label: 'Default',
+            label: t('theme.layoutDefault'),
             icon: IconLayoutDefault,
           }}
         />
-        {(['icon', 'offcanvas'] as const).map((item) => (
-          <RadioGroupItem
-            key={item}
-            item={{
-              value: item,
-              label: labelMap[item],
-              icon: iconMap[item],
-            }}
-          />
-        ))}
+        <RadioGroupItem
+          item={{
+            value: 'icon',
+            label: t('theme.layoutCompact'),
+            icon: IconLayoutCompact,
+          }}
+        />
+        <RadioGroupItem
+          item={{
+            value: 'offcanvas',
+            label: t('theme.layoutFull'),
+            icon: IconLayoutFull,
+          }}
+        />
       </Radio>
     </div>
   )
@@ -393,10 +443,10 @@ function MenuModeConfig() {
   const menuMode = useSidebarConfigStore((state) => state.menuMode)
   const setMenuMode = useSidebarConfigStore((state) => state.setMenuMode)
 
-  const labels: Record<MenuMode, string> = {
-    hover: t('theme.hover'),
-    collapsible: t('theme.collapsible'),
-    vercel: t('theme.vercel'),
+  const iconMap: Record<MenuMode, typeof IconMenuHover> = {
+    hover: IconMenuHover,
+    collapsible: IconMenuCollapsible,
+    vercel: IconMenuVercel,
   }
 
   return (
@@ -406,20 +456,23 @@ function MenuModeConfig() {
         showReset={menuMode !== DEFAULT_MENU_MODE}
         onReset={() => setMenuMode(DEFAULT_MENU_MODE)}
       />
-      <div className='grid grid-cols-3 gap-2'>
+      <Radio
+        value={menuMode}
+        onValueChange={(value) => setMenuMode(value as MenuMode)}
+        className='grid w-full grid-cols-3 gap-4 pt-1'
+        aria-label={t('theme.menuLayout')}
+      >
         {MENU_MODES.map((mode) => (
-          <Button
+          <RadioGroupItem
             key={mode}
-            type='button'
-            size='sm'
-            variant={menuMode === mode ? 'default' : 'outline'}
-            className='text-xs'
-            onClick={() => setMenuMode(mode)}
-          >
-            {labels[mode]}
-          </Button>
+            item={{
+              value: mode,
+              label: t(`theme.${mode}`),
+              icon: iconMap[mode],
+            }}
+          />
         ))}
-      </div>
+      </Radio>
     </div>
   )
 }

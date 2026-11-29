@@ -42,28 +42,60 @@ describe('ConfigDrawer', () => {
       page.getByRole('button', { name: 'Pengaturan Tampilan' })
     )
     await expect.element(page.getByRole('dialog')).toBeInTheDocument()
+    await expect
+      .element(page.getByRole('heading', { name: 'Tampilan', exact: true }))
+      .toBeInTheDocument()
+    await expect
+      .element(
+        page.getByRole('heading', { name: 'Sidebar & Navigasi', exact: true })
+      )
+      .toBeInTheDocument()
 
     await userEvent.click(page.getByRole('radio', { name: 'Select terang' }))
     expect(document.documentElement.classList.contains('light')).toBe(true)
     expect(useThemeStore.getState().colorMode).toBe('light')
 
-    await userEvent.click(page.getByRole('button', { name: 'Blue' }))
+    const blueButton = page.getByRole('button', { name: 'Blue' })
+    await userEvent.click(blueButton)
     expect(document.documentElement.classList.contains('theme-blue')).toBe(true)
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toContain('blue')
+    expect(
+      blueButton.element().querySelector('[data-slot="selection-check"]')
+    ).not.toBeNull()
+    expect(
+      page
+        .getByRole('button', { name: 'Red' })
+        .element()
+        .querySelector('[data-slot="selection-check"]')
+    ).toBeNull()
 
-    await userEvent.click(page.getByRole('button', { name: '0.25' }))
+    const radiusButton = page.getByRole('button', { name: '0.25' })
+    await userEvent.click(radiusButton)
     expect(useThemeStore.getState().radius).toBe(0.25)
     expect(document.documentElement.style.getPropertyValue('--radius')).toBe(
       '0.25rem'
     )
+    expect(
+      radiusButton.element().querySelector('[data-slot="selection-check"]')
+    ).not.toBeNull()
   })
 
-  it('updates sidebar variant and menu mode and resets defaults', async () => {
+  it('updates sidebar variant and menu mode with SVG previews and resets defaults', async () => {
     await renderConfigDrawer(true)
 
     await userEvent.click(
       page.getByRole('button', { name: 'Pengaturan Tampilan' })
     )
+
+    expect(
+      document.querySelector('[data-name="icon-menu-hover"]')
+    ).not.toBeNull()
+    expect(
+      document.querySelector('[data-name="icon-menu-collapsible"]')
+    ).not.toBeNull()
+    expect(
+      document.querySelector('[data-name="icon-menu-vercel"]')
+    ).not.toBeNull()
 
     await userEvent.click(page.getByRole('radio', { name: 'Select floating' }))
     expect(useSidebarConfigStore.getState().variant).toBe('floating')
@@ -71,7 +103,9 @@ describe('ConfigDrawer', () => {
     await userEvent.click(page.getByRole('button', { name: '0.75' }))
     expect(useThemeStore.getState().radius).toBe(0.75)
 
-    await userEvent.click(page.getByRole('button', { name: 'Bertingkat' }))
+    await userEvent.click(
+      page.getByRole('radio', { name: 'Select bertingkat' })
+    )
     expect(useSidebarConfigStore.getState().menuMode).toBe('vercel')
     expect(window.localStorage.getItem(SIDEBAR_STORAGE_KEY)).toContain('vercel')
 
@@ -80,7 +114,7 @@ describe('ConfigDrawer', () => {
     )
     expect(useThemeStore.getState().theme).toBe('default')
     expect(useThemeStore.getState().radius).toBe(0.625)
-    expect(useSidebarConfigStore.getState().menuMode).toBe('collapsible')
+    expect(useSidebarConfigStore.getState().menuMode).toBe('hover')
     expect(useSidebarConfigStore.getState().variant).toBe('inset')
   })
 })

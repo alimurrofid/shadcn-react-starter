@@ -1,15 +1,20 @@
 import { I18nextProvider } from 'react-i18next'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page, userEvent } from 'vitest/browser'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
 import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import { useAuthStore } from '@/stores/auth-store'
+import { SearchProvider } from '@/context/search-provider'
+import { Checkbox } from '@/components/ui/checkbox'
 import { SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
+import { Breadcrumbs } from '@/components/layout/breadcrumbs'
+import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
+import { Search } from '@/components/search'
 import { UserCreatePage } from '@/features/settings/users/create'
 
 const routerState = vi.hoisted(() => ({
@@ -93,6 +98,7 @@ const sampleMenus = [
 describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    document.cookie = 'sidebar_state=true; path=/'
     setAppLocale(DEFAULT_LOCALE)
     routerState.pathname = '/dashboard'
     useAuthStore.setState({
@@ -118,23 +124,48 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     })
   })
 
-  it('places header search beside sidebar trigger and removes legacy shell clutter', async () => {
+  afterEach(async () => {
+    vi.restoreAllMocks()
+    document.cookie = 'sidebar_state=true; path=/'
+    setAppLocale(DEFAULT_LOCALE)
+    await page.viewport(414, 896)
+  })
+
+  it('places header search beside sidebar trigger, toggles sidebar icon, and keeps main full-width', async () => {
+    await page.viewport(1280, 720)
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+    )
+
     await render(
       <I18nextProvider i18n={i18n}>
         <AuthenticatedLayout>
-          <div>Dashboard Body</div>
+          <Main>
+            <div>Dashboard Body</div>
+          </Main>
         </AuthenticatedLayout>
       </I18nextProvider>
     )
 
-    const sidebarTrigger = document.querySelector(
+    const sidebarTrigger = document.querySelector<HTMLButtonElement>(
       '[data-slot="sidebar-trigger"]'
     )
+    const sidebarInset = document.querySelector('[data-slot="sidebar-inset"]')
+    const main = document.querySelector('main')
     expect(document.querySelector('[data-sidebar="footer"]')).toBeNull()
     expect(sidebarTrigger).not.toBeNull()
+    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Tutup sidebar')
+    expect(
+      sidebarTrigger?.querySelector('.lucide-panel-left-close')
+    ).not.toBeNull()
+    expect(sidebarTrigger?.querySelector('.lucide-panel-left-open')).toBeNull()
     expect(
       document.querySelectorAll('[data-slot="sidebar-trigger"]').length
     ).toBe(1)
+    expect(sidebarInset?.className).toContain('min-w-0')
+    expect(sidebarInset?.className).toContain('max-w-full')
+    expect(main?.className).toContain('w-full')
+    expect(main?.className).not.toContain('max-w-7xl')
     expect(document.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull()
 
     const searchButton = page.getByRole('button', { name: /Cari/ })
@@ -143,11 +174,54 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(headerActions).not.toBeNull()
     expect(sidebarTrigger?.nextElementSibling).toBe(searchButton.element())
     expect(searchButton.element().nextElementSibling).toBe(headerActions)
+    expect(searchButton.element().className).toContain('size-9')
+    expect(searchButton.element().className).toContain('sm:w-48')
+    const searchLabel = page.getByText('Cari', { exact: true }).element()
+    expect(searchLabel.className).toContain('hidden')
+    expect(searchLabel.className).toContain('sm:inline')
+
+    const kbdGroup = searchButton
+      .element()
+      .querySelector('[data-slot="kbd-group"]')
+    expect(kbdGroup?.className.split(/\s+/)).toContain('hidden')
+    expect(kbdGroup?.className.split(/\s+/)).not.toContain('inline-flex')
+    expect(kbdGroup?.className).toContain('sm:inline-flex')
+    const kbdTexts = Array.from(
+      searchButton.element().querySelectorAll('[data-slot="kbd"]')
+    ).map((el) => el.textContent)
+    expect(kbdTexts).toEqual(['Ctrl', 'K'])
+
+    await userEvent.click(sidebarTrigger!)
+    expect(sidebarTrigger?.getAttribute('aria-label')).toBe('Buka sidebar')
+    expect(
+      sidebarTrigger?.querySelector('.lucide-panel-left-open')
+    ).not.toBeNull()
+    expect(sidebarTrigger?.querySelector('.lucide-panel-left-close')).toBeNull()
+    expect(document.querySelector('main')?.className).not.toContain('max-w-7xl')
 
     await expect
       .element(page.getByRole('button', { name: 'Pengaturan Tampilan' }))
       .toBeInTheDocument()
     await expect.element(page.getByText('Dashboard Body')).toBeInTheDocument()
+  })
+
+  it('shows command key badge on macOS search trigger', async () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
+    )
+
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <SearchProvider>
+          <Search />
+        </SearchProvider>
+      </I18nextProvider>
+    )
+
+    const kbdTexts = Array.from(
+      document.querySelectorAll('[data-slot="kbd"]')
+    ).map((el) => el.textContent)
+    expect(kbdTexts).toEqual(['⌘', 'K'])
   })
 
   it('renders AppSidebar without NavUser', async () => {
@@ -162,7 +236,41 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(document.querySelector('[data-sidebar="footer"]')).toBeNull()
   })
 
-  it('renders only Profile and Sign out items in ProfileDropdown', async () => {
+  it('applies theme primary styling classes to active and hovered sidebar menu icons', async () => {
+    routerState.pathname = '/settings/users'
+    await page.viewport(1280, 720)
+
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <SidebarProvider defaultOpen>
+          <AppSidebar />
+        </SidebarProvider>
+      </I18nextProvider>
+    )
+
+    const activeSubButton = document.querySelector(
+      '[data-slot="sidebar-menu-sub-button"][data-active="true"]'
+    )
+    expect(activeSubButton).not.toBeNull()
+    expect(activeSubButton?.className).toContain(
+      'data-[active=true]:[&>svg]:text-sidebar-primary'
+    )
+    expect(activeSubButton?.className).toContain(
+      'hover:[&>svg]:text-sidebar-primary'
+    )
+
+    const dashboardButton = document.querySelector(
+      '[data-slot="sidebar-menu-button"]'
+    )
+    expect(dashboardButton?.className).toContain(
+      'data-[active=true]:[&>svg]:text-sidebar-primary'
+    )
+    expect(dashboardButton?.className).toContain(
+      'hover:[&>svg]:text-sidebar-primary'
+    )
+  })
+
+  it('renders only Profile and Sign out items without keyboard shortcuts in ProfileDropdown', async () => {
     await render(
       <I18nextProvider i18n={i18n}>
         <ProfileDropdown />
@@ -177,10 +285,15 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     await expect
       .element(page.getByRole('menuitem', { name: /Keluar/ }))
       .toBeInTheDocument()
+    expect(
+      document.querySelector('[data-slot="dropdown-menu-shortcut"]')
+    ).toBeNull()
+    expect(document.body.textContent?.includes('⇧⌘P')).toBe(false)
+    expect(document.body.textContent?.includes('⇧⌘Q')).toBe(false)
     expect(document.body.textContent?.includes('Pengaturan')).toBe(false)
   })
 
-  it('renders Breadcrumbs on user create page', async () => {
+  it('renders Breadcrumbs without Home icon on user subpages and keeps Users clickable', async () => {
     routerState.pathname = '/settings/users/create'
     const client = new QueryClient({
       defaultOptions: { queries: { retry: false } },
@@ -196,7 +309,39 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
 
     const breadcrumb = document.querySelector('nav[aria-label="Breadcrumb"]')
     expect(breadcrumb).not.toBeNull()
+    expect(breadcrumb?.querySelector('.lucide-house')).toBeNull()
+    expect(breadcrumb?.querySelector('a[aria-label="Beranda"]')).toBeNull()
     expect(breadcrumb?.textContent).toContain('Pengaturan')
     expect(breadcrumb?.textContent).toContain('Pengguna')
+    expect(breadcrumb?.textContent).toContain('Tambah User')
+
+    const usersLink = breadcrumb?.querySelector('a[href="/settings/users"]')
+    expect(usersLink?.textContent).toBe('Pengguna')
+
+    setAppLocale('en')
+    routerState.pathname = '/settings/users/42/edit'
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <Breadcrumbs current='Edit User' />
+      </I18nextProvider>
+    )
+
+    const editBreadcrumb = document.querySelectorAll(
+      'nav[aria-label="Breadcrumb"]'
+    )[1]
+    expect(editBreadcrumb?.textContent).toContain('Settings')
+    expect(editBreadcrumb?.textContent).toContain('Users')
+    expect(editBreadcrumb?.textContent).toContain('Edit User')
+    expect(
+      editBreadcrumb?.querySelector('a[href="/settings/users"]')?.textContent
+    ).toBe('Users')
+  })
+
+  it('uses square rounded-[4px] corners on Checkbox', async () => {
+    await render(<Checkbox aria-label='Select item' />)
+
+    const checkbox = document.querySelector('[data-slot="checkbox"]')
+    expect(checkbox?.className).toContain('rounded-[4px]')
+    expect(checkbox?.className).not.toContain('rounded-lg')
   })
 })

@@ -7,7 +7,7 @@ import {
   type SidebarVariant,
 } from '@/constants/themes'
 
-export const DEFAULT_MENU_MODE: MenuMode = 'collapsible'
+export const DEFAULT_MENU_MODE: MenuMode = 'hover'
 export const DEFAULT_SIDEBAR_VARIANT: SidebarVariant = 'inset'
 export const DEFAULT_SIDEBAR_COLLAPSIBLE: SidebarCollapsible = 'icon'
 

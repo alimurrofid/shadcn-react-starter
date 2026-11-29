@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { SidebarNavNode } from '@/lib/menu-tree'
+import { cn } from '@/lib/utils'
 import type { MenuMode } from '@/constants/themes'
 import {
   Collapsible,
@@ -140,9 +141,11 @@ export function NavGroup({
                         <DropdownMenuItem key={child.id} asChild>
                           <Link
                             to={child.url as never}
-                            className={
-                              isRouteActive(child.url) ? 'bg-secondary' : ''
-                            }
+                            className={cn(
+                              'transition-colors [&>svg]:transition-colors hover:[&>svg]:text-primary',
+                              isRouteActive(child.url) &&
+                                'bg-accent font-medium text-accent-foreground [&>svg]:text-primary'
+                            )}
                           >
                             <ChildIcon className='size-4' />
                             <span className='max-w-52 text-wrap'>
