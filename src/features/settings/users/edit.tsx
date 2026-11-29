@@ -67,7 +67,7 @@ function UserEditPage({ rawId }: { rawId: string }) {
   return (
     <Main>
       <div className='space-y-4'>
-        <Breadcrumbs />
+        <Breadcrumbs current={t('settings:users.editTitle')} />
         {isValidUserId && isPending ? (
           <Card className='w-full'>
             <CardHeader>

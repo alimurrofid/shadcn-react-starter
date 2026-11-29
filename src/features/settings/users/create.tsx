@@ -36,7 +36,7 @@ export function UserCreatePage() {
   return (
     <Main>
       <div className='space-y-4'>
-        <Breadcrumbs />
+        <Breadcrumbs current={t('users.createTitle')} />
         <Card className='w-full'>
           <CardHeader className='flex flex-row items-center gap-4 space-y-0'>
             <Button

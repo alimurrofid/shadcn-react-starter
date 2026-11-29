@@ -1,12 +1,21 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { ChevronRight, Home } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
 import { findMenuTrail } from '@/lib/menu-tree'
-import { HOME_PATH } from '@/constants/app'
 
-export function Breadcrumbs() {
+interface BreadcrumbsProps {
+  current?: string
+}
+
+interface BreadcrumbEntry {
+  key: string
+  title: string
+  url: string | null
+}
+
+export function Breadcrumbs({ current }: BreadcrumbsProps) {
   const { t } = useTranslation('common')
   const menus = useAuthStore((state) => state.menus)
   const pathname = useRouterState({
@@ -14,8 +23,22 @@ export function Breadcrumbs() {
   })
 
   const trail = findMenuTrail(menus, pathname, t)
+  const items: BreadcrumbEntry[] = trail.map((node) => ({
+    key: String(node.id),
+    title: node.title,
+    url: node.url,
+  }))
 
-  if (trail.length === 0) {
+  const trimmedCurrent = current?.trim()
+  if (trimmedCurrent) {
+    items.push({
+      key: 'current',
+      title: trimmedCurrent,
+      url: null,
+    })
+  }
+
+  if (items.length === 0) {
     return null
   }
 
@@ -24,34 +47,30 @@ export function Breadcrumbs() {
       aria-label='Breadcrumb'
       className='flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground'
     >
-      <Link
-        to={HOME_PATH}
-        className='inline-flex items-center hover:text-foreground'
-        aria-label={t('nav.home')}
-      >
-        <Home className='size-4' />
-      </Link>
-      {trail.map((node, index) => {
-        const isLast = index === trail.length - 1
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1
         return (
-          <Fragment key={node.id}>
-            <ChevronRight className='size-3.5 shrink-0 text-muted-foreground/60' />
-            {node.url && !isLast ? (
+          <Fragment key={item.key}>
+            {index > 0 && (
+              <ChevronRight className='size-3.5 shrink-0 text-muted-foreground/60' />
+            )}
+            {item.url && !isLast ? (
               <Link
-                to={node.url as never}
+                to={item.url as never}
                 className='transition-colors hover:text-foreground'
               >
-                {node.title}
+                {item.title}
               </Link>
             ) : (
               <span
+                aria-current={isLast ? 'page' : undefined}
                 className={
                   isLast
                     ? 'font-medium text-foreground'
                     : 'text-muted-foreground'
                 }
               >
-                {node.title}
+                {item.title}
               </span>
             )}
           </Fragment>
