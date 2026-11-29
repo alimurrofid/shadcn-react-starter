@@ -41,7 +41,7 @@ Note: If you add, rename, move, or remove route files in `src/routes/**`, run `p
    - Mock Service Worker (`public/mockServiceWorker.js`) only starts in development when `VITE_USE_MOCK=true`.
 
 4. **i18n & Locale Formatting (`src/plugins/i18n/`, `src/lib/formatters/`):**
-   - `id` (default) and `en` are supported across 7 namespaces: `common`, `auth`, `errors`, `table`, `dashboard`, `products`, `settings`.
+   - `en` (default) and `id` are supported across 7 namespaces: `common`, `auth`, `errors`, `table`, `dashboard`, `products`, `settings`.
    - All translation keys are strongly typed in `src/types/i18next.d.ts` and key parity between `id` and `en` is enforced by `src/plugins/i18n/__tests__/i18n.test.ts`.
    - Do not hardcode user-facing copy in JSX, columns, validators, or error messages.
    - Use `src/lib/formatters` (`id-ID`, `Asia/Jakarta`, `IDR`) for dates, numbers, percentages, and currency.
