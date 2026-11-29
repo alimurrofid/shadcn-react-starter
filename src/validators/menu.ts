@@ -26,6 +26,7 @@ export interface MenuFormValues {
 
 export function createMenuFormSchema() {
   const urlLabel = i18n.t('settings:menus.form.urlLabel')
+  const permissionLabel = i18n.t('settings:menus.form.permissionLabel')
   const sortLabel = i18n.t('settings:menus.form.sortOrderLabel')
 
   return z.object({
@@ -48,20 +49,31 @@ export function createMenuFormSchema() {
       ),
     icon: optionalInputText(i18n.t('settings:menus.form.iconLabel'), 50),
     parent_id: z.string(),
-    permission_id: z.string(),
+    permission_id: z
+      .string()
+      .trim()
+      .min(1, i18n.t('common:validation.required', { field: permissionLabel }))
+      .refine(
+        (value) => {
+          const parsed = Number(value)
+          return Number.isInteger(parsed) && parsed > 0
+        },
+        i18n.t('common:validation.required', { field: permissionLabel })
+      ),
     sort_order: z
       .string()
       .trim()
+      .min(1, i18n.t('common:validation.required', { field: sortLabel }))
       .refine(
-        (value) => value === '' || Number.isFinite(Number(value)),
+        (value) => Number.isFinite(Number(value)),
         i18n.t('common:validation.numberInvalid', { field: sortLabel })
       )
       .refine(
-        (value) => value === '' || Number.isInteger(Number(value)),
+        (value) => Number.isInteger(Number(value)),
         i18n.t('common:validation.integerInvalid', { field: sortLabel })
       )
       .refine(
-        (value) => value === '' || Number(value) >= 0,
+        (value) => Number(value) >= 0,
         i18n.t('common:validation.minZero', { field: sortLabel })
       ),
     is_active: z.boolean(),
@@ -70,6 +82,7 @@ export function createMenuFormSchema() {
 
 function createMenuPayloadSchema() {
   const urlLabel = i18n.t('settings:menus.form.urlLabel')
+  const permissionLabel = i18n.t('settings:menus.form.permissionLabel')
   const sortLabel = i18n.t('settings:menus.form.sortOrderLabel')
 
   const menuUrl = z.preprocess(
@@ -91,36 +104,50 @@ function createMenuPayloadSchema() {
       .transform((value) => value || null)
   )
 
-  const optionalId = z.preprocess(
+  const optionalParentId = z.preprocess(
     (value) =>
-      value === '' ||
-      value === 'root' ||
-      value === 'none' ||
-      value === null ||
-      value === undefined
+      value === '' || value === 'root' || value === null || value === undefined
         ? null
         : Number(value),
     z.number().int().positive().nullable()
   )
 
-  const sortOrder = z.preprocess(
-    (value) =>
-      value === '' || value === null || value === undefined ? 0 : Number(value),
-    z
-      .number({
-        error: i18n.t('common:validation.numberInvalid', { field: sortLabel }),
-      })
-      .int(i18n.t('common:validation.integerInvalid', { field: sortLabel }))
-      .min(0, i18n.t('common:validation.minZero', { field: sortLabel }))
-  )
+  const requiredPermissionId = z
+    .string()
+    .trim()
+    .min(1, i18n.t('common:validation.required', { field: permissionLabel }))
+    .refine(
+      (value) => {
+        const parsed = Number(value)
+        return Number.isInteger(parsed) && parsed > 0
+      },
+      i18n.t('common:validation.required', { field: permissionLabel })
+    )
+    .transform((value) => Number(value))
+
+  const sortOrder = z
+    .string()
+    .trim()
+    .min(1, i18n.t('common:validation.required', { field: sortLabel }))
+    .refine(
+      (value) => Number.isFinite(Number(value)),
+      i18n.t('common:validation.numberInvalid', { field: sortLabel })
+    )
+    .transform((value) => Number(value))
+    .pipe(
+      z
+        .number()
+        .int(i18n.t('common:validation.integerInvalid', { field: sortLabel }))
+        .min(0, i18n.t('common:validation.minZero', { field: sortLabel }))
+    )
 
   return z.object({
     code: normalizedCodeSchema(i18n.t('settings:menus.form.codeLabel'), 2, 50),
     name: requiredText(i18n.t('settings:menus.form.nameLabel'), 100),
     url: menuUrl,
     icon: optionalText(i18n.t('settings:menus.form.iconLabel'), 50),
-    parent_id: optionalId,
-    permission_id: optionalId,
+    parent_id: optionalParentId,
+    permission_id: requiredPermissionId,
     sort_order: sortOrder,
     is_active: z.boolean(),
   })
@@ -133,7 +160,7 @@ export function toMenuFormValues(menu?: MenuNode | null): MenuFormValues {
     url: menu?.url ?? '',
     icon: menu?.icon ?? '',
     parent_id: menu?.parent_id ? String(menu.parent_id) : 'root',
-    permission_id: menu?.permission_id ? String(menu.permission_id) : 'none',
+    permission_id: menu?.permission_id ? String(menu.permission_id) : '',
     sort_order: String(menu?.sort_order ?? 0),
     is_active: menu?.is_active ?? true,
   }

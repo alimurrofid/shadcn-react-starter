@@ -29,7 +29,7 @@ export function createPermissionFormSchema() {
       100
     ),
     name: requiredText(i18n.t('settings:permissions.form.nameLabel'), 150),
-    group_name: optionalInputText(
+    group_name: requiredText(
       i18n.t('settings:permissions.form.groupNameLabel'),
       100
     ),
@@ -49,7 +49,7 @@ function createPermissionPayloadSchema() {
       100
     ),
     name: requiredText(i18n.t('settings:permissions.form.nameLabel'), 150),
-    group_name: optionalText(
+    group_name: requiredText(
       i18n.t('settings:permissions.form.groupNameLabel'),
       100
     ),

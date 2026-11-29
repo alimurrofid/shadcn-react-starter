@@ -198,7 +198,10 @@ export function PermissionFormDialog({
             name='group_name'
             render={({ field }) => (
               <FormItem className='sm:col-span-2'>
-                <FormLabel>{t('permissions.form.groupNameLabel')}</FormLabel>
+                <FormLabel>
+                  {t('permissions.form.groupNameLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('permissions.form.groupNamePlaceholder')}

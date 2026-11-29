@@ -30,13 +30,6 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { FormDialog } from '@/components/form-dialog'
 import {
@@ -121,6 +114,21 @@ export function MenuFormDialog({
     )
   }, [menu, menus])
 
+  const parentSelectOptions = useMemo<SearchableSelectOption[]>(
+    () => [
+      {
+        value: 'root',
+        label: t('menus.form.parentNone'),
+      },
+      ...parentOptions.map((option) => ({
+        value: String(option.id),
+        label: `${'— '.repeat(option.depth)}${option.label}`,
+        description: option.code,
+      })),
+    ],
+    [parentOptions, t]
+  )
+
   const iconOptions = useMemo<SearchableSelectOption[]>(
     () => [
       { value: '', label: t('menus.form.iconPlaceholder') },
@@ -134,21 +142,19 @@ export function MenuFormDialog({
   )
 
   const permissionSelectOptions = useMemo<SearchableSelectOption[]>(
-    () => [
-      {
-        value: 'none',
-        label: t('menus.form.permissionPlaceholder'),
-        description: t('menus.form.permissionNone'),
-      },
-      ...permissions
-        .filter((permission) => permission.is_active)
+    () =>
+      permissions
+        .filter(
+          (permission) =>
+            permission.is_active ||
+            permission.m_permissions_id === menu?.permission_id
+        )
         .map((permission) => ({
           value: String(permission.m_permissions_id),
           label: permission.code,
           description: permission.name,
         })),
-    ],
-    [permissions, t]
+    [menu?.permission_id, permissions]
   )
 
   const title =
@@ -307,6 +313,7 @@ export function MenuFormDialog({
                 <FormLabel>{t('menus.form.iconLabel')}</FormLabel>
                 <FormControl>
                   <SearchableSelect
+                    ariaLabel={t('menus.form.iconLabel')}
                     value={field.value}
                     onChange={field.onChange}
                     options={iconOptions}
@@ -327,38 +334,26 @@ export function MenuFormDialog({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>{t('menus.form.parentLabel')}</FormLabel>
-                <Select
-                  value={field.value}
-                  disabled={disabled}
-                  onValueChange={(nextParentId) => {
-                    field.onChange(nextParentId)
-                    if (mode === 'create') {
-                      form.setValue(
-                        'sort_order',
-                        getNextSortOrder(menus, nextParentId)
-                      )
-                    }
-                  }}
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue
-                        placeholder={t('menus.form.parentPlaceholder')}
-                      />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value='root'>
-                      {t('menus.form.parentNone')}
-                    </SelectItem>
-                    {parentOptions.map((option) => (
-                      <SelectItem key={option.id} value={String(option.id)}>
-                        {'— '.repeat(option.depth)}
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormControl>
+                  <SearchableSelect
+                    ariaLabel={t('menus.form.parentLabel')}
+                    value={field.value}
+                    onChange={(nextParentId) => {
+                      field.onChange(nextParentId)
+                      if (mode === 'create') {
+                        form.setValue(
+                          'sort_order',
+                          getNextSortOrder(menus, nextParentId)
+                        )
+                      }
+                    }}
+                    options={parentSelectOptions}
+                    disabled={disabled}
+                    placeholder={t('menus.form.parentPlaceholder')}
+                    searchPlaceholder={t('menus.form.parentSearch')}
+                    emptyText={t('menus.form.parentEmpty')}
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -369,9 +364,13 @@ export function MenuFormDialog({
             name='permission_id'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('menus.form.permissionLabel')}</FormLabel>
+                <FormLabel>
+                  {t('menus.form.permissionLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <SearchableSelect
+                    ariaLabel={t('menus.form.permissionLabel')}
                     value={field.value}
                     onChange={field.onChange}
                     options={permissionSelectOptions}
@@ -391,7 +390,10 @@ export function MenuFormDialog({
             name='sort_order'
             render={({ field }) => (
               <FormItem className='sm:col-span-2'>
-                <FormLabel>{t('menus.form.sortOrderLabel')}</FormLabel>
+                <FormLabel>
+                  {t('menus.form.sortOrderLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     type='number'

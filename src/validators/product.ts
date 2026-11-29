@@ -22,9 +22,9 @@ export function createProductFormSchema() {
   return z.object({
     code: requiredText(i18n.t('products:columns.code'), 50),
     name: requiredText(i18n.t('products:columns.name'), 150),
-    brand: optionalInputText(i18n.t('products:columns.brand'), 100),
-    category: optionalInputText(i18n.t('products:columns.category'), 100),
-    unit: optionalInputText(i18n.t('products:columns.unit'), 30),
+    brand: requiredText(i18n.t('products:columns.brand'), 100),
+    category: requiredText(i18n.t('products:columns.category'), 100),
+    unit: requiredText(i18n.t('products:columns.unit'), 30),
     description: optionalInputText(
       i18n.t('products:form.descriptionLabel'),
       5000
@@ -72,9 +72,9 @@ export function createProductSchema() {
   return z.object({
     code: requiredText(i18n.t('products:columns.code'), 50),
     name: requiredText(i18n.t('products:columns.name'), 150),
-    brand: optionalText(i18n.t('products:columns.brand'), 100),
-    category: optionalText(i18n.t('products:columns.category'), 100),
-    unit: optionalText(i18n.t('products:columns.unit'), 30),
+    brand: requiredText(i18n.t('products:columns.brand'), 100),
+    category: requiredText(i18n.t('products:columns.category'), 100),
+    unit: requiredText(i18n.t('products:columns.unit'), 30),
     description: optionalText(i18n.t('products:form.descriptionLabel'), 5000),
     price: z
       .string()

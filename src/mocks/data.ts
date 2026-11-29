@@ -527,8 +527,8 @@ export const menus: MenuNode[] = [
     icon: 'Settings',
     parent_id: null,
     sort_order: 3,
-    permission_id: null,
-    permission_code: null,
+    permission_id: 6,
+    permission_code: 'settings.users.view',
     is_active: true,
     children: [
       {
@@ -678,7 +678,7 @@ function filterAccessibleMenus(
     const children = filterAccessibleMenus(node.children, allowed)
     const hasPermission =
       !node.permission_code || allowed.has(node.permission_code)
-    if (node.url ? hasPermission : children.length > 0 || hasPermission) {
+    if (node.url ? hasPermission : children.length > 0) {
       result.push({
         ...node,
         children,

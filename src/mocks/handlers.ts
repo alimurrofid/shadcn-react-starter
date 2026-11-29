@@ -289,11 +289,10 @@ function sortMenuTree(nodes: MenuNode[]): void {
   }
 }
 
-function menuPermissionInfo(permissionIdValue: number | null): {
-  permission_id: number | null
+function menuPermissionInfo(permissionIdValue: number): {
+  permission_id: number
   permission_code: string | null
 } {
-  if (!permissionIdValue) return { permission_id: null, permission_code: null }
   const permission = permissions.find(
     (item) => item.m_permissions_id === permissionIdValue
   )
@@ -306,6 +305,7 @@ function menuPermissionInfo(permissionIdValue: number | null): {
 function toMenuNode(
   input: Partial<MenuNode> & { m_menus_id: number }
 ): MenuNode {
+  const fallbackPermissionId = permissions[0]?.m_permissions_id ?? 1
   return {
     m_menus_id: input.m_menus_id,
     code: input.code ?? '',
@@ -314,7 +314,7 @@ function toMenuNode(
     icon: input.icon ?? null,
     parent_id: input.parent_id ?? null,
     sort_order: input.sort_order ?? 0,
-    ...menuPermissionInfo(input.permission_id ?? null),
+    ...menuPermissionInfo(input.permission_id ?? fallbackPermissionId),
     is_active: input.is_active ?? true,
     children: input.children ?? [],
   }
@@ -731,7 +731,7 @@ export const handlers = [
       m_permissions_id: nextId(permissions, (item) => item.m_permissions_id),
       code: body.code ?? '',
       name: body.name ?? '',
-      group_name: body.group_name ?? null,
+      group_name: body.group_name ?? '',
       description: body.description ?? null,
       is_active: body.is_active ?? true,
       roles_count: 0,
@@ -948,7 +948,7 @@ export const handlers = [
       menuPermissionInfo(
         body.permission_id !== undefined
           ? body.permission_id
-          : (node.permission_id ?? null)
+          : node.permission_id
       )
     )
     if (nextParentId !== previousParentId) {

@@ -140,7 +140,10 @@ export function ProductFormDialog({
             name='code'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('products:form.codeLabel')} *</FormLabel>
+                <FormLabel>
+                  {t('products:form.codeLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('products:form.codePlaceholder')}
@@ -158,7 +161,10 @@ export function ProductFormDialog({
             name='name'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('products:form.nameLabel')} *</FormLabel>
+                <FormLabel>
+                  {t('products:form.nameLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('products:form.namePlaceholder')}
@@ -176,7 +182,10 @@ export function ProductFormDialog({
             name='brand'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('products:form.brandLabel')}</FormLabel>
+                <FormLabel>
+                  {t('products:form.brandLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('products:form.brandPlaceholder')}
@@ -194,7 +203,10 @@ export function ProductFormDialog({
             name='category'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('products:form.categoryLabel')}</FormLabel>
+                <FormLabel>
+                  {t('products:form.categoryLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('products:form.categoryPlaceholder')}
@@ -212,7 +224,10 @@ export function ProductFormDialog({
             name='unit'
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('products:form.unitLabel')}</FormLabel>
+                <FormLabel>
+                  {t('products:form.unitLabel')}{' '}
+                  <span className='text-destructive'>*</span>
+                </FormLabel>
                 <FormControl>
                   <Input
                     placeholder={t('products:form.unitPlaceholder')}
@@ -231,7 +246,10 @@ export function ProductFormDialog({
               name='price'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('products:form.priceLabel')} *</FormLabel>
+                  <FormLabel>
+                    {t('products:form.priceLabel')}{' '}
+                    <span className='text-destructive'>*</span>
+                  </FormLabel>
                   <FormControl>
                     <Input
                       type='number'
@@ -250,7 +268,10 @@ export function ProductFormDialog({
               name='stock'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('products:form.stockLabel')} *</FormLabel>
+                  <FormLabel>
+                    {t('products:form.stockLabel')}{' '}
+                    <span className='text-destructive'>*</span>
+                  </FormLabel>
                   <FormControl>
                     <Input
                       type='number'
