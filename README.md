@@ -62,7 +62,7 @@ The goal is simple: spend less time setting up common admin functionality and mo
 ### Prerequisites
 
 - Node.js `>= 22.15`
-- pnpm `>= 10`
+- pnpm `>= 12`
 - A backend implementing the OpenAPI contract, or mock mode enabled
 
 ### Installation
