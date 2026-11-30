@@ -6,7 +6,6 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import type { Table } from '@tanstack/react-table'
 import { Plus, Trash2, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import type { User } from '@/types/api'
@@ -30,6 +29,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
+  type DataTableInstance,
   DataTableToolbar,
 } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout/basic-page'
@@ -95,9 +95,8 @@ export function UsersPage() {
   const [deleteTarget, setDeleteTarget] = useState<User | null>(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
-  const [bulkDeleteTable, setBulkDeleteTable] = useState<Table<User> | null>(
-    null
-  )
+  const [bulkDeleteTable, setBulkDeleteTable] =
+    useState<DataTableInstance<User> | null>(null)
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
 
   const users = data?.data ?? []
@@ -174,7 +173,7 @@ export function UsersPage() {
     }
   }
 
-  const handleOpenBulkDelete = (table: Table<User>) => {
+  const handleOpenBulkDelete = (table: DataTableInstance<User>) => {
     const ids = table
       .getSelectedRowModel()
       .rows.map((row) => row.original.m_users_id)

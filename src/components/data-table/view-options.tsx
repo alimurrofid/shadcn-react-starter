@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Column, Table } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import { RotateCcw, Settings2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,10 +12,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { useDataTableContext } from './table'
+import {
+  type DataTableColumn,
+  type DataTableInstance,
+  useDataTableContext,
+} from './table'
 
-interface DataTableViewOptionsProps<TData> {
-  table: Table<TData>
+interface DataTableViewOptionsProps<TData extends RowData> {
+  table: DataTableInstance<TData>
 }
 
 function readStoredVisibility(key: string): Record<string, boolean> {
@@ -44,7 +48,9 @@ function writeStoredVisibility(
   }
 }
 
-function getColumnLabel<TData>(column: Column<TData, unknown>): string {
+function getColumnLabel<TData extends RowData>(
+  column: DataTableColumn<TData, unknown>
+): string {
   const metaLabel = column.columnDef.meta?.label
   if (metaLabel) return metaLabel
   if (
@@ -58,7 +64,7 @@ function getColumnLabel<TData>(column: Column<TData, unknown>): string {
     .replace(/\b\w/g, (char) => char.toUpperCase())
 }
 
-export function DataTableViewOptions<TData>({
+export function DataTableViewOptions<TData extends RowData>({
   table,
 }: DataTableViewOptionsProps<TData>) {
   const { t } = useTranslation('table')
@@ -90,7 +96,7 @@ export function DataTableViewOptions<TData>({
   }, [storageKey])
 
   const handleToggleColumn = (
-    column: Column<TData, unknown>,
+    column: DataTableColumn<TData, unknown>,
     visible: boolean
   ) => {
     column.toggleVisibility(visible)

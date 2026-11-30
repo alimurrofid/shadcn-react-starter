@@ -1,7 +1,8 @@
-import type { ColumnDef, RowData } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import { SelectAllHeader, SelectRowCell } from './select-checkbox'
+import type { DataTableColumnDef } from './table'
 
-export function createSelectColumn<TData extends RowData>(): ColumnDef<
+export function createSelectColumn<TData extends RowData>(): DataTableColumnDef<
   TData,
   unknown
 > {

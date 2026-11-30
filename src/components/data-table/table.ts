@@ -1,18 +1,83 @@
 import { type ComponentType, createContext, useContext } from 'react'
 import {
+  type Column,
+  type ColumnDef,
+  type Header,
+  type Row,
   type RowData,
-  type TableOptions,
+  type Table,
   type Updater,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  columnFacetingFeature,
+  columnFilteringFeature,
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createFacetedRowModel,
+  createFacetedUniqueValues,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  createTableHook,
+  filterFn_includesString,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  tableFeatures,
 } from '@tanstack/react-table'
 import { operatorFilterFn } from '@/lib/table-filters'
 import { DEFAULT_PAGE_SIZE } from '@/constants/app'
+
+const dataTableFeatures = tableFeatures({
+  columnFacetingFeature,
+  facetedRowModel: createFacetedRowModel(),
+  facetedUniqueValues: createFacetedUniqueValues(),
+  columnFilteringFeature,
+  filteredRowModel: createFilteredRowModel(),
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  filterFns: {
+    includesString: filterFn_includesString,
+    operator: operatorFilterFn,
+  },
+})
+
+type DataTableFeatures = typeof dataTableFeatures
+export type DataTableInstance<TData extends RowData> = Table<
+  DataTableFeatures,
+  TData
+>
+export type DataTableColumn<TData extends RowData, TValue = unknown> = Column<
+  DataTableFeatures,
+  TData,
+  TValue
+>
+export type DataTableColumnDef<
+  TData extends RowData,
+  TValue = unknown,
+> = ColumnDef<DataTableFeatures, TData, TValue>
+export type DataTableRow<TData extends RowData> = Row<DataTableFeatures, TData>
+export type DataTableHeader<TData extends RowData, TValue = unknown> = Header<
+  DataTableFeatures,
+  TData,
+  TValue
+>
+
+const dataTableHook = createTableHook({
+  features: dataTableFeatures,
+  enableRowSelection: true,
+})
 
 const FIXED_TABLE_COLUMN_IDS = new Set([
   'select',
@@ -88,10 +153,9 @@ function getDefaultRowId<TData>(row: TData, index: number): string {
   return String(index)
 }
 
-interface UseDataTableOptions<TData extends RowData> extends Omit<
-  TableOptions<TData>,
-  'getCoreRowModel' | 'filterFns'
-> {
+type UseDataTableOptions<TData extends RowData> = Parameters<
+  typeof dataTableHook.useAppTable<TData>
+>[0] & {
   paginated?: boolean
 }
 
@@ -103,24 +167,20 @@ export function useDataTable<TData extends RowData>({
   initialState,
   ...rest
 }: UseDataTableOptions<TData>) {
-  // eslint-disable-next-line react-hooks/incompatible-library
-  return useReactTable<TData>({
+  return dataTableHook.useAppTable<TData>({
     getRowId: getDefaultRowId,
     enableRowSelection: true,
     enableColumnResizing: true,
     columnResizeMode: 'onChange',
     enableSortingRemoval: false,
     globalFilterFn: 'includesString',
-    manualPagination,
+    manualPagination: !paginated || manualPagination,
     manualSorting,
     manualFiltering,
     ...rest,
     defaultColumn: {
-      filterFn: 'operator' as never,
+      filterFn: 'operator',
       ...rest.defaultColumn,
-    },
-    filterFns: {
-      operator: operatorFilterFn,
     },
     initialState: {
       pagination: {
@@ -129,17 +189,5 @@ export function useDataTable<TData extends RowData>({
       },
       ...initialState,
     },
-    getCoreRowModel: getCoreRowModel(),
-    ...(manualFiltering
-      ? {}
-      : {
-          getFilteredRowModel: getFilteredRowModel(),
-          getFacetedRowModel: getFacetedRowModel(),
-          getFacetedUniqueValues: getFacetedUniqueValues(),
-        }),
-    ...(manualSorting ? {} : { getSortedRowModel: getSortedRowModel() }),
-    ...(paginated && !manualPagination
-      ? { getPaginationRowModel: getPaginationRowModel() }
-      : {}),
   })
 }

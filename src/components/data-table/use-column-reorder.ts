@@ -1,10 +1,10 @@
 import { type DragEvent, type RefObject, useCallback, useState } from 'react'
-import type { RowData, Table } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import { createDragGhost } from '@/lib/drag-ghost'
-import { isReorderableTableColumn } from './table'
+import { type DataTableInstance, isReorderableTableColumn } from './table'
 
 export function useColumnReorder<TData extends RowData>(
-  table: Table<TData>,
+  table: DataTableInstance<TData>,
   tableContainerRef: RefObject<HTMLDivElement | null>
 ) {
   const [draggedColId, setDraggedColId] = useState<string | null>(null)

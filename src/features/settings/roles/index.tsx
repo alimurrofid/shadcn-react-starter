@@ -5,7 +5,6 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import type { Table } from '@tanstack/react-table'
 import { Plus, Shield, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Role } from '@/types/api'
@@ -30,6 +29,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
+  type DataTableInstance,
   DataTableToolbar,
 } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout/basic-page'
@@ -95,9 +95,8 @@ export function RolesPage() {
   const [deleteTarget, setDeleteTarget] = useState<Role | null>(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
-  const [bulkDeleteTable, setBulkDeleteTable] = useState<Table<Role> | null>(
-    null
-  )
+  const [bulkDeleteTable, setBulkDeleteTable] =
+    useState<DataTableInstance<Role> | null>(null)
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
 
   const roles = data?.data ?? []
@@ -175,7 +174,7 @@ export function RolesPage() {
     }
   }
 
-  const handleOpenBulkDelete = (table: Table<Role>) => {
+  const handleOpenBulkDelete = (table: DataTableInstance<Role>) => {
     const selected = table.getSelectedRowModel().rows.map((row) => row.original)
     if (selected.length === 0) return
 

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import type { Table } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import {
   ChevronLeft,
   ChevronRight,
@@ -15,16 +15,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import type { DataTableInstance } from './table'
 
-interface DataTablePaginationProps<TData> {
-  table: Table<TData>
+interface DataTablePaginationProps<TData extends RowData> {
+  table: DataTableInstance<TData>
 }
 
-export function DataTablePagination<TData>({
+export function DataTablePagination<TData extends RowData>({
   table,
 }: DataTablePaginationProps<TData>) {
   const { t } = useTranslation('table')
-  const { pageIndex, pageSize } = table.getState().pagination
+  const { pageIndex, pageSize } = table.store.state.pagination
   const currentPage = pageIndex + 1
   const totalPages = Math.max(1, table.getPageCount())
   const canPrevious = table.getCanPreviousPage()

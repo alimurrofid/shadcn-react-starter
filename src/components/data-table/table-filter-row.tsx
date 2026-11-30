@@ -6,7 +6,7 @@ import {
   useState,
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Column, RowData, Table } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import { X } from 'lucide-react'
 import type { FilterOperator } from '@/types/api'
 import {
@@ -31,7 +31,11 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { TableHead, TableRow } from '@/components/ui/table'
-import { isReorderableTableColumn } from './table'
+import {
+  type DataTableColumn,
+  type DataTableInstance,
+  isReorderableTableColumn,
+} from './table'
 
 interface OperatorDef {
   value: FilterOperator
@@ -83,14 +87,16 @@ export interface DataTableFilterRowHandle {
 }
 
 interface DataTableFilterRowProps<TData extends RowData> {
-  table: Table<TData>
-  getCommonPinningStyles: (column: Column<TData, unknown>) => CSSProperties
+  table: DataTableInstance<TData>
+  getCommonPinningStyles: (
+    column: DataTableColumn<TData, unknown>
+  ) => CSSProperties
   rowRef?: React.Ref<DataTableFilterRowHandle>
 }
 
 function getColumnType<TData extends RowData>(
-  column: Column<TData, unknown>,
-  table: Table<TData>
+  column: DataTableColumn<TData, unknown>,
+  table: DataTableInstance<TData>
 ): DataTableColumnFilterType {
   const metaType = column.columnDef.meta?.filterType
   if (metaType === 'number' || metaType === 'text' || metaType === 'boolean') {
@@ -109,7 +115,7 @@ function getColumnType<TData extends RowData>(
 }
 
 function canFilterColumn<TData extends RowData>(
-  column: Column<TData, unknown>
+  column: DataTableColumn<TData, unknown>
 ): boolean {
   if (!isReorderableTableColumn(column.id)) return false
   if (column.getCanFilter() === false) return false
@@ -209,7 +215,7 @@ export function DataTableFilterRow<TData extends RowData>({
   }
 
   const getCurrentOperator = (
-    column: Column<TData, unknown>
+    column: DataTableColumn<TData, unknown>
   ): FilterOperator => {
     const current = column.getFilterValue() as ColumnFilterValue | undefined
     if (isColumnFilterObject(current) && current.operator) {

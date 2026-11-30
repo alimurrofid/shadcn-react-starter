@@ -1,9 +1,11 @@
 import type { TFunction } from 'i18next'
-import type { ColumnDef } from '@tanstack/react-table'
 import { Pencil } from 'lucide-react'
 import type { RolePermissionSummary } from '@/types/api'
 import { Button } from '@/components/ui/button'
-import { DataTableColumnHeader } from '@/components/data-table'
+import {
+  DataTableColumnHeader,
+  type DataTableColumnDef,
+} from '@/components/data-table'
 
 interface CreateRolePermissionColumnsOptions {
   t: TFunction<'settings'>
@@ -17,7 +19,7 @@ export function createRolePermissionColumns({
   canUpdate,
   onView,
   onEdit,
-}: CreateRolePermissionColumnsOptions): ColumnDef<
+}: CreateRolePermissionColumnsOptions): DataTableColumnDef<
   RolePermissionSummary,
   unknown
 >[] {

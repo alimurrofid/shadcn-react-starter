@@ -5,7 +5,6 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import type { Table } from '@tanstack/react-table'
 import { KeyRound, Plus, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Permission } from '@/types/api'
@@ -34,6 +33,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
+  type DataTableInstance,
   DataTableToolbar,
 } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout/basic-page'
@@ -102,7 +102,7 @@ export function PermissionsPage() {
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
   const [bulkDeleteTable, setBulkDeleteTable] =
-    useState<Table<Permission> | null>(null)
+    useState<DataTableInstance<Permission> | null>(null)
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
 
   const permissions = data?.data ?? []
@@ -184,7 +184,7 @@ export function PermissionsPage() {
     }
   }
 
-  const handleOpenBulkDelete = (table: Table<Permission>) => {
+  const handleOpenBulkDelete = (table: DataTableInstance<Permission>) => {
     const ids = table
       .getSelectedRowModel()
       .rows.map((row) => row.original.m_permissions_id)

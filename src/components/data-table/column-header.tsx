@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import type { Column } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import {
   ArrowDown,
   ArrowLeft,
@@ -22,15 +22,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { useDataTableContext } from './table'
+import { type DataTableColumn, useDataTableContext } from './table'
 
-interface DataTableColumnHeaderProps<TData, TValue> {
-  column: Column<TData, TValue>
+interface DataTableColumnHeaderProps<TData extends RowData, TValue> {
+  column: DataTableColumn<TData, TValue>
   title: string
   className?: string
 }
 
-export function DataTableColumnHeader<TData, TValue>({
+export function DataTableColumnHeader<TData extends RowData, TValue>({
   column,
   title,
   className,
@@ -108,11 +108,11 @@ export function DataTableColumnHeader<TData, TValue>({
           {canPin && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => column.pin('left')}>
+              <DropdownMenuItem onClick={() => column.pin('start')}>
                 <ArrowLeft className='mr-2 size-4 text-muted-foreground/70' />
                 {t('column.pinLeft')}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => column.pin('right')}>
+              <DropdownMenuItem onClick={() => column.pin('end')}>
                 <ArrowRight className='mr-2 size-4 text-muted-foreground/70' />
                 {t('column.pinRight')}
               </DropdownMenuItem>

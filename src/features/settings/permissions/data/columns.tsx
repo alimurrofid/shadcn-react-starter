@@ -1,9 +1,9 @@
 import type { TFunction } from 'i18next'
-import type { ColumnDef } from '@tanstack/react-table'
 import type { Permission } from '@/types/api'
 import { Badge } from '@/components/ui/badge'
 import {
   DataTableColumnHeader,
+  type DataTableColumnDef,
   DataTableRowActions,
   createSelectColumn,
 } from '@/components/data-table'
@@ -24,7 +24,7 @@ export function createPermissionColumns({
   onView,
   onEdit,
   onDelete,
-}: CreatePermissionColumnsOptions): ColumnDef<Permission, unknown>[] {
+}: CreatePermissionColumnsOptions): DataTableColumnDef<Permission, unknown>[] {
   return [
     createSelectColumn<Permission>(),
     {

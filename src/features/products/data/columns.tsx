@@ -1,10 +1,10 @@
 import type { TFunction } from 'i18next'
-import type { ColumnDef } from '@tanstack/react-table'
 import type { Product } from '@/types/api'
 import { formatCurrency, formatNumber } from '@/lib/formatters'
 import { Badge } from '@/components/ui/badge'
 import {
   DataTableColumnHeader,
+  type DataTableColumnDef,
   DataTableRowActions,
   createSelectColumn,
 } from '@/components/data-table'
@@ -25,7 +25,7 @@ export function createProductColumns({
   onView,
   onEdit,
   onDelete,
-}: ProductColumnActions): ColumnDef<Product, unknown>[] {
+}: ProductColumnActions): DataTableColumnDef<Product, unknown>[] {
   return [
     createSelectColumn<Product>(),
     {

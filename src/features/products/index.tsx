@@ -5,7 +5,6 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query'
-import type { Table } from '@tanstack/react-table'
 import { AlertTriangle, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Product } from '@/types/api'
@@ -34,6 +33,7 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
+  type DataTableInstance,
   DataTableToolbar,
 } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout/basic-page'
@@ -99,9 +99,8 @@ export function ProductsPage() {
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
-  const [bulkDeleteTable, setBulkDeleteTable] = useState<Table<Product> | null>(
-    null
-  )
+  const [bulkDeleteTable, setBulkDeleteTable] =
+    useState<DataTableInstance<Product> | null>(null)
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
 
   const products = data?.data ?? []

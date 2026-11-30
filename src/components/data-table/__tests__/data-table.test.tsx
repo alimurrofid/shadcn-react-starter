@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { I18nextProvider } from 'react-i18next'
 import {
-  type ColumnDef,
   type ColumnFiltersState,
   type SortingState,
 } from '@tanstack/react-table'
@@ -15,6 +14,7 @@ import {
   DataTable,
   DataTableBulkActions,
   DataTableColumnHeader,
+  type DataTableColumnDef,
   type DataTableServerPagination,
   createSelectColumn,
 } from '../index'
@@ -31,7 +31,7 @@ const SAMPLE_ROWS: Person[] = [
   { id: 3, name: 'Linus', status: 'active' },
 ]
 
-const columns: ColumnDef<Person, unknown>[] = [
+const columns: DataTableColumnDef<Person, unknown>[] = [
   createSelectColumn<Person>(),
   {
     accessorKey: 'name',

@@ -6,17 +6,21 @@ import {
   useState,
 } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Table } from '@tanstack/react-table'
+import type { RowData } from '@tanstack/react-table'
 import { X } from 'lucide-react'
 import { isColumnFilterObject } from '@/lib/table-filters'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DataTableFacetedFilter } from './faceted-filter'
-import { type DataTableFacetedFilterConfig, useDataTableContext } from './table'
+import {
+  type DataTableFacetedFilterConfig,
+  type DataTableInstance,
+  useDataTableContext,
+} from './table'
 import { DataTableViewOptions } from './view-options'
 
-interface DataTableToolbarProps<TData> {
-  table: Table<TData>
+interface DataTableToolbarProps<TData extends RowData> {
+  table: DataTableInstance<TData>
   searchPlaceholder?: string
   searchKey?: string
   filters?: DataTableFacetedFilterConfig[]
@@ -31,7 +35,7 @@ function readSearchValue(raw: unknown): string {
   return ''
 }
 
-export function DataTableToolbar<TData>({
+export function DataTableToolbar<TData extends RowData>({
   table,
   searchPlaceholder,
   searchKey,
@@ -46,7 +50,7 @@ export function DataTableToolbar<TData>({
 
   const targetColumn = searchKey ? table.getColumn(searchKey) : undefined
   const externalValue = readSearchValue(
-    isGlobal ? table.getState().globalFilter : targetColumn?.getFilterValue()
+    isGlobal ? table.store.state.globalFilter : targetColumn?.getFilterValue()
   )
 
   const [draft, setDraft] = useState<string | null>(null)
@@ -85,8 +89,8 @@ export function DataTableToolbar<TData>({
   }
 
   const isFiltered =
-    table.getState().columnFilters.length > 0 ||
-    Boolean(table.getState().globalFilter)
+    table.store.state.columnFilters.length > 0 ||
+    Boolean(table.store.state.globalFilter)
 
   const handleReset = () => {
     if (timerRef.current) clearTimeout(timerRef.current)

@@ -8,14 +8,10 @@ import {
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
-  type Column,
-  type ColumnDef,
   type ColumnFiltersState,
   type PaginationState,
-  type Row,
   type RowData,
   type SortingState,
-  type Table as TanStackTable,
   flexRender,
 } from '@tanstack/react-table'
 import { FolderOpen } from 'lucide-react'
@@ -40,7 +36,11 @@ import {
 } from '@/components/ui/table'
 import { DataTablePagination } from './pagination'
 import {
+  type DataTableColumn,
+  type DataTableColumnDef,
   DataTableContext,
+  type DataTableInstance,
+  type DataTableRow,
   type DataTableServerControl,
   type DataTableServerPagination,
   isReorderableTableColumn,
@@ -57,7 +57,7 @@ const SKELETON_ROW_COUNT = 8
 const SKELETON_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-1/3', 'w-3/5']
 
 interface DataTableProps<TData extends RowData> {
-  columns: ColumnDef<TData, unknown>[]
+  columns: DataTableColumnDef<TData, unknown>[]
   data: TData[]
   loading?: boolean
   fetching?: boolean
@@ -67,12 +67,12 @@ interface DataTableProps<TData extends RowData> {
   serverSorting?: DataTableServerControl<SortingState>
   serverFiltering?: DataTableServerControl<ColumnFiltersState>
   serverGlobalFilter?: DataTableServerControl<string>
-  toolbar?: (table: TanStackTable<TData>) => ReactNode
-  bulkActions?: (table: TanStackTable<TData>) => ReactNode
-  empty?: (table: TanStackTable<TData>) => ReactNode
+  toolbar?: (table: DataTableInstance<TData>) => ReactNode
+  bulkActions?: (table: DataTableInstance<TData>) => ReactNode
+  empty?: (table: DataTableInstance<TData>) => ReactNode
   rowProps?: (
-    row: Row<TData>,
-    table: TanStackTable<TData>
+    row: DataTableRow<TData>,
+    table: DataTableInstance<TData>
   ) => React.HTMLAttributes<HTMLTableRowElement>
   getRowId?: (row: TData, index: number) => string
   className?: string
@@ -220,7 +220,7 @@ export function DataTable<TData extends RowData>({
   )
 
   const getCommonPinningStyles = useCallback(
-    (column: Column<TData, unknown>): CSSProperties => {
+    (column: DataTableColumn<TData, unknown>): CSSProperties => {
       const isPinned = column.getIsPinned()
       const isFixed = !isReorderableTableColumn(column.id)
       const size = column.getSize()
@@ -228,18 +228,17 @@ export function DataTable<TData extends RowData>({
       if (!hasManuallyResized && !isFixed) {
         return {
           left:
-            isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
-          right:
-            isPinned === 'right' ? `${column.getAfter('right')}px` : undefined,
+            isPinned === 'start' ? `${column.getStart('start')}px` : undefined,
+          right: isPinned === 'end' ? `${column.getAfter('end')}px` : undefined,
           position: isPinned ? 'sticky' : 'relative',
           zIndex: isPinned ? 1 : 0,
         }
       }
 
       return {
-        left: isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
-        right:
-          isPinned === 'right' ? `${column.getAfter('right')}px` : undefined,
+        left:
+          isPinned === 'start' ? `${column.getStart('start')}px` : undefined,
+        right: isPinned === 'end' ? `${column.getAfter('end')}px` : undefined,
         position: isPinned ? 'sticky' : 'relative',
         width: `${size}px`,
         minWidth: `${size}px`,

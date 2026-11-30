@@ -6,8 +6,12 @@ import {
   useEffect,
   useState,
 } from 'react'
-import type { Header, RowData, Table } from '@tanstack/react-table'
-import { isReorderableTableColumn } from './table'
+import type { RowData } from '@tanstack/react-table'
+import {
+  type DataTableHeader,
+  type DataTableInstance,
+  isReorderableTableColumn,
+} from './table'
 
 function measureColumnWidth(
   container: HTMLElement,
@@ -29,7 +33,7 @@ function measureColumnWidth(
 }
 
 export function useColumnResize<TData extends RowData>(
-  table: Table<TData>,
+  table: DataTableInstance<TData>,
   tableContainerRef: RefObject<HTMLDivElement | null>,
   isDraggingColumn: boolean
 ) {
@@ -71,7 +75,10 @@ export function useColumnResize<TData extends RowData>(
   }, [table, tableContainerRef])
 
   const onResizerMouseDown = useCallback(
-    (event: MouseEvent<HTMLDivElement>, header: Header<TData, unknown>) => {
+    (
+      event: MouseEvent<HTMLDivElement>,
+      header: DataTableHeader<TData, unknown>
+    ) => {
       event.preventDefault()
       event.stopPropagation()
       setHasManuallyResized(true)
@@ -84,7 +91,10 @@ export function useColumnResize<TData extends RowData>(
   )
 
   const onResizerTouchStart = useCallback(
-    (event: TouchEvent<HTMLDivElement>, header: Header<TData, unknown>) => {
+    (
+      event: TouchEvent<HTMLDivElement>,
+      header: DataTableHeader<TData, unknown>
+    ) => {
       event.preventDefault()
       event.stopPropagation()
       setHasManuallyResized(true)

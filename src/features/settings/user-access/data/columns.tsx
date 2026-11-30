@@ -1,10 +1,12 @@
 import type { TFunction } from 'i18next'
-import type { ColumnDef } from '@tanstack/react-table'
 import { KeyRound, ShieldCheck } from 'lucide-react'
 import type { UserAccess } from '@/types/api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { DataTableColumnHeader } from '@/components/data-table'
+import {
+  DataTableColumnHeader,
+  type DataTableColumnDef,
+} from '@/components/data-table'
 
 interface CreateUserAccessColumnsOptions {
   t: TFunction<'settings'>
@@ -18,7 +20,7 @@ export function createUserAccessColumns({
   canUpdate,
   onManageRoles,
   onManagePermissions,
-}: CreateUserAccessColumnsOptions): ColumnDef<UserAccess, unknown>[] {
+}: CreateUserAccessColumnsOptions): DataTableColumnDef<UserAccess, unknown>[] {
   return [
     {
       id: 'name',

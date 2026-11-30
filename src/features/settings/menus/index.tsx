@@ -7,7 +7,6 @@ import {
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import type { ColumnDef, Row, Table } from '@tanstack/react-table'
 import {
   GripVertical,
   Loader2,
@@ -48,7 +47,10 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
+  type DataTableColumnDef,
   DataTableColumnHeader,
+  type DataTableInstance,
+  type DataTableRow,
   DataTableRowActions,
   DataTableToolbar,
   createSelectColumn,
@@ -81,8 +83,8 @@ function buildFlatMenus(
   ])
 }
 
-function isOrderingDisabled(table: Table<FlatMenuItem>): boolean {
-  const { sorting, columnFilters, globalFilter } = table.getState()
+function isOrderingDisabled(table: DataTableInstance<FlatMenuItem>): boolean {
+  const { sorting, columnFilters, globalFilter } = table.store.state
   return sorting.length > 0 || columnFilters.length > 0 || Boolean(globalFilter)
 }
 
@@ -148,7 +150,7 @@ export function MenusPage() {
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
   const [bulkDeleteTable, setBulkDeleteTable] =
-    useState<Table<FlatMenuItem> | null>(null)
+    useState<DataTableInstance<FlatMenuItem> | null>(null)
   const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
   const [deleteConfirmText, setDeleteConfirmText] = useState('')
 
@@ -365,7 +367,10 @@ export function MenusPage() {
   }
 
   const getRowProps = useCallback(
-    (row: Row<FlatMenuItem>, table: Table<FlatMenuItem>) => {
+    (
+      row: DataTableRow<FlatMenuItem>,
+      table: DataTableInstance<FlatMenuItem>
+    ) => {
       if (isOrderingDisabled(table)) {
         return { className: 'transition-colors duration-150' }
       }
@@ -410,7 +415,7 @@ export function MenusPage() {
     [dragOverItem?.m_menus_id, draggedItem, handleDrop]
   )
 
-  const columns = useMemo<ColumnDef<FlatMenuItem, unknown>[]>(
+  const columns = useMemo<DataTableColumnDef<FlatMenuItem, unknown>[]>(
     () => [
       createSelectColumn<FlatMenuItem>(),
       {
