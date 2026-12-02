@@ -16,13 +16,14 @@ const STATUS_CODE_FALLBACK: Record<number, string> = {
   403: 'FORBIDDEN',
   404: 'NOT_FOUND',
   409: 'CONFLICT',
+  419: 'CSRF_INVALID',
   422: 'VALIDATION_ERROR',
   429: 'RATE_LIMITED',
   500: 'INTERNAL_ERROR',
   503: 'SERVICE_UNAVAILABLE',
 }
 
-const FALLBACK_MESSAGE = 'Terjadi kesalahan pada server. Coba lagi.'
+const FALLBACK_MESSAGE = 'Request failed'
 
 export class ApiError extends Error {
   readonly status: number
@@ -50,10 +51,6 @@ export class ApiError extends Error {
 
   get isRateLimited(): boolean {
     return this.status === 429
-  }
-
-  fieldError(field: string): string | undefined {
-    return this.errors[field]?.[0]
   }
 }
 
@@ -135,19 +132,6 @@ export function unwrapVoid(result: FetchResult<unknown>): void {
   if (hasError(result)) {
     throw createApiError(result.error, result.response)
   }
-}
-
-export function getErrorMessage(
-  error: unknown,
-  fallback = FALLBACK_MESSAGE
-): string {
-  if (isApiError(error)) {
-    return error.message.trim() ? error.message : fallback
-  }
-  if (error instanceof Error && error.message.trim()) {
-    return error.message
-  }
-  return fallback
 }
 
 export function isUnauthenticatedError(error: unknown): boolean {

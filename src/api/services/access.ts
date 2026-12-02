@@ -15,8 +15,10 @@ interface UserAccessListResult {
   meta: PaginationMeta
 }
 
-export async function listRolePermissions(): Promise<RolePermissionSummary[]> {
-  const result = await api.GET('/role-permissions')
+export async function listRolePermissions(
+  signal?: AbortSignal
+): Promise<RolePermissionSummary[]> {
+  const result = await api.GET('/role-permissions', { signal })
   return unwrap(result).data
 }
 
@@ -35,10 +37,12 @@ export async function setRolePermissions(
 }
 
 export async function listUserAccess(
-  query: DataTableQuery
+  query: DataTableQuery,
+  signal?: AbortSignal
 ): Promise<UserAccessListResult> {
   const result = await api.GET('/user-access', {
     params: { query: buildDataTableQueryParams(query) },
+    signal,
   })
   const envelope = unwrap(result)
 

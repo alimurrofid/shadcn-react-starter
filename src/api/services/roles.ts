@@ -17,10 +17,12 @@ interface RoleListResult {
 }
 
 export async function listRoles(
-  query: DataTableQuery
+  query: DataTableQuery,
+  signal?: AbortSignal
 ): Promise<RoleListResult> {
   const result = await api.GET('/roles', {
     params: { query: buildDataTableQueryParams(query) },
+    signal,
   })
   const envelope = unwrap(result)
 
@@ -30,16 +32,25 @@ export async function listRoles(
   }
 }
 
-export async function listAllRoles(maxPages = 5): Promise<Role[]> {
+export async function listAllRoles(
+  maxPages = 5,
+  signal?: AbortSignal
+): Promise<Role[]> {
   return fetchAllPages(
-    (page) => listRoles({ page, per_page: 100, sort: 'name', dir: 'asc' }),
-    maxPages
+    (page) =>
+      listRoles({ page, per_page: 100, sort: 'name', dir: 'asc' }, signal),
+    maxPages,
+    signal
   )
 }
 
-export async function getRole(id: number): Promise<RoleDetail> {
+export async function getRole(
+  id: number,
+  signal?: AbortSignal
+): Promise<RoleDetail> {
   const result = await api.GET('/roles/{id}', {
     params: { path: { id } },
+    signal,
   })
   return unwrap(result).data
 }

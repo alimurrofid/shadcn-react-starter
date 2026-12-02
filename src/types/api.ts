@@ -4,10 +4,9 @@ import type { components } from '@/api/schema'
  * Re-export of the OpenAPI generated schemas, grouped under a single domain-facing alias.
  * Components must import these types instead of reaching into `schema.d.ts` directly.
  */
-export type ApiSchemas = components['schemas']
+type ApiSchemas = components['schemas']
 
 export type AuthContext = ApiSchemas['AuthContext']
-export type CsrfToken = ApiSchemas['CsrfToken']
 export type MenuNode = ApiSchemas['MenuNode']
 export type User = ApiSchemas['User']
 export type UserDetail = ApiSchemas['UserDetail']

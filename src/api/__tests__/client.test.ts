@@ -114,63 +114,66 @@ describe('api client', () => {
     expect(loginRequest.headers.get('X-CSRF-Token')).toBe('server-token')
   })
 
-  it('retries a mutation once with a fresh CSRF token when the cookie is stale', async () => {
-    setCookie('csrf_token', 'stale-token')
-    let csrfCalls = 0
-    let loginCalls = 0
+  it.each([403, 419])(
+    'retries a mutation once with a fresh CSRF token when the cookie is stale (%i)',
+    async (csrfStatus) => {
+      setCookie('csrf_token', 'stale-token')
+      let csrfCalls = 0
+      let loginCalls = 0
 
-    const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
-      const path = requestPath(request)
-      if (path.endsWith('/auth/csrf')) {
-        csrfCalls += 1
-        setCookie('csrf_token', 'fresh-token')
-        return jsonResponse({
-          success: true,
-          message: 'OK',
-          data: {
-            token: 'fresh-token',
-            expires_at: '2026-11-21T00:00:00Z',
-          },
-        })
-      }
-      if (path.endsWith('/auth/login')) {
-        loginCalls += 1
-        if (loginCalls === 1) {
-          return jsonResponse(
-            {
-              success: false,
-              message: 'CSRF token tidak valid.',
-              code: 'CSRF_INVALID',
-              request_id: 'csrf-1',
-              timestamp: '2026-11-20T00:00:00Z',
+      const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
+        const path = requestPath(request)
+        if (path.endsWith('/auth/csrf')) {
+          csrfCalls += 1
+          setCookie('csrf_token', 'fresh-token')
+          return jsonResponse({
+            success: true,
+            message: 'OK',
+            data: {
+              token: 'fresh-token',
+              expires_at: '2026-11-21T00:00:00Z',
             },
-            403
-          )
+          })
         }
-        return authEnvelope()
-      }
-      throw new Error(`Unexpected request: ${path}`)
-    })
+        if (path.endsWith('/auth/login')) {
+          loginCalls += 1
+          if (loginCalls === 1) {
+            return jsonResponse(
+              {
+                success: false,
+                message: 'CSRF token tidak valid.',
+                code: 'CSRF_INVALID',
+                request_id: 'csrf-1',
+                timestamp: '2026-11-20T00:00:00Z',
+              },
+              csrfStatus
+            )
+          }
+          return authEnvelope()
+        }
+        throw new Error(`Unexpected request: ${path}`)
+      })
 
-    const client = createApiClient({
-      baseUrl: BASE_URL,
-      fetchImpl: fetchMock as unknown as typeof fetch,
-    })
-    const result = await client.POST('/auth/login', {
-      body: { username: 'superadmin', password: 'password', remember: false },
-      params: mutationHeaderParams(),
-    })
+      const client = createApiClient({
+        baseUrl: BASE_URL,
+        fetchImpl: fetchMock as unknown as typeof fetch,
+      })
+      const result = await client.POST('/auth/login', {
+        body: { username: 'superadmin', password: 'password', remember: false },
+        params: mutationHeaderParams(),
+      })
 
-    expect(result.response.status).toBe(200)
-    expect(loginCalls).toBe(2)
-    expect(csrfCalls).toBe(1)
+      expect(result.response.status).toBe(200)
+      expect(loginCalls).toBe(2)
+      expect(csrfCalls).toBe(1)
 
-    const loginRequests = fetchMock.mock.calls
-      .map((call) => call[0] as Request)
-      .filter((request) => requestPath(request).endsWith('/auth/login'))
-    expect(loginRequests[0]?.headers.get('X-CSRF-Token')).toBe('stale-token')
-    expect(loginRequests[1]?.headers.get('X-CSRF-Token')).toBe('fresh-token')
-  })
+      const loginRequests = fetchMock.mock.calls
+        .map((call) => call[0] as Request)
+        .filter((request) => requestPath(request).endsWith('/auth/login'))
+      expect(loginRequests[0]?.headers.get('X-CSRF-Token')).toBe('stale-token')
+      expect(loginRequests[1]?.headers.get('X-CSRF-Token')).toBe('fresh-token')
+    }
+  )
 
   it('requests a fresh CSRF token after the cookie is removed on logout', async () => {
     let csrfCalls = 0

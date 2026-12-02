@@ -16,10 +16,12 @@ interface PermissionListResult {
 }
 
 export async function listPermissions(
-  query: DataTableQuery
+  query: DataTableQuery,
+  signal?: AbortSignal
 ): Promise<PermissionListResult> {
   const result = await api.GET('/permissions', {
     params: { query: buildDataTableQueryParams(query) },
+    signal,
   })
   const envelope = unwrap(result)
 
@@ -29,11 +31,18 @@ export async function listPermissions(
   }
 }
 
-export async function listAllPermissions(maxPages = 5): Promise<Permission[]> {
+export async function listAllPermissions(
+  maxPages = 5,
+  signal?: AbortSignal
+): Promise<Permission[]> {
   return fetchAllPages(
     (page) =>
-      listPermissions({ page, per_page: 100, sort: 'code', dir: 'asc' }),
-    maxPages
+      listPermissions(
+        { page, per_page: 100, sort: 'code', dir: 'asc' },
+        signal
+      ),
+    maxPages,
+    signal
   )
 }
 

@@ -26,14 +26,8 @@ describe('handleServerError', () => {
     )
   })
 
-  it('maps a plain object with status 204 to the localized no-content message', () => {
+  it('maps a known API error code to the localized message', () => {
     setAppLocale('en')
-    handleServerError({ status: 204 })
-
-    expect(toastError).toHaveBeenCalledWith('No content modified.')
-  })
-
-  it('uses the message from ApiError', () => {
     const error = new ApiError({
       status: 422,
       code: 'VALIDATION_ERROR',
@@ -42,10 +36,12 @@ describe('handleServerError', () => {
 
     handleServerError(error)
 
-    expect(toastError).toHaveBeenCalledWith('Validation failed')
+    expect(toastError).toHaveBeenCalledWith(
+      'Validation failed. Please review your input.'
+    )
   })
 
-  it('falls back to localized generic message when ApiError has an empty message', () => {
+  it('falls back to the localized internal error message for unknown API messages', () => {
     setAppLocale('en')
     const error = new ApiError({
       status: 500,
@@ -55,7 +51,7 @@ describe('handleServerError', () => {
     handleServerError(error)
 
     expect(toastError).toHaveBeenCalledWith(
-      'Something went wrong. Please try again.'
+      'An internal server error occurred.'
     )
   })
 })

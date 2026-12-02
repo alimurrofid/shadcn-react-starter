@@ -17,10 +17,12 @@ interface UserListResult {
 }
 
 export async function listUsers(
-  query: DataTableQuery
+  query: DataTableQuery,
+  signal?: AbortSignal
 ): Promise<UserListResult> {
   const result = await api.GET('/users', {
     params: { query: buildDataTableQueryParams(query) },
+    signal,
   })
   const envelope = unwrap(result)
 
@@ -30,9 +32,13 @@ export async function listUsers(
   }
 }
 
-export async function getUser(id: number): Promise<UserDetail> {
+export async function getUser(
+  id: number,
+  signal?: AbortSignal
+): Promise<UserDetail> {
   const result = await api.GET('/users/{id}', {
     params: { path: { id } },
+    signal,
   })
   return unwrap(result).data
 }

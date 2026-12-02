@@ -30,13 +30,15 @@ export function buildDataTableQueryParams(
 
 export async function fetchAllPages<T>(
   fetchPage: (page: number) => Promise<{ data: T[]; meta: PaginationMeta }>,
-  maxPages = 5
+  maxPages = 5,
+  signal?: AbortSignal
 ): Promise<T[]> {
   const items: T[] = []
   let page = 1
   let lastPage: number
 
   do {
+    signal?.throwIfAborted()
     const result = await fetchPage(page)
     items.push(...result.data)
     lastPage = result.meta.last_page

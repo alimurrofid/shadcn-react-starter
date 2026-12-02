@@ -7,9 +7,13 @@ import type {
 import { api, mutationHeaderParams } from '@/api/client'
 import { unwrap, unwrapVoid } from '@/api/errors'
 
-export async function getMenuTree(includeInactive = true): Promise<MenuNode[]> {
+export async function getMenuTree(
+  includeInactive = true,
+  signal?: AbortSignal
+): Promise<MenuNode[]> {
   const result = await api.GET('/menus/tree', {
     params: { query: { include_inactive: includeInactive } },
+    signal,
   })
   return unwrap(result).data
 }

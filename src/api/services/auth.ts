@@ -1,18 +1,12 @@
 import type {
   AuthContext,
   ChangePasswordRequest,
-  CsrfToken,
   LoginRequest,
   UpdateProfileRequest,
   User,
 } from '@/types/api'
 import { api, mutationHeaderParams } from '@/api/client'
 import { unwrap, unwrapVoid } from '@/api/errors'
-
-export async function getCsrf(): Promise<CsrfToken> {
-  const result = await api.GET('/auth/csrf')
-  return unwrap(result).data
-}
 
 export async function login(payload: LoginRequest): Promise<AuthContext> {
   const result = await api.POST('/auth/login', {
@@ -24,13 +18,6 @@ export async function login(payload: LoginRequest): Promise<AuthContext> {
 
 export async function getMe(): Promise<AuthContext> {
   const result = await api.GET('/auth/me')
-  return unwrap(result).data
-}
-
-export async function refresh(): Promise<AuthContext> {
-  const result = await api.POST('/auth/refresh', {
-    params: mutationHeaderParams(),
-  })
   return unwrap(result).data
 }
 

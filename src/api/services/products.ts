@@ -16,10 +16,12 @@ interface ProductListResult {
 }
 
 export async function listProducts(
-  query: DataTableQuery
+  query: DataTableQuery,
+  signal?: AbortSignal
 ): Promise<ProductListResult> {
   const result = await api.GET('/products', {
     params: { query: buildDataTableQueryParams(query) },
+    signal,
   })
   const envelope = unwrap(result)
 
@@ -29,9 +31,13 @@ export async function listProducts(
   }
 }
 
-export async function getProduct(id: number): Promise<Product> {
+export async function getProduct(
+  id: number,
+  signal?: AbortSignal
+): Promise<Product> {
   const result = await api.GET('/products/{id}', {
     params: { path: { id } },
+    signal,
   })
   return unwrap(result).data
 }

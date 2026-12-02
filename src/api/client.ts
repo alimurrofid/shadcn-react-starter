@@ -19,6 +19,7 @@ const REFRESH_EXCLUDED_PATHS = [
 interface ApiClientHandlers {
   onAuthContext?: (context: AuthContext) => void | Promise<void>
   onSessionExpired?: () => void | Promise<void>
+  getLocale?: () => string
 }
 
 interface ApiClientOptions extends ApiClientHandlers {
@@ -83,8 +84,14 @@ function timeoutSignal(): AbortSignal | undefined {
 }
 
 function withRequestTimeout(request: Request): Request {
-  const signal = timeoutSignal()
-  return signal ? new Request(request, { signal }) : request
+  if (API_TIMEOUT <= 0) return request
+
+  const timeout = AbortSignal.timeout(API_TIMEOUT)
+  const signal = request.signal
+    ? AbortSignal.any([request.signal, timeout])
+    : timeout
+
+  return new Request(request, { signal })
 }
 
 /**
@@ -157,7 +164,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
     const retryBase = isMutation(request.method) ? request.clone() : null
     const response = await fetchImpl(withRequestTimeout(request))
 
-    if (response.status === 403 && retryBase) {
+    if ((response.status === 403 || response.status === 419) && retryBase) {
       const csrfError = await createApiErrorFromResponse(response)
       if (csrfError.code === 'CSRF_INVALID') {
         const token = await ensureCsrfToken(true)
@@ -241,6 +248,9 @@ export function createApiClient(options: ApiClientOptions = {}) {
     async onRequest({ request }) {
       request.headers.set(REQUESTED_WITH_HEADER, 'XMLHttpRequest')
       request.headers.set('Accept', 'application/json')
+
+      const locale = registeredHandlers.getLocale?.()
+      if (locale) request.headers.set('Accept-Language', locale)
 
       if (isMutation(request.method)) {
         const token = await ensureCsrfToken()

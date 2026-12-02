@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthContext } from '@/types/api'
-import { getCsrf, getMe, login, logout, refresh } from '../auth'
+import { getMe, login, logout } from '../auth'
 
 const api = vi.hoisted(() => ({
   GET: vi.fn(),
@@ -42,15 +42,8 @@ describe('auth service', () => {
     vi.clearAllMocks()
   })
 
-  it('calls csrf, login, me, refresh, and logout endpoints', async () => {
+  it('calls login, me, and logout endpoints', async () => {
     api.GET.mockResolvedValueOnce({
-      data: {
-        success: true,
-        message: 'OK',
-        data: { token: 'csrf-1', expires_at: '2026-11-21T00:00:00Z' },
-      },
-      response: okResponse(),
-    }).mockResolvedValueOnce({
       data: { success: true, message: 'OK', data: authContext },
       response: okResponse(),
     })
@@ -58,34 +51,23 @@ describe('auth service', () => {
     api.POST.mockResolvedValueOnce({
       data: { success: true, message: 'OK', data: authContext },
       response: okResponse(),
+    }).mockResolvedValueOnce({
+      data: undefined,
+      response: new Response(null, { status: 204 }),
     })
-      .mockResolvedValueOnce({
-        data: { success: true, message: 'OK', data: authContext },
-        response: okResponse(),
-      })
-      .mockResolvedValueOnce({
-        data: undefined,
-        response: new Response(null, { status: 204 }),
-      })
 
-    await expect(getCsrf()).resolves.toMatchObject({ token: 'csrf-1' })
     await expect(getMe()).resolves.toEqual(authContext)
     await expect(
       login({ username: 'superadmin', password: 'secret', remember: false })
     ).resolves.toEqual(authContext)
-    await expect(refresh()).resolves.toEqual(authContext)
     await expect(logout()).resolves.toBeUndefined()
 
-    expect(api.GET).toHaveBeenNthCalledWith(1, '/auth/csrf')
-    expect(api.GET).toHaveBeenNthCalledWith(2, '/auth/me')
+    expect(api.GET).toHaveBeenCalledWith('/auth/me')
     expect(api.POST).toHaveBeenNthCalledWith(1, '/auth/login', {
       body: { username: 'superadmin', password: 'secret', remember: false },
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
-    expect(api.POST).toHaveBeenNthCalledWith(2, '/auth/refresh', {
-      params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
-    })
-    expect(api.POST).toHaveBeenNthCalledWith(3, '/auth/logout', {
+    expect(api.POST).toHaveBeenNthCalledWith(2, '/auth/logout', {
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
   })

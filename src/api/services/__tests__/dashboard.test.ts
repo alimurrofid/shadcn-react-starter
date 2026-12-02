@@ -30,6 +30,8 @@ describe('dashboard service', () => {
     })
 
     await expect(getDashboardSummary()).resolves.toEqual(summary)
-    expect(api.GET).toHaveBeenCalledWith('/dashboard/summary')
+    expect(api.GET).toHaveBeenCalledWith('/dashboard/summary', {
+      signal: undefined,
+    })
   })
 })
