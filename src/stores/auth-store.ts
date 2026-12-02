@@ -69,11 +69,13 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
     set({
       ...INITIAL_SESSION_STATE,
       isBootstrapped: true,
+      isBootstrapping: false,
       networkFailure: false,
     })
   },
 
   reset: () => {
+    bootstrapSeq += 1
     inFlightBootstrap = null
     get().clearSession()
     sessionClearedHandler?.()
@@ -95,9 +97,11 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
     const run = (async () => {
       try {
         const context = await authService.getMe()
+        if (bootstrapSeq !== seq) return false
         get().setAuthContext(context)
         return true
       } catch (error) {
+        if (bootstrapSeq !== seq) return false
         if (isUnauthenticatedError(error)) {
           get().clearSession()
           return false
