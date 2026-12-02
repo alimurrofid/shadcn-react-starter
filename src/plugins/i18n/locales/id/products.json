@@ -49,7 +49,8 @@
     "deleteTitle": "Hapus Produk",
     "deleteDesc": "Apakah Anda yakin ingin menghapus produk \"{{name}}\"?",
     "bulkDeleteTitle": "Hapus Produk Terpilih",
-    "bulkDeleteDesc": "Apakah Anda yakin ingin menghapus {{count}} produk yang dipilih?"
+    "bulkDeleteDesc": "Apakah Anda yakin ingin menghapus {{count}} produk yang dipilih?",
+    "maxBulkLimit": "Maksimal 100 item dapat dihapus sekaligus."
   },
   "toast": {
     "created": "Produk berhasil ditambahkan.",

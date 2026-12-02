@@ -405,8 +405,10 @@
       "deleteDesc": "Menu \"{{name}}\" beserta seluruh descendant-nya akan dihapus permanen.",
       "bulkDeleteTitle": "Hapus {{count}} Menu",
       "bulkDeleteDesc": "Menu terpilih dan seluruh descendant-nya akan dihapus permanen.",
-      "bulkTypeDeleteHint": "Ketik DELETE untuk mengonfirmasi.",
-      "bulkInputPlaceholder": "DELETE"
+      "bulkTypeDeleteHint": "Ketik {{word}} untuk mengonfirmasi.",
+      "bulkInputPlaceholder": "DELETE",
+      "maxBulkLimit": "Maksimal 100 item dapat dihapus sekaligus.",
+      "bulkConfirmWord": "DELETE"
     },
     "toast": {
       "created": "Menu berhasil dibuat.",

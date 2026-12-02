@@ -405,8 +405,10 @@
       "deleteDesc": "Menu \"{{name}}\" and all of its descendants will be permanently deleted.",
       "bulkDeleteTitle": "Delete {{count}} Menus",
       "bulkDeleteDesc": "Selected menus and all of their descendants will be permanently deleted.",
-      "bulkTypeDeleteHint": "Type DELETE to confirm.",
-      "bulkInputPlaceholder": "DELETE"
+      "bulkTypeDeleteHint": "Type {{word}} to confirm.",
+      "bulkInputPlaceholder": "DELETE",
+      "maxBulkLimit": "You can only delete up to 100 items at once.",
+      "bulkConfirmWord": "DELETE"
     },
     "toast": {
       "created": "Menu created successfully.",

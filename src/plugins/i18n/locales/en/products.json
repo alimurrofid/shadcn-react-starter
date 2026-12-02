@@ -49,7 +49,8 @@
     "deleteTitle": "Delete Product",
     "deleteDesc": "Are you sure you want to delete product \"{{name}}\"?",
     "bulkDeleteTitle": "Delete Selected Products",
-    "bulkDeleteDesc": "Are you sure you want to delete {{count}} selected products?"
+    "bulkDeleteDesc": "Are you sure you want to delete {{count}} selected products?",
+    "maxBulkLimit": "You can only delete up to 100 items at once."
   },
   "toast": {
     "created": "Product created successfully.",
