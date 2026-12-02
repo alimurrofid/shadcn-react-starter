@@ -1,12 +1,14 @@
-import { type FormEvent, useEffect, useMemo } from 'react'
+import { type FormEvent, useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
-import type { MenuNode, Permission } from '@/types/api'
+import type {
+  CreateMenuRequest,
+  MenuNode,
+  Permission,
+  UpdateMenuRequest,
+} from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
-import { getErrorMessage } from '@/api/errors'
-import { createMenu, updateMenu } from '@/api/services/menus'
 import {
   type MenuFormValues,
   createMenuFormSchema,
@@ -14,6 +16,7 @@ import {
   toMenuFormValues,
   toUpdateMenuPayload,
 } from '@/validators/menu'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import { findMenuDescendantIds, flattenMenuOptions } from '@/lib/menu-tree'
@@ -21,6 +24,7 @@ import {
   NAVIGATION_ICON_NAMES,
   getNavigationIcon,
 } from '@/lib/navigation-icons'
+import type { ResourceMutations } from '@/hooks/use-resource-mutations'
 import {
   Form,
   FormControl,
@@ -44,7 +48,12 @@ interface MenuFormDialogProps {
   menu?: MenuNode | null
   menus: MenuNode[]
   permissions: Permission[]
-  onSaved: () => Promise<void> | void
+  mutations: ResourceMutations<
+    MenuNode,
+    CreateMenuRequest,
+    UpdateMenuRequest,
+    number
+  >
 }
 
 function findMenuById(nodes: readonly MenuNode[], id: number): MenuNode | null {
@@ -79,28 +88,38 @@ export function MenuFormDialog({
   menu,
   menus,
   permissions,
-  onSaved,
+  mutations,
 }: MenuFormDialogProps) {
-  const { t, i18n } = useTranslation('settings')
+  const { t } = useTranslation('settings')
+  const menusRef = useRef(menus)
+  useEffect(() => {
+    menusRef.current = menus
+  }, [menus])
   const isView = mode === 'view'
 
   const form = useForm<MenuFormValues>({
-    resolver: zodResolver(createMenuFormSchema()),
+    resolver: zodResolver(createMenuFormSchema(t)),
     defaultValues: toMenuFormValues(menu),
   })
 
   const { isSubmitting } = form.formState
   const generalError = form.formState.errors.root?.message ?? ''
-  const disabled = isView || isSubmitting
+  const isMutating = mutations.create.isPending || mutations.update.isPending
+  const disabled = isView || isSubmitting || isMutating
 
   useEffect(() => {
     if (!open) return
     const nextValues = toMenuFormValues(mode === 'create' ? null : menu)
     if (mode === 'create') {
-      nextValues.sort_order = getNextSortOrder(menus, nextValues.parent_id)
+      nextValues.sort_order = getNextSortOrder(
+        menusRef.current,
+        nextValues.parent_id
+      )
     }
     form.reset(nextValues)
-  }, [form, i18n.language, menu, menus, mode, open])
+    // Reset only when the dialog opens or the target record changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, mode, open, menu?.m_menus_id])
 
   const parentOptions = useMemo(() => {
     const excluded = menu
@@ -180,8 +199,7 @@ export function MenuFormDialog({
       async (values) => {
         try {
           if (mode === 'create') {
-            await createMenu(toCreateMenuPayload(values))
-            toast.success(t('menus.toast.created'))
+            await mutations.create.mutateAsync(toCreateMenuPayload(values, t))
           } else {
             if (!menu) {
               form.setError('root', {
@@ -190,13 +208,14 @@ export function MenuFormDialog({
               })
               return
             }
-            await updateMenu(menu.m_menus_id, toUpdateMenuPayload(values))
-            toast.success(t('menus.toast.updated'))
+            await mutations.update.mutateAsync({
+              id: menu.m_menus_id,
+              payload: toUpdateMenuPayload(values, t),
+            })
           }
-          await onSaved()
           onOpenChange(false)
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -225,7 +244,7 @@ export function MenuFormDialog({
           ? t('menus.form.saveCreate')
           : t('menus.form.saveEdit')
       }
-      submitting={isSubmitting}
+      submitting={isSubmitting || isMutating}
       readOnly={isView}
       size='lg'
     >
