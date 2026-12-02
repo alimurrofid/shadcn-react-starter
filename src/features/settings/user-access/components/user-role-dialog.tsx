@@ -2,26 +2,24 @@ import { type FormEvent, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
 import type { Role, UserAccess } from '@/types/api'
-import { getErrorMessage } from '@/api/errors'
-import { setUserAccess } from '@/api/services/access'
 import { useAuthStore } from '@/stores/auth-store'
 import {
   type UserAccessFormValues,
   createUserAccessSchema,
 } from '@/validators/access'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FormDialog } from '@/components/form-dialog'
+import { useSetUserAccessMutation } from '../hooks/use-user-access-mutations'
 
 interface UserRoleDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   userAccess?: UserAccess | null
   roles: Role[]
-  onSaved: () => Promise<void> | void
 }
 
 export function UserRoleDialog({
@@ -29,11 +27,10 @@ export function UserRoleDialog({
   onOpenChange,
   userAccess,
   roles,
-  onSaved,
 }: UserRoleDialogProps) {
-  const { t, i18n } = useTranslation('settings')
+  const { t } = useTranslation('settings')
+  const setUserAccessMutation = useSetUserAccessMutation()
   const currentUserId = useAuthStore((state) => state.user?.m_users_id)
-  const refreshMe = useAuthStore((state) => state.refreshMe)
 
   const isSelf =
     currentUserId !== undefined && userAccess?.m_users_id === currentUserId
@@ -44,7 +41,7 @@ export function UserRoleDialog({
   )
 
   const form = useForm<UserAccessFormValues>({
-    resolver: zodResolver(createUserAccessSchema()),
+    resolver: zodResolver(createUserAccessSchema(t)),
     defaultValues: {
       roles: [],
       direct_permissions: [],
@@ -60,7 +57,8 @@ export function UserRoleDialog({
       roles: userAccess?.roles.map((role) => role.m_roles_id) ?? [],
       direct_permissions: [...(userAccess?.direct_permission_ids ?? [])],
     })
-  }, [form, i18n.language, open, userAccess])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, open, userAccess?.m_users_id])
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     if (!userAccess) {
@@ -73,25 +71,25 @@ export function UserRoleDialog({
     void form.handleSubmit(
       async (values) => {
         try {
-          await setUserAccess(userAccess.m_users_id, {
-            roles: values.roles,
-            direct_permissions: values.direct_permissions,
+          await setUserAccessMutation.mutateAsync({
+            userId: userAccess.m_users_id,
+            payload: {
+              roles: values.roles,
+              direct_permissions: values.direct_permissions,
+            },
+            successMessage: t('userAccess.toast.rolesUpdated'),
           })
-          toast.success(t('userAccess.toast.rolesUpdated'))
-          await onSaved()
           onOpenChange(false)
-          if (isSelf) {
-            await refreshMe().catch(() => {})
-          }
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
+          if (mapped) {
+            requestAnimationFrame(() => focusFirstInvalidField(formElement))
+            return
+          }
           form.setError('root', {
             type: 'server',
             message: getErrorMessage(err, t('userAccess.toast.rolesError')),
           })
-          if (mapped) {
-            requestAnimationFrame(() => focusFirstInvalidField(formElement))
-          }
         }
       },
       () => {
@@ -114,7 +112,7 @@ export function UserRoleDialog({
       description={t('userAccess.rolesDialogDesc')}
       formId='user-role-form'
       submitLabel={t('userAccess.saveRolesAction')}
-      submitting={isSubmitting}
+      submitting={isSubmitting || setUserAccessMutation.isPending}
       size='lg'
       scrollBody={false}
     >
@@ -150,9 +148,12 @@ export function UserRoleDialog({
                     return (
                       <label
                         key={role.m_roles_id}
+                        htmlFor={`role-option-${role.m_roles_id}`}
                         className='flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-sm transition-colors hover:bg-muted/50'
                       >
                         <Checkbox
+                          id={`role-option-${role.m_roles_id}`}
+                          aria-label={role.name}
                           checked={checked}
                           disabled={isSubmitting}
                           onCheckedChange={(state) => {

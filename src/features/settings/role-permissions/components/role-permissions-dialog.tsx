@@ -2,15 +2,12 @@ import { type FormEvent, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
 import type { Permission, RolePermissionSummary } from '@/types/api'
-import { getErrorMessage } from '@/api/errors'
-import { setRolePermissions } from '@/api/services/access'
-import { useAuthStore } from '@/stores/auth-store'
 import {
   type RolePermissionsFormValues,
   createRolePermissionsSchema,
 } from '@/validators/access'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import {
@@ -18,13 +15,13 @@ import {
   type EntityCheckboxItem,
 } from '@/components/entity-checkbox-list'
 import { FormDialog } from '@/components/form-dialog'
+import { useSetRolePermissionsMutation } from '../hooks/use-role-permissions-mutations'
 
 interface RolePermissionsDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   role?: RolePermissionSummary | null
   permissions: Permission[]
-  onSaved: () => Promise<void> | void
 }
 
 export function RolePermissionsDialog({
@@ -32,14 +29,13 @@ export function RolePermissionsDialog({
   onOpenChange,
   role,
   permissions,
-  onSaved,
 }: RolePermissionsDialogProps) {
-  const { t, i18n } = useTranslation('settings')
-  const refreshMe = useAuthStore((state) => state.refreshMe)
+  const { t } = useTranslation('settings')
+  const setRolePermissionsMutation = useSetRolePermissionsMutation()
   const isSuperAdmin = Boolean(role?.is_super_admin)
 
   const form = useForm<RolePermissionsFormValues>({
-    resolver: zodResolver(createRolePermissionsSchema()),
+    resolver: zodResolver(createRolePermissionsSchema(t)),
     defaultValues: {
       permissions: [],
     },
@@ -53,7 +49,8 @@ export function RolePermissionsDialog({
     form.reset({
       permissions: [...(role?.permission_ids ?? [])],
     })
-  }, [form, i18n.language, open, role])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, open, role?.m_roles_id])
 
   const permissionItems = useMemo<EntityCheckboxItem[]>(() => {
     const assignedIds = new Set(role?.permission_ids ?? [])
@@ -83,20 +80,21 @@ export function RolePermissionsDialog({
     void form.handleSubmit(
       async (values) => {
         try {
-          await setRolePermissions(role.m_roles_id, values.permissions)
-          toast.success(t('rolePermissions.toast.updated'))
-          await onSaved()
+          await setRolePermissionsMutation.mutateAsync({
+            roleId: role.m_roles_id,
+            permissions: values.permissions,
+          })
           onOpenChange(false)
-          await refreshMe().catch(() => {})
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
+          if (mapped) {
+            requestAnimationFrame(() => focusFirstInvalidField(formElement))
+            return
+          }
           form.setError('root', {
             type: 'server',
             message: getErrorMessage(err, t('rolePermissions.toast.saveError')),
           })
-          if (mapped) {
-            requestAnimationFrame(() => focusFirstInvalidField(formElement))
-          }
         }
       },
       () => {
@@ -117,7 +115,7 @@ export function RolePermissionsDialog({
       description={t('rolePermissions.editDesc')}
       formId='role-permissions-form'
       submitLabel={t('rolePermissions.saveAction')}
-      submitting={isSubmitting}
+      submitting={isSubmitting || setRolePermissionsMutation.isPending}
       size='lg'
       scrollBody={false}
     >
@@ -151,7 +149,11 @@ export function RolePermissionsDialog({
                 items={permissionItems}
                 value={field.value}
                 onChange={field.onChange}
-                disabled={isSubmitting || isSuperAdmin}
+                disabled={
+                  isSubmitting ||
+                  setRolePermissionsMutation.isPending ||
+                  isSuperAdmin
+                }
                 searchPlaceholder={t('rolePermissions.searchPermissions')}
                 emptyText={t('rolePermissions.emptyPermissions')}
               />

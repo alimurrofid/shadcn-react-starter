@@ -2,15 +2,12 @@ import { type FormEvent, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
 import type { Permission, UserAccess } from '@/types/api'
-import { getErrorMessage } from '@/api/errors'
-import { setUserAccess } from '@/api/services/access'
-import { useAuthStore } from '@/stores/auth-store'
 import {
   type UserAccessFormValues,
   createUserAccessSchema,
 } from '@/validators/access'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import {
@@ -18,13 +15,13 @@ import {
   type EntityCheckboxItem,
 } from '@/components/entity-checkbox-list'
 import { FormDialog } from '@/components/form-dialog'
+import { useSetUserAccessMutation } from '../hooks/use-user-access-mutations'
 
 interface UserDirectPermissionDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   userAccess?: UserAccess | null
   permissions: Permission[]
-  onSaved: () => Promise<void> | void
 }
 
 export function UserDirectPermissionDialog({
@@ -32,17 +29,12 @@ export function UserDirectPermissionDialog({
   onOpenChange,
   userAccess,
   permissions,
-  onSaved,
 }: UserDirectPermissionDialogProps) {
-  const { t, i18n } = useTranslation('settings')
-  const currentUserId = useAuthStore((state) => state.user?.m_users_id)
-  const refreshMe = useAuthStore((state) => state.refreshMe)
-
-  const isSelf =
-    currentUserId !== undefined && userAccess?.m_users_id === currentUserId
+  const { t } = useTranslation('settings')
+  const setUserAccessMutation = useSetUserAccessMutation()
 
   const form = useForm<UserAccessFormValues>({
-    resolver: zodResolver(createUserAccessSchema()),
+    resolver: zodResolver(createUserAccessSchema(t)),
     defaultValues: {
       roles: [],
       direct_permissions: [],
@@ -58,7 +50,8 @@ export function UserDirectPermissionDialog({
       roles: userAccess?.roles.map((role) => role.m_roles_id) ?? [],
       direct_permissions: [...(userAccess?.direct_permission_ids ?? [])],
     })
-  }, [form, i18n.language, open, userAccess])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, open, userAccess?.m_users_id])
 
   const permissionItems = useMemo<EntityCheckboxItem[]>(() => {
     const assignedIds = new Set(userAccess?.direct_permission_ids ?? [])
@@ -88,18 +81,21 @@ export function UserDirectPermissionDialog({
     void form.handleSubmit(
       async (values) => {
         try {
-          await setUserAccess(userAccess.m_users_id, {
-            roles: userAccess.roles.map((role) => role.m_roles_id),
-            direct_permissions: values.direct_permissions,
+          await setUserAccessMutation.mutateAsync({
+            userId: userAccess.m_users_id,
+            payload: {
+              roles: userAccess.roles.map((role) => role.m_roles_id),
+              direct_permissions: values.direct_permissions,
+            },
+            successMessage: t('userAccess.toast.permissionsUpdated'),
           })
-          toast.success(t('userAccess.toast.permissionsUpdated'))
-          await onSaved()
           onOpenChange(false)
-          if (isSelf) {
-            await refreshMe().catch(() => {})
-          }
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
+          if (mapped) {
+            requestAnimationFrame(() => focusFirstInvalidField(formElement))
+            return
+          }
           form.setError('root', {
             type: 'server',
             message: getErrorMessage(
@@ -107,9 +103,6 @@ export function UserDirectPermissionDialog({
               t('userAccess.toast.permissionsError')
             ),
           })
-          if (mapped) {
-            requestAnimationFrame(() => focusFirstInvalidField(formElement))
-          }
         }
       },
       () => {
@@ -132,7 +125,7 @@ export function UserDirectPermissionDialog({
       description={t('userAccess.directPermsDialogDesc')}
       formId='user-direct-permission-form'
       submitLabel={t('userAccess.savePermissionsAction')}
-      submitting={isSubmitting}
+      submitting={isSubmitting || setUserAccessMutation.isPending}
       size='lg'
       scrollBody={false}
     >
