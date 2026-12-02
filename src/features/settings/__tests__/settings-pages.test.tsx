@@ -326,7 +326,8 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await userEvent.click(page.getByRole('menuitem', { name: 'Asc' }))
     await vi.waitFor(() =>
       expect(rolesService.listRoles).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'description', dir: 'asc' })
+        expect.objectContaining({ sort: 'description', dir: 'asc' }),
+        expect.anything()
       )
     )
     expect(
@@ -337,7 +338,8 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await userEvent.click(page.getByRole('menuitem', { name: 'Desc' }))
     await vi.waitFor(() =>
       expect(rolesService.listRoles).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'description', dir: 'desc' })
+        expect.objectContaining({ sort: 'description', dir: 'desc' }),
+        expect.anything()
       )
     )
     expect(
@@ -365,7 +367,8 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await userEvent.click(page.getByRole('menuitem', { name: 'Asc' }))
     await vi.waitFor(() =>
       expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'description', dir: 'asc' })
+        expect.objectContaining({ sort: 'description', dir: 'asc' }),
+        expect.anything()
       )
     )
     expect(
@@ -376,7 +379,8 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     await userEvent.click(page.getByRole('menuitem', { name: 'Desc' }))
     await vi.waitFor(() =>
       expect(permissionsService.listPermissions).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'description', dir: 'desc' })
+        expect.objectContaining({ sort: 'description', dir: 'desc' }),
+        expect.anything()
       )
     )
     expect(
