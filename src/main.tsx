@@ -16,7 +16,7 @@ import {
   useAuthStore,
 } from '@/stores/auth-store'
 import { hydrateThemeDocument } from '@/stores/theme-store'
-import { handleServerError } from '@/lib/handle-server-error'
+import { reportError } from '@/lib/error-reporting'
 import { sanitizeRedirect } from '@/lib/redirect'
 import { envError } from '@/utils/env'
 import { LOGIN_PATH } from '@/constants/app'
@@ -45,15 +45,6 @@ const queryClient = new QueryClient({
       },
       refetchOnWindowFocus: import.meta.env.PROD,
       staleTime: 5 * 60 * 1000,
-    },
-    mutations: {
-      onError: (error) => {
-        handleServerError(error)
-
-        if (isApiError(error) && error.status === 304) {
-          toast.error(i18n.t('common:toast.noContent'))
-        }
-      },
     },
   },
   queryCache: new QueryCache({
@@ -107,6 +98,7 @@ registerSessionClearedHandler(() => {
 })
 
 registerApiClientHandlers({
+  getLocale: () => i18n.language,
   onAuthContext: (context) => {
     useAuthStore.getState().setAuthContext(context)
   },
@@ -131,7 +123,14 @@ registerApiClientHandlers({
 async function bootstrapApp() {
   hydrateThemeDocument()
 
-  if (USE_MOCK) {
+  window.addEventListener('unhandledrejection', (event) => {
+    reportError(event.reason, { source: 'unhandledrejection' })
+  })
+  window.addEventListener('error', (event) => {
+    reportError(event.error ?? event.message, { source: 'window-error' })
+  })
+
+  if (import.meta.env.DEV && USE_MOCK) {
     const { worker } = await import('@/mocks/browser')
     await worker.start({ onUnhandledFrame: 'bypass' })
   }

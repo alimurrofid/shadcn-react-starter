@@ -5,6 +5,19 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import { playwright } from '@vitest/browser-playwright'
+import { rmSync } from 'node:fs'
+
+function removeMockWorkerFromProduction() {
+  return {
+    name: 'remove-mock-worker-from-production',
+    apply: 'build' as const,
+    closeBundle() {
+      rmSync(path.resolve(import.meta.dirname, 'dist/mockServiceWorker.js'), {
+        force: true,
+      })
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,12 +28,40 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
+    removeMockWorkerFromProduction(),
   ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
     dedupe: ['react', 'react-dom'],
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules[/](react|react-dom|scheduler)[/]/,
+            },
+            {
+              name: 'vendor-tanstack',
+              test: /node_modules[/]@tanstack[/]/,
+            },
+            {
+              name: 'vendor-charts',
+              test: /node_modules[/](recharts|d3-[^/]+|victory-vendor)[/]/,
+            },
+            {
+              name: 'vendor-i18n',
+              test: /node_modules[/](i18next|react-i18next)[/]/,
+            },
+          ],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 700,
   },
   optimizeDeps: {
     include: [
