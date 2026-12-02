@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { applyThemeToDocument } from '@/lib/theme'
 import { DEFAULT_COLOR_MODE } from '@/constants/app'
 import {
   type ColorMode,
@@ -8,7 +9,6 @@ import {
   type ThemePreset,
   type ThemeRadius,
 } from '@/constants/themes'
-import { applyThemeToDocument } from '@/hooks/use-system-theme'
 
 export const DEFAULT_THEME_PRESET: ThemePreset = 'default'
 export const DEFAULT_THEME_RADIUS: ThemeRadius = 0.625
