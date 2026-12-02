@@ -11,15 +11,21 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
   const [offset, setOffset] = useState(0)
 
   useEffect(() => {
+    let frame = 0
     const onScroll = () => {
-      setOffset(document.body.scrollTop || document.documentElement.scrollTop)
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        setOffset(document.body.scrollTop || document.documentElement.scrollTop)
+      })
     }
 
-    // Add scroll listener to the body
     document.addEventListener('scroll', onScroll, { passive: true })
 
-    // Clean up the event listener on unmount
-    return () => document.removeEventListener('scroll', onScroll)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      document.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (

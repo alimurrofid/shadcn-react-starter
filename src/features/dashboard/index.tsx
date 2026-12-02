@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { lazy, Suspense, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -12,11 +12,10 @@ import {
   Shield,
   Users,
 } from 'lucide-react'
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
-import { getErrorMessage } from '@/api/errors'
 import { queryKeys } from '@/api/query-keys'
 import { getDashboardSummary } from '@/api/services/dashboard'
 import { useAuthStore } from '@/stores/auth-store'
+import { getErrorMessage } from '@/lib/error-message'
 import { formatNumber, formatPercent } from '@/lib/formatters'
 import { Button } from '@/components/ui/button'
 import {
@@ -26,12 +25,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from '@/components/ui/chart'
+import type { ChartConfig } from '@/components/ui/chart'
 import {
   Empty,
   EmptyDescription,
@@ -42,6 +36,8 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { BasicPage } from '@/components/global-layout/basic-page'
 import { Main } from '@/components/layout/main'
+
+const DashboardChart = lazy(() => import('./components/dashboard-chart'))
 
 export function Dashboard() {
   const { t } = useTranslation(['dashboard', 'errors', 'common'])
@@ -56,7 +52,7 @@ export function Dashboard() {
     refetch,
   } = useQuery({
     queryKey: queryKeys.dashboard.summary,
-    queryFn: getDashboardSummary,
+    queryFn: ({ signal }) => getDashboardSummary(signal),
     enabled: canView,
   })
 
@@ -309,34 +305,9 @@ export function Dashboard() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <ChartContainer config={chartConfig} className='h-72 w-full'>
-                    <BarChart data={chartData}>
-                      <CartesianGrid vertical={false} />
-                      <XAxis
-                        dataKey='module'
-                        tickLine={false}
-                        axisLine={false}
-                        fontSize={12}
-                      />
-                      <YAxis
-                        allowDecimals={false}
-                        tickLine={false}
-                        axisLine={false}
-                        fontSize={12}
-                      />
-                      <ChartTooltip content={<ChartTooltipContent />} />
-                      <Bar
-                        dataKey='total'
-                        fill='var(--color-total)'
-                        radius={[4, 4, 0, 0]}
-                      />
-                      <Bar
-                        dataKey='active'
-                        fill='var(--color-active)'
-                        radius={[4, 4, 0, 0]}
-                      />
-                    </BarChart>
-                  </ChartContainer>
+                  <Suspense fallback={<Skeleton className='h-72 w-full' />}>
+                    <DashboardChart data={chartData} config={chartConfig} />
+                  </Suspense>
                 </CardContent>
               </Card>
 

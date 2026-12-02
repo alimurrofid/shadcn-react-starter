@@ -48,6 +48,12 @@ function writeStoredVisibility(
   }
 }
 
+function getStorageKey(): string {
+  if (typeof window === 'undefined') return 'data-table-visibility:default'
+  const routeKey = window.location.pathname.replace(/\/\d+(?=\/|$)/g, '/:id')
+  return `data-table-visibility:${routeKey}`
+}
+
 function getColumnLabel<TData extends RowData>(
   column: DataTableColumn<TData, unknown>
 ): string {
@@ -69,10 +75,7 @@ export function DataTableViewOptions<TData extends RowData>({
 }: DataTableViewOptionsProps<TData>) {
   const { t } = useTranslation('table')
   const dataTableContext = useDataTableContext()
-  const storageKey =
-    typeof window !== 'undefined'
-      ? `data-table-visibility:${window.location.pathname}`
-      : 'data-table-visibility:default'
+  const storageKey = getStorageKey()
 
   const [, setVersion] = useState(0)
 
