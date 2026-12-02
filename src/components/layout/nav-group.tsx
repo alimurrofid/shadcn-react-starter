@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { SidebarNavNode } from '@/lib/menu-tree'
 import { cn } from '@/lib/utils'
@@ -28,6 +27,7 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { DynamicLink } from '@/components/navigation/dynamic-link'
 
 interface NavGroupProps {
   items: SidebarNavNode[]
@@ -91,10 +91,10 @@ export function NavGroup({
                   isActive={isRouteActive(item.url)}
                   tooltip={item.title}
                 >
-                  <Link to={item.url as never} onClick={closeMobile}>
+                  <DynamicLink to={item.url} onClick={closeMobile}>
                     <Icon />
                     <span>{item.title}</span>
-                  </Link>
+                  </DynamicLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )
@@ -139,8 +139,8 @@ export function NavGroup({
                       if (!child.url) return null
                       return (
                         <DropdownMenuItem key={child.id} asChild>
-                          <Link
-                            to={child.url as never}
+                          <DynamicLink
+                            to={child.url}
                             className={cn(
                               'transition-colors [&>svg]:transition-colors hover:[&>svg]:text-primary',
                               isRouteActive(child.url) &&
@@ -151,7 +151,7 @@ export function NavGroup({
                             <span className='max-w-52 text-wrap'>
                               {child.title}
                             </span>
-                          </Link>
+                          </DynamicLink>
                         </DropdownMenuItem>
                       )
                     })}
@@ -187,13 +187,10 @@ export function NavGroup({
                             asChild
                             isActive={isRouteActive(subItem.url)}
                           >
-                            <Link
-                              to={subItem.url as never}
-                              onClick={closeMobile}
-                            >
+                            <DynamicLink to={subItem.url} onClick={closeMobile}>
                               <SubIcon />
                               <span>{subItem.title}</span>
-                            </Link>
+                            </DynamicLink>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       )

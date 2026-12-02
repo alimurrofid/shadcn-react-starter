@@ -7,6 +7,7 @@ function throwRedirectTarget(target: string): never {
   if (target.includes('?') || target.includes('#')) {
     throw redirect({ href: target, replace: true })
   }
+  // Runtime target derived from a sanitized redirect parameter.
   throw redirect({ to: target as never, replace: true })
 }
 

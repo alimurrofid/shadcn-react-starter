@@ -1,9 +1,10 @@
 import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useRouterState } from '@tanstack/react-router'
+import { useRouterState } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth-store'
 import { findMenuTrail } from '@/lib/menu-tree'
+import { DynamicLink } from '@/components/navigation/dynamic-link'
 
 interface BreadcrumbsProps {
   current?: string
@@ -55,12 +56,12 @@ export function Breadcrumbs({ current }: BreadcrumbsProps) {
               <ChevronRight className='size-3.5 shrink-0 text-muted-foreground/60' />
             )}
             {item.url && !isLast ? (
-              <Link
-                to={item.url as never}
+              <DynamicLink
+                to={item.url}
                 className='transition-colors hover:text-foreground'
               >
                 {item.title}
-              </Link>
+              </DynamicLink>
             ) : (
               <span
                 aria-current={isLast ? 'page' : undefined}

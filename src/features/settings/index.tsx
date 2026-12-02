@@ -19,5 +19,5 @@ export function SettingsIndexRedirect() {
     SETTINGS_ROUTE_CANDIDATES.find((item) => hasPermission(item.permission))
       ?.to ?? '/settings/profile'
 
-  return <Navigate to={target as never} replace />
+  return <Navigate to={target} replace />
 }

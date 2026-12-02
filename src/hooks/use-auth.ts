@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import type { LoginRequest } from '@/types/api'
 import { useAuthStore } from '@/stores/auth-store'
+import { navigateToInternalUrl } from '@/lib/navigate'
 import { sanitizeRedirect } from '@/lib/redirect'
 import { LOGIN_PATH } from '@/constants/app'
 
@@ -30,11 +31,7 @@ export function useAuth() {
       const context = await storeLogin(payload)
       toast.success(t('signIn.success'))
       const target = sanitizeRedirect(redirectTo)
-      if (target.includes('?') || target.includes('#')) {
-        await navigate({ href: target, replace: true })
-      } else {
-        await navigate({ to: target as never, replace: true })
-      }
+      await navigateToInternalUrl(navigate, target, { replace: true })
       return context
     },
     [navigate, storeLogin, t]
