@@ -3,10 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import type { Role } from '@/types/api'
+import type { CreateRoleRequest, Role, UpdateRoleRequest } from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
-import { getErrorMessage } from '@/api/errors'
-import { createRole, updateRole } from '@/api/services/roles'
 import {
   type RoleFormValues,
   createRoleFormSchema,
@@ -14,8 +12,10 @@ import {
   toRoleFormValues,
   toUpdateRolePayload,
 } from '@/validators/role'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
+import type { ResourceMutations } from '@/hooks/use-resource-mutations'
 import {
   Form,
   FormControl,
@@ -33,7 +33,12 @@ interface RoleFormDialogProps {
   onOpenChange: (open: boolean) => void
   mode: FormDialogMode
   role?: Role | null
-  onSaved: () => Promise<void> | void
+  mutations: ResourceMutations<
+    Role,
+    CreateRoleRequest,
+    UpdateRoleRequest,
+    number
+  >
 }
 
 export function RoleFormDialog({
@@ -41,24 +46,26 @@ export function RoleFormDialog({
   onOpenChange,
   mode,
   role,
-  onSaved,
+  mutations,
 }: RoleFormDialogProps) {
-  const { t, i18n } = useTranslation('settings')
+  const { t } = useTranslation('settings')
   const isView = mode === 'view'
 
   const form = useForm<RoleFormValues>({
-    resolver: zodResolver(createRoleFormSchema()),
+    resolver: zodResolver(createRoleFormSchema(t)),
     defaultValues: toRoleFormValues(role),
   })
 
   const { isSubmitting } = form.formState
   const generalError = form.formState.errors.root?.message ?? ''
-  const disabled = isView || isSubmitting
+  const isMutating = mutations.create.isPending || mutations.update.isPending
+  const disabled = isView || isSubmitting || isMutating
 
   useEffect(() => {
     if (!open) return
     form.reset(toRoleFormValues(mode === 'create' ? null : role))
-  }, [form, i18n.language, mode, open, role])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, mode, open, role?.m_roles_id])
 
   const title =
     mode === 'create'
@@ -83,7 +90,7 @@ export function RoleFormDialog({
       async (values) => {
         try {
           if (mode === 'create') {
-            await createRole(toCreateRolePayload(values))
+            await mutations.create.mutateAsync(toCreateRolePayload(values, t))
             toast.success(t('roles.toast.created'))
           } else {
             if (!role) {
@@ -93,13 +100,15 @@ export function RoleFormDialog({
               })
               return
             }
-            await updateRole(role.m_roles_id, toUpdateRolePayload(values))
+            await mutations.update.mutateAsync({
+              id: role.m_roles_id,
+              payload: toUpdateRolePayload(values, t),
+            })
             toast.success(t('roles.toast.updated'))
           }
-          await onSaved()
           onOpenChange(false)
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -128,7 +137,7 @@ export function RoleFormDialog({
           ? t('roles.form.saveCreate')
           : t('roles.form.saveEdit')
       }
-      submitting={isSubmitting}
+      submitting={isSubmitting || isMutating}
       readOnly={isView}
       size='md'
     >
