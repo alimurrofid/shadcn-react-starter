@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
-import { setAppLocale } from '@/plugins/i18n/setup'
+import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import { createRolePermissionsSchema, createUserAccessSchema } from '../access'
 import {
   createMenuFormSchema,
@@ -29,7 +29,7 @@ describe('settings validators', () => {
   })
 
   it('validates and transforms profile and password schemas', () => {
-    const profileForm = createProfileFormSchema()
+    const profileForm = createProfileFormSchema(i18n.t)
     expect(
       profileForm.safeParse({
         name: 'Admin Utama',
@@ -41,13 +41,16 @@ describe('settings validators', () => {
     ).toBe(true)
 
     expect(
-      toProfilePayload({
-        name: ' Admin Utama ',
-        username: ' Admin.One ',
-        email: '',
-        phone: ' ',
-        address: '',
-      })
+      toProfilePayload(
+        {
+          name: ' Admin Utama ',
+          username: ' Admin.One ',
+          email: '',
+          phone: ' ',
+          address: '',
+        },
+        i18n.t
+      )
     ).toEqual({
       name: 'Admin Utama',
       username: 'admin.one',
@@ -56,7 +59,7 @@ describe('settings validators', () => {
       address: null,
     })
 
-    const mismatch = createPasswordSchema().safeParse({
+    const mismatch = createPasswordSchema(i18n.t).safeParse({
       current_password: 'old-password',
       password: 'new-strong-password',
       password_confirmation: 'different-password',
@@ -71,7 +74,7 @@ describe('settings validators', () => {
 
   it('validates user create vs edit password requirements', () => {
     expect(
-      createUserFormSchema('create').safeParse({
+      createUserFormSchema(i18n.t, 'create').safeParse({
         name: 'Budi',
         username: 'budi',
         email: '',
@@ -83,7 +86,7 @@ describe('settings validators', () => {
     ).toBe(false)
 
     expect(
-      createUserFormSchema('edit').safeParse({
+      createUserFormSchema(i18n.t, 'edit').safeParse({
         name: 'Budi',
         username: 'budi',
         email: '',
@@ -95,33 +98,39 @@ describe('settings validators', () => {
     ).toBe(true)
 
     expect(
-      toCreateUserPayload({
-        name: 'Budi',
-        username: 'Budi.Santoso',
-        email: 'budi@example.com',
-        phone: '',
-        address: '',
-        password: 'super-secret-password',
-        is_active: true,
-      }).username
+      toCreateUserPayload(
+        {
+          name: 'Budi',
+          username: 'Budi.Santoso',
+          email: 'budi@example.com',
+          phone: '',
+          address: '',
+          password: 'super-secret-password',
+          is_active: true,
+        },
+        i18n.t
+      ).username
     ).toBe('budi.santoso')
 
     expect(
-      toUpdateUserPayload({
-        name: 'Budi',
-        username: 'budi',
-        email: '',
-        phone: '',
-        address: '',
-        password: '',
-        is_active: false,
-      }).password
+      toUpdateUserPayload(
+        {
+          name: 'Budi',
+          username: 'budi',
+          email: '',
+          phone: '',
+          address: '',
+          password: '',
+          is_active: false,
+        },
+        i18n.t
+      ).password
     ).toBeUndefined()
   })
 
   it('validates and normalizes role, permission, menu, and access schemas', () => {
     expect(
-      createRoleFormSchema().safeParse({
+      createRoleFormSchema(i18n.t).safeParse({
         code: 'a',
         name: 'A',
         description: '',
@@ -129,12 +138,15 @@ describe('settings validators', () => {
       }).success
     ).toBe(false)
     expect(
-      toCreateRolePayload({
-        code: ' OPERATOR ',
-        name: 'Operator',
-        description: '',
-        is_active: true,
-      })
+      toCreateRolePayload(
+        {
+          code: ' OPERATOR ',
+          name: 'Operator',
+          description: '',
+          is_active: true,
+        },
+        i18n.t
+      )
     ).toEqual({
       code: 'operator',
       name: 'Operator',
@@ -143,7 +155,7 @@ describe('settings validators', () => {
     })
 
     expect(
-      createPermissionFormSchema().safeParse({
+      createPermissionFormSchema(i18n.t).safeParse({
         code: 'products.export',
         name: 'Export Products',
         group_name: 'products',
@@ -152,7 +164,7 @@ describe('settings validators', () => {
       }).success
     ).toBe(true)
     expect(
-      createPermissionFormSchema().safeParse({
+      createPermissionFormSchema(i18n.t).safeParse({
         code: 'products.export',
         name: 'Export Products',
         group_name: '',
@@ -161,13 +173,16 @@ describe('settings validators', () => {
       }).success
     ).toBe(false)
     expect(
-      toCreatePermissionPayload({
-        code: 'PRODUCTS.EXPORT',
-        name: 'Export Products',
-        group_name: 'products',
-        description: '',
-        is_active: true,
-      })
+      toCreatePermissionPayload(
+        {
+          code: 'PRODUCTS.EXPORT',
+          name: 'Export Products',
+          group_name: 'products',
+          description: '',
+          is_active: true,
+        },
+        i18n.t
+      )
     ).toMatchObject({
       code: 'products.export',
       group_name: 'products',
@@ -175,7 +190,7 @@ describe('settings validators', () => {
     })
 
     expect(
-      createMenuFormSchema().safeParse({
+      createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
         name: 'Produk',
         url: 'products',
@@ -188,7 +203,7 @@ describe('settings validators', () => {
     ).toBe(false)
 
     expect(
-      createMenuFormSchema().safeParse({
+      createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
         name: 'Produk',
         url: '/products',
@@ -201,7 +216,7 @@ describe('settings validators', () => {
     ).toBe(false)
 
     expect(
-      createMenuFormSchema().safeParse({
+      createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
         name: 'Produk',
         url: '/products',
@@ -216,14 +231,17 @@ describe('settings validators', () => {
     const defaults = toMenuFormValues(null)
     expect(defaults.permission_id).toBe('')
     expect(
-      toCreateMenuPayload({
-        ...defaults,
-        code: 'REPORTS',
-        name: 'Reports',
-        url: '/reports',
-        permission_id: '2',
-        sort_order: '3',
-      })
+      toCreateMenuPayload(
+        {
+          ...defaults,
+          code: 'REPORTS',
+          name: 'Reports',
+          url: '/reports',
+          permission_id: '2',
+          sort_order: '3',
+        },
+        i18n.t
+      )
     ).toEqual({
       code: 'reports',
       name: 'Reports',
@@ -236,10 +254,11 @@ describe('settings validators', () => {
     })
 
     expect(
-      createRolePermissionsSchema().safeParse({ permissions: [1, 2] }).success
+      createRolePermissionsSchema(i18n.t).safeParse({ permissions: [1, 2] })
+        .success
     ).toBe(true)
     expect(
-      createUserAccessSchema().safeParse({
+      createUserAccessSchema(i18n.t).safeParse({
         roles: [1],
         direct_permissions: [2, 3],
       }).success

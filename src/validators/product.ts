@@ -1,7 +1,11 @@
 import { z } from 'zod'
 import type { CreateProductRequest, Product } from '@/types/api'
-import { i18n } from '@/plugins/i18n/setup'
-import { optionalInputText, optionalText, requiredText } from './common'
+import {
+  type Translate,
+  optionalInputText,
+  optionalText,
+  requiredText,
+} from './common'
 
 export interface ProductFormValues {
   code: string
@@ -15,101 +19,108 @@ export interface ProductFormValues {
   is_active: boolean
 }
 
-export function createProductFormSchema() {
-  const priceLabel = i18n.t('products:columns.price')
-  const stockLabel = i18n.t('products:columns.stock')
+function priceLabel(t: Translate) {
+  return t('products:columns.price')
+}
+
+function stockLabel(t: Translate) {
+  return t('products:columns.stock')
+}
+
+export function createProductFormSchema(t: Translate) {
+  const price = priceLabel(t)
+  const stock = stockLabel(t)
 
   return z.object({
-    code: requiredText(i18n.t('products:columns.code'), 50),
-    name: requiredText(i18n.t('products:columns.name'), 150),
-    brand: requiredText(i18n.t('products:columns.brand'), 100),
-    category: requiredText(i18n.t('products:columns.category'), 100),
-    unit: requiredText(i18n.t('products:columns.unit'), 30),
+    code: requiredText(t, t('products:columns.code'), 50),
+    name: requiredText(t, t('products:columns.name'), 150),
+    brand: requiredText(t, t('products:columns.brand'), 100),
+    category: requiredText(t, t('products:columns.category'), 100),
+    unit: requiredText(t, t('products:columns.unit'), 30),
     description: optionalInputText(
-      i18n.t('products:form.descriptionLabel'),
+      t,
+      t('products:form.descriptionLabel'),
       5000
     ),
     price: z
       .string()
       .trim()
-      .min(1, i18n.t('common:validation.required', { field: priceLabel }))
+      .min(1, t('common:validation.required', { field: price }))
       .refine(
         (value) => Number.isFinite(Number(value)),
-        i18n.t('common:validation.numberInvalid', { field: priceLabel })
+        t('common:validation.numberInvalid', { field: price })
       )
       .refine(
         (value) => Number(value) >= 0,
-        i18n.t('common:validation.minZero', { field: priceLabel })
+        t('common:validation.minZero', { field: price })
       )
       .refine(
         (value) => Number(value) <= 9999999999999.99,
-        i18n.t('common:validation.maxNumber', { field: priceLabel })
+        t('common:validation.maxNumber', { field: price })
       ),
     stock: z
       .string()
       .trim()
-      .min(1, i18n.t('common:validation.required', { field: stockLabel }))
+      .min(1, t('common:validation.required', { field: stock }))
       .refine(
         (value) => Number.isFinite(Number(value)),
-        i18n.t('common:validation.numberInvalid', { field: stockLabel })
+        t('common:validation.numberInvalid', { field: stock })
       )
       .refine(
         (value) => Number.isInteger(Number(value)),
-        i18n.t('common:validation.integerInvalid', { field: stockLabel })
+        t('common:validation.integerInvalid', { field: stock })
       )
       .refine(
         (value) => Number(value) >= 0,
-        i18n.t('common:validation.minZero', { field: stockLabel })
+        t('common:validation.minZero', { field: stock })
       ),
     is_active: z.boolean(),
   })
 }
 
-export function createProductSchema() {
-  const priceLabel = i18n.t('products:columns.price')
-  const stockLabel = i18n.t('products:columns.stock')
+export function createProductSchema(t: Translate) {
+  const price = priceLabel(t)
+  const stock = stockLabel(t)
 
   return z.object({
-    code: requiredText(i18n.t('products:columns.code'), 50),
-    name: requiredText(i18n.t('products:columns.name'), 150),
-    brand: requiredText(i18n.t('products:columns.brand'), 100),
-    category: requiredText(i18n.t('products:columns.category'), 100),
-    unit: requiredText(i18n.t('products:columns.unit'), 30),
-    description: optionalText(i18n.t('products:form.descriptionLabel'), 5000),
+    code: requiredText(t, t('products:columns.code'), 50),
+    name: requiredText(t, t('products:columns.name'), 150),
+    brand: requiredText(t, t('products:columns.brand'), 100),
+    category: requiredText(t, t('products:columns.category'), 100),
+    unit: requiredText(t, t('products:columns.unit'), 30),
+    description: optionalText(t, t('products:form.descriptionLabel'), 5000),
     price: z
       .string()
       .trim()
-      .min(1, i18n.t('common:validation.required', { field: priceLabel }))
+      .min(1, t('common:validation.required', { field: price }))
       .refine(
         (value) => Number.isFinite(Number(value)),
-        i18n.t('common:validation.numberInvalid', { field: priceLabel })
+        t('common:validation.numberInvalid', { field: price })
       )
       .transform((value) => Number(value))
       .pipe(
         z
           .number()
-          .min(0, i18n.t('common:validation.minZero', { field: priceLabel }))
+          .min(0, t('common:validation.minZero', { field: price }))
           .max(
             9999999999999.99,
-            i18n.t('common:validation.maxNumber', { field: priceLabel })
+            t('common:validation.maxNumber', { field: price })
           )
       ),
     stock: z
       .string()
       .trim()
-      .min(1, i18n.t('common:validation.required', { field: stockLabel }))
+      .min(1, t('common:validation.required', { field: stock }))
       .refine(
         (value) => Number.isFinite(Number(value)),
-        i18n.t('common:validation.numberInvalid', { field: stockLabel })
+        t('common:validation.numberInvalid', { field: stock })
       )
       .transform((value) => Number(value))
       .pipe(
         z
           .number()
-          .int(
-            i18n.t('common:validation.integerInvalid', { field: stockLabel })
-          )
-          .min(0, i18n.t('common:validation.minZero', { field: stockLabel }))
+          .int(t('common:validation.integerInvalid', { field: stock }))
+          .min(0, t('common:validation.minZero', { field: stock }))
       ),
     is_active: z.boolean(),
   })
@@ -132,7 +143,9 @@ export function toProductFormValues(
 }
 
 export function toProductPayload(
-  values: ProductFormValues
+  values: ProductFormValues,
+  t: Translate
 ): CreateProductRequest {
-  return createProductSchema().parse(values)
+  const payload = createProductSchema(t).parse(values)
+  return payload satisfies CreateProductRequest
 }

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { i18n } from '@/plugins/i18n/setup'
+import type { Translate } from './common'
 
 export interface RolePermissionsFormValues {
   permissions: number[]
@@ -10,31 +10,31 @@ export interface UserAccessFormValues {
   direct_permissions: number[]
 }
 
-export function createRolePermissionsSchema() {
+export function createRolePermissionsSchema(t: Translate) {
   return z.object({
     permissions: z.array(z.number().int()).max(
       500,
-      i18n.t('common:validation.maxItems', {
-        field: i18n.t('settings:rolePermissions.permissionsFieldLabel'),
+      t('common:validation.maxItems', {
+        field: t('settings:rolePermissions.permissionsFieldLabel'),
         max: 500,
       })
     ),
   })
 }
 
-export function createUserAccessSchema() {
+export function createUserAccessSchema(t: Translate) {
   return z.object({
     roles: z.array(z.number().int()).max(
       50,
-      i18n.t('common:validation.maxItems', {
-        field: i18n.t('settings:userAccess.rolesLabel'),
+      t('common:validation.maxItems', {
+        field: t('settings:userAccess.rolesLabel'),
         max: 50,
       })
     ),
     direct_permissions: z.array(z.number().int()).max(
       100,
-      i18n.t('common:validation.maxItems', {
-        field: i18n.t('settings:userAccess.directPermissionsLabel'),
+      t('common:validation.maxItems', {
+        field: t('settings:userAccess.directPermissionsLabel'),
         max: 100,
       })
     ),

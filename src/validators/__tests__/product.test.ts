@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
-import { setAppLocale } from '@/plugins/i18n/setup'
+import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import {
   createProductSchema,
   toProductFormValues,
@@ -13,17 +13,20 @@ describe('product validator', () => {
   })
 
   it('normalizes optional description blank string to null and parses numeric price/stock', () => {
-    const payload = toProductPayload({
-      code: ' SKU-999 ',
-      name: ' Kopi Robusta ',
-      brand: ' Kapal Api ',
-      category: ' Minuman ',
-      unit: 'bag',
-      description: '',
-      price: '25000',
-      stock: '15',
-      is_active: true,
-    })
+    const payload = toProductPayload(
+      {
+        code: ' SKU-999 ',
+        name: ' Kopi Robusta ',
+        brand: ' Kapal Api ',
+        category: ' Minuman ',
+        unit: 'bag',
+        description: '',
+        price: '25000',
+        stock: '15',
+        is_active: true,
+      },
+      i18n.t
+    )
 
     expect(payload).toEqual({
       code: 'SKU-999',
@@ -39,7 +42,7 @@ describe('product validator', () => {
   })
 
   it('rejects negative price, decimal stock, and missing required fields', () => {
-    const result = createProductSchema().safeParse({
+    const result = createProductSchema(i18n.t).safeParse({
       code: '',
       name: '',
       brand: '',

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { CreateRoleRequest, Role, UpdateRoleRequest } from '@/types/api'
-import { i18n } from '@/plugins/i18n/setup'
 import {
+  type Translate,
   normalizedCodeInputSchema,
   normalizedCodeSchema,
   optionalInputText,
@@ -16,28 +16,31 @@ export interface RoleFormValues {
   is_active: boolean
 }
 
-export function createRoleFormSchema() {
+export function createRoleFormSchema(t: Translate) {
   return z.object({
     code: normalizedCodeInputSchema(
-      i18n.t('settings:roles.form.codeLabel'),
+      t,
+      t('settings:roles.form.codeLabel'),
       3,
       50
     ),
-    name: requiredText(i18n.t('settings:roles.form.nameLabel'), 100),
+    name: requiredText(t, t('settings:roles.form.nameLabel'), 100),
     description: optionalInputText(
-      i18n.t('settings:roles.form.descriptionLabel'),
+      t,
+      t('settings:roles.form.descriptionLabel'),
       2000
     ),
     is_active: z.boolean(),
   })
 }
 
-function createRolePayloadSchema() {
+function createRolePayloadSchema(t: Translate) {
   return z.object({
-    code: normalizedCodeSchema(i18n.t('settings:roles.form.codeLabel'), 3, 50),
-    name: requiredText(i18n.t('settings:roles.form.nameLabel'), 100),
+    code: normalizedCodeSchema(t, t('settings:roles.form.codeLabel'), 3, 50),
+    name: requiredText(t, t('settings:roles.form.nameLabel'), 100),
     description: optionalText(
-      i18n.t('settings:roles.form.descriptionLabel'),
+      t,
+      t('settings:roles.form.descriptionLabel'),
       2000
     ),
     is_active: z.boolean(),
@@ -53,10 +56,18 @@ export function toRoleFormValues(role?: Role | null): RoleFormValues {
   }
 }
 
-export function toCreateRolePayload(values: RoleFormValues): CreateRoleRequest {
-  return createRolePayloadSchema().parse(values)
+export function toCreateRolePayload(
+  values: RoleFormValues,
+  t: Translate
+): CreateRoleRequest {
+  const payload = createRolePayloadSchema(t).parse(values)
+  return payload satisfies CreateRoleRequest
 }
 
-export function toUpdateRolePayload(values: RoleFormValues): UpdateRoleRequest {
-  return createRolePayloadSchema().parse(values)
+export function toUpdateRolePayload(
+  values: RoleFormValues,
+  t: Translate
+): UpdateRoleRequest {
+  const payload = createRolePayloadSchema(t).parse(values)
+  return payload satisfies UpdateRoleRequest
 }

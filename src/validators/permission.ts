@@ -4,8 +4,8 @@ import type {
   Permission,
   UpdatePermissionRequest,
 } from '@/types/api'
-import { i18n } from '@/plugins/i18n/setup'
 import {
+  type Translate,
   normalizedCodeInputSchema,
   normalizedCodeSchema,
   optionalInputText,
@@ -21,40 +21,46 @@ export interface PermissionFormValues {
   is_active: boolean
 }
 
-export function createPermissionFormSchema() {
+export function createPermissionFormSchema(t: Translate) {
   return z.object({
     code: normalizedCodeInputSchema(
-      i18n.t('settings:permissions.form.codeLabel'),
+      t,
+      t('settings:permissions.form.codeLabel'),
       3,
       100
     ),
-    name: requiredText(i18n.t('settings:permissions.form.nameLabel'), 150),
+    name: requiredText(t, t('settings:permissions.form.nameLabel'), 150),
     group_name: requiredText(
-      i18n.t('settings:permissions.form.groupNameLabel'),
+      t,
+      t('settings:permissions.form.groupNameLabel'),
       100
     ),
     description: optionalInputText(
-      i18n.t('settings:permissions.form.descriptionLabel'),
+      t,
+      t('settings:permissions.form.descriptionLabel'),
       2000
     ),
     is_active: z.boolean(),
   })
 }
 
-function createPermissionPayloadSchema() {
+function createPermissionPayloadSchema(t: Translate) {
   return z.object({
     code: normalizedCodeSchema(
-      i18n.t('settings:permissions.form.codeLabel'),
+      t,
+      t('settings:permissions.form.codeLabel'),
       3,
       100
     ),
-    name: requiredText(i18n.t('settings:permissions.form.nameLabel'), 150),
+    name: requiredText(t, t('settings:permissions.form.nameLabel'), 150),
     group_name: requiredText(
-      i18n.t('settings:permissions.form.groupNameLabel'),
+      t,
+      t('settings:permissions.form.groupNameLabel'),
       100
     ),
     description: optionalText(
-      i18n.t('settings:permissions.form.descriptionLabel'),
+      t,
+      t('settings:permissions.form.descriptionLabel'),
       2000
     ),
     is_active: z.boolean(),
@@ -74,13 +80,17 @@ export function toPermissionFormValues(
 }
 
 export function toCreatePermissionPayload(
-  values: PermissionFormValues
+  values: PermissionFormValues,
+  t: Translate
 ): CreatePermissionRequest {
-  return createPermissionPayloadSchema().parse(values)
+  const payload = createPermissionPayloadSchema(t).parse(values)
+  return payload satisfies CreatePermissionRequest
 }
 
 export function toUpdatePermissionPayload(
-  values: PermissionFormValues
+  values: PermissionFormValues,
+  t: Translate
 ): UpdatePermissionRequest {
-  return createPermissionPayloadSchema().parse(values)
+  const payload = createPermissionPayloadSchema(t).parse(values)
+  return payload satisfies UpdatePermissionRequest
 }

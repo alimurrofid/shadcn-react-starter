@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { UpdateProfileRequest, User } from '@/types/api'
-import { i18n } from '@/plugins/i18n/setup'
 import {
+  type Translate,
   createOptionalAddressField,
   createOptionalAddressInputField,
   createOptionalEmailField,
@@ -27,59 +27,63 @@ export interface PasswordFormValues {
   password_confirmation: string
 }
 
-export function createProfileFormSchema() {
+export function createProfileFormSchema(t: Translate) {
   return z.object({
-    name: createUserNameField(),
-    username: createUsernameInputField(),
-    email: createOptionalEmailInputField(),
-    phone: createOptionalPhoneInputField(),
-    address: createOptionalAddressInputField(),
+    name: createUserNameField(t),
+    username: createUsernameInputField(t),
+    email: createOptionalEmailInputField(t),
+    phone: createOptionalPhoneInputField(t),
+    address: createOptionalAddressInputField(t),
   })
 }
 
-const profilePayloadSchema = () =>
+const profilePayloadSchema = (t: Translate) =>
   z.object({
-    name: createUserNameField(),
-    username: createUsernameField(),
-    email: createOptionalEmailField(),
-    phone: createOptionalPhoneField(),
-    address: createOptionalAddressField(),
+    name: createUserNameField(t),
+    username: createUsernameField(t),
+    email: createOptionalEmailField(t),
+    phone: createOptionalPhoneField(t),
+    address: createOptionalAddressField(t),
   })
 
-export function createPasswordSchema() {
-  const currentLabel = i18n.t('settings:profile.currentPasswordLabel')
-  const newLabel = i18n.t('settings:profile.newPasswordLabel')
-  const confirmLabel = i18n.t('settings:profile.confirmPasswordLabel')
+export function createPasswordSchema(t: Translate) {
+  const currentLabel = t('settings:profile.currentPasswordLabel')
+  const newLabel = t('settings:profile.newPasswordLabel')
+  const confirmLabel = t('settings:profile.confirmPasswordLabel')
 
   return z
     .object({
       current_password: z
         .string()
-        .min(1, i18n.t('common:validation.required', { field: currentLabel }))
+        .min(1, t('common:validation.required', { field: currentLabel }))
         .max(
           255,
-          i18n.t('common:validation.maxLength', {
+          t('common:validation.maxLength', {
             field: currentLabel,
             max: 255,
           })
         ),
       password: z
         .string()
-        .min(
-          12,
-          i18n.t('common:validation.minLength', { field: newLabel, min: 12 })
-        )
+        .min(12, t('common:validation.minLength', { field: newLabel, min: 12 }))
         .max(
           255,
-          i18n.t('common:validation.maxLength', { field: newLabel, max: 255 })
+          t('common:validation.maxLength', { field: newLabel, max: 255 })
         ),
       password_confirmation: z
         .string()
-        .min(1, i18n.t('common:validation.required', { field: confirmLabel })),
+        .min(1, t('common:validation.required', { field: confirmLabel }))
+        .max(
+          255,
+          t('common:validation.maxLength', {
+            field: confirmLabel,
+            max: 255,
+          })
+        ),
     })
     .refine((data) => data.password === data.password_confirmation, {
       path: ['password_confirmation'],
-      message: i18n.t('settings:profile.passwordMismatch'),
+      message: t('settings:profile.passwordMismatch'),
     })
 }
 
@@ -94,7 +98,9 @@ export function toProfileFormValues(user?: User | null): ProfileFormValues {
 }
 
 export function toProfilePayload(
-  values: ProfileFormValues
+  values: ProfileFormValues,
+  t: Translate
 ): UpdateProfileRequest {
-  return profilePayloadSchema().parse(values)
+  const payload = profilePayloadSchema(t).parse(values)
+  return payload satisfies UpdateProfileRequest
 }
