@@ -202,7 +202,8 @@ describe('ProductsPage', () => {
 
     await vi.waitFor(() =>
       expect(productsService.listProducts).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'unit', dir: 'asc' })
+        expect.objectContaining({ sort: 'unit', dir: 'asc' }),
+        expect.anything()
       )
     )
     expect(
@@ -214,7 +215,8 @@ describe('ProductsPage', () => {
 
     await vi.waitFor(() =>
       expect(productsService.listProducts).toHaveBeenLastCalledWith(
-        expect.objectContaining({ sort: 'unit', dir: 'desc' })
+        expect.objectContaining({ sort: 'unit', dir: 'desc' }),
+        expect.anything()
       )
     )
     expect(

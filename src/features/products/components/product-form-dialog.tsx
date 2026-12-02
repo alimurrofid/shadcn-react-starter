@@ -2,10 +2,12 @@ import { type FormEvent, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
-import type { Product } from '@/types/api'
+import type {
+  CreateProductRequest,
+  Product,
+  UpdateProductRequest,
+} from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
-import { createProduct, updateProduct } from '@/api/services/products'
 import {
   type ProductFormValues,
   createProductFormSchema,
@@ -15,6 +17,7 @@ import {
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import { handleServerError } from '@/lib/handle-server-error'
+import type { ResourceMutations } from '@/hooks/use-resource-mutations'
 import {
   Form,
   FormControl,
@@ -34,7 +37,12 @@ interface ProductFormDialogProps {
   onOpenChange: (open: boolean) => void
   mode: FormDialogMode
   product?: Product | null
-  onSaved: () => void | Promise<void>
+  mutations: ResourceMutations<
+    Product,
+    CreateProductRequest,
+    UpdateProductRequest,
+    number
+  >
 }
 
 export function ProductFormDialog({
@@ -42,17 +50,12 @@ export function ProductFormDialog({
   onOpenChange,
   mode,
   product,
-  onSaved,
+  mutations,
 }: ProductFormDialogProps) {
-  const { t, i18n } = useTranslation(['products', 'common'])
+  const { t } = useTranslation(['products', 'common'])
   const isView = mode === 'view'
 
-  const schema = useMemo(
-    () => createProductFormSchema(),
-    // Rebuild schema when locale switches
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [i18n.language]
-  )
+  const schema = useMemo(() => createProductFormSchema(t), [t])
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(schema),
@@ -66,7 +69,8 @@ export function ProductFormDialog({
   }, [form, mode, open, product])
 
   const { isSubmitting } = form.formState
-  const disabled = isView || isSubmitting
+  const isMutating = mutations.create.isPending || mutations.update.isPending
+  const disabled = isView || isSubmitting || isMutating
 
   const title =
     mode === 'create'
@@ -92,19 +96,19 @@ export function ProductFormDialog({
     void form.handleSubmit(
       async (values) => {
         try {
-          const payload = toProductPayload(values)
+          const payload = toProductPayload(values, t)
           if (mode === 'create') {
-            await createProduct(payload)
-            toast.success(t('products:toast.created'))
+            await mutations.create.mutateAsync(payload)
           } else {
             if (!product) return
-            await updateProduct(product.m_products_id, payload)
-            toast.success(t('products:toast.updated'))
+            await mutations.update.mutateAsync({
+              id: product.m_products_id,
+              payload,
+            })
           }
-          await onSaved()
           onOpenChange(false)
         } catch (error) {
-          const mapped = applyFormApiError(error, form.setError)
+          const mapped = applyFormApiError(error, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -125,13 +129,14 @@ export function ProductFormDialog({
       title={title}
       description={description}
       formId='product-form'
-      submitting={isSubmitting}
+      submitting={isSubmitting || isMutating}
       readOnly={isView}
       size='lg'
     >
       <Form {...form}>
         <form
           id='product-form'
+          noValidate
           onSubmit={handleFormSubmit}
           className='grid gap-4 md:grid-cols-2'
         >
