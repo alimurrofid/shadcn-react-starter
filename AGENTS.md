@@ -28,17 +28,17 @@ Note: If you add, rename, move, or remove route files in `src/routes/**`, run `p
    - Backend OpenAPI specification lives at `contract/openapi.json` (`nestjs-starter`).
    - Do not hand-edit `src/api/schema.d.ts`; regenerate with `pnpm api:generate`.
    - Components must import domain aliases from `src/types/api.ts` and call service functions under `src/api/services/` — never call `openapi-fetch` or `fetch` directly inside UI modules.
-   - `src/api/client.ts` injects credentials, attaches double-submit CSRF headers (`X-CSRF-Token`) on unsafe methods, retries once on `419 CSRF_INVALID`, and notifies the auth store on unauthenticated `401`.
+   - `src/api/client.ts` injects credentials, attaches double-submit CSRF headers (`X-CSRF-Token`) on unsafe methods, retries once on `403` or `419` `CSRF_INVALID`, and notifies the auth store on unauthenticated `401`.
 
 2. **Authentication & RBAC (`src/stores/auth-store.ts`, `src/lib/route-guards.ts`):**
    - User, permissions, and navigation menu tree are held strictly **in memory** inside `useAuthStore` — NEVER persist auth payloads to `localStorage`/`sessionStorage`/`cookies`.
    - Protected routes under `src/routes/_authenticated/route.tsx` run `requireAuth(location.href)` in `beforeLoad`, and feature routes enforce `requirePermission(...)`.
-   - Guest routes (`src/routes/(auth)/route.tsx`) run `redirectIfAuthenticated(...)`.
+   - Guest route `/auth/sign-in` (`src/routes/(auth)/auth/sign-in.tsx`) runs `redirectIfAuthenticated(...)` in `beforeLoad`.
    - Dynamic sidebar menus (`menus` from `GET /auth/me`) are transformed through `src/lib/menu-tree.ts`.
 
 3. **Mock Server (`src/mocks/`):**
    - Controlled by `VITE_USE_MOCK` (validated in `src/validators/env.validator.ts` via `src/utils/env.ts`).
-   - Mock Service Worker (`public/mockServiceWorker.js`) only starts in development when `VITE_USE_MOCK=true`.
+   - Mock Service Worker (`public/mockServiceWorker.js`) only starts in development when `VITE_USE_MOCK=true`; the production build removes the worker file and rejects mock mode.
 
 4. **i18n & Locale Formatting (`src/plugins/i18n/`, `src/lib/formatters/`):**
    - `en` (default) and `id` are supported across 7 namespaces: `common`, `auth`, `errors`, `table`, `dashboard`, `products`, `settings`.
@@ -51,8 +51,9 @@ Note: If you add, rename, move, or remove route files in `src/routes/**`, run `p
    - Theme presets (`src/constants/themes.ts` + `src/styles/themes.css`), radius, color mode (`light`/`dark`/`system`), and sidebar config (`hover`/`collapsible`/`vercel`, variants) persist in dedicated Zustand stores.
 
 6. **Forms & Server Tables (`src/validators/`, `src/components/data-table/`, `src/hooks/use-server-data-table.ts`):**
-   - Pair React Hook Form + `@hookform/resolvers/zod` with form-specific schemas (`create*FormSchema()`) and payload normalizers (`to*Payload()`).
-   - Map backend `422` validation errors with `applyFormApiError` and focus invalid controls via `focusFirstInvalidField`. Use RHF `form.setError('root', ...)` rather than `setState` inside `useEffect` (React Compiler compliance).
+   - Pair React Hook Form + `@hookform/resolvers/zod` with form-specific schemas (`create*FormSchema(t)`) and payload normalizers (`to*Payload(values, t)`).
+   - Server mutations go through `useMutation` (see `useResourceMutations` and feature mutation hooks); success toasts/cache invalidation belong there, while forms map `422` errors locally.
+   - Map backend `422` validation errors with `applyFormApiError(error, form)` and focus invalid controls via `focusFirstInvalidField`. Use RHF `form.setError('root', ...)` rather than `setState` inside `useEffect` (React Compiler compliance).
    - Paginated resource tables use `useServerDataTable` + URL-synced search schemas (`dataTableSearchSchema`) + `DataTable`.
 
 7. **Project Skills (`.agents/skills/`):**

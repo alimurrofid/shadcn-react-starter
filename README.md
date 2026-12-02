@@ -26,7 +26,7 @@ The goal is simple: spend less time setting up common admin functionality and mo
 
 ## What's included
 
-- **Authentication** — Cookie-based sessions (`GET /auth/me` bootstrap), CSRF protection with `419` auto-retry, and single-flight token refresh.
+- **Authentication** — Cookie-based sessions (`GET /auth/me` bootstrap), CSRF protection with a single `403/419 CSRF_INVALID` auto-retry, and single-flight token refresh.
 - **Access control** — Permission-aware TanStack Router `beforeLoad` guards, navigation, and UI actions.
 - **Navigation** — Dynamic menu trees with nested navigation and drag-and-drop menu management.
 - **Data tables** — Server/client pagination, multi-column filtering, sorting, column visibility, pinning, resizing, drag-reorder, bulk actions, and URL query sync.
@@ -34,8 +34,8 @@ The goal is simple: spend less time setting up common admin functionality and mo
 - **CRUD modules** — Dashboard analytics, products, profile & password management, users (`list`, `create`, `detail`, `edit`), roles, permissions, role permissions, user access, and menus.
 - **UI customization** — Light, dark, and system themes, preset colors, border radius controls, and sidebar layouts (`hover`, `collapsible`, `vercel`).
 - **Command menu** — Keyboard-accessible navigation with `Ctrl/⌘ + K`.
-- **Localization** — Indonesian (default) and English translations across 7 typed i18next namespaces.
-- **Formatting** — Indonesian locale defaults (`id-ID`), Jakarta timezone (`Asia/Jakarta`), and IDR currency formatting.
+- **Localization** — English and Indonesian translations across 7 typed i18next namespaces. The UI locale defaults to English; Indonesian remains selectable.
+- **Formatting** — Formatting is intentionally Indonesian regardless of UI language: `id-ID`, `Asia/Jakarta`, and IDR currency.
 - **API integration** — TypeScript API types generated from an OpenAPI contract.
 - **Mock API** — MSW support for standalone frontend development without a running backend.
 
