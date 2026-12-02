@@ -332,8 +332,15 @@ export function DataTable<TData extends RowData>({
                             )}
 
                           {header.column.getCanResize() && (
+                            // Column resizing is a pointer gesture; keyboard users
+                            // can use the reset/autosize controls in the toolbar.
+                            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
                             <div
                               data-column-resizer
+                              role='separator'
+                              aria-orientation='vertical'
+                              aria-label={t('resize.tooltip')}
+                              tabIndex={-1}
                               draggable={false}
                               className='group/resizer absolute top-0 -right-2 z-20 flex h-full w-4 cursor-col-resize touch-none items-center justify-center select-none'
                               title={t('resize.tooltip')}

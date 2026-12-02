@@ -55,7 +55,7 @@ export function UserAuthForm({
         try {
           await login(data, redirectTo)
         } catch (error) {
-          const mapped = applyFormApiError(error, form.setError)
+          const mapped = applyFormApiError(error, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -88,7 +88,6 @@ export function UserAuthForm({
                   autoComplete='username'
                   placeholder={t('signIn.usernamePlaceholder')}
                   className='h-10 rounded-lg'
-                  tabIndex={1}
                   disabled={isSubmitting}
                   {...field}
                 />
@@ -109,7 +108,6 @@ export function UserAuthForm({
                   autoComplete='current-password'
                   placeholder={t('signIn.passwordPlaceholder')}
                   className='h-10 rounded-lg'
-                  tabIndex={2}
                   disabled={isSubmitting}
                   {...field}
                 />
@@ -130,7 +128,6 @@ export function UserAuthForm({
                   onCheckedChange={(checked) =>
                     field.onChange(Boolean(checked))
                   }
-                  tabIndex={3}
                   disabled={isSubmitting}
                 />
               </FormControl>
@@ -153,7 +150,6 @@ export function UserAuthForm({
         <Button
           type='submit'
           className='mt-2 h-10 w-full rounded-lg font-medium shadow transition-all'
-          tabIndex={4}
           disabled={isSubmitting}
         >
           {isSubmitting ? (

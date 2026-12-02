@@ -10,17 +10,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 
-export function SettingsNoPermissionCard({ message }: { message: string }) {
-  return (
-    <Card>
-      <CardContent className='flex flex-col items-center justify-center gap-2 py-12 text-center'>
-        <AlertTriangle className='size-10 text-muted-foreground' />
-        <p className='font-medium'>{message}</p>
-      </CardContent>
-    </Card>
-  )
-}
-
 interface SettingsLoadErrorCardProps {
   title: string
   description: string

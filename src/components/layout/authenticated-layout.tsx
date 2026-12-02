@@ -7,6 +7,7 @@ import { SearchProvider } from '@/context/search-provider'
 import { useSystemThemeObserver } from '@/hooks/use-system-theme'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { ErrorBoundary } from '@/components/error-boundary'
 import { LanguageChange } from '@/components/language-change'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { Header } from '@/components/layout/header'
@@ -14,6 +15,7 @@ import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { SkipToMain } from '@/components/skip-to-main'
 import { ThemeSwitch } from '@/components/theme-switch'
+import { RouteError } from '@/features/errors/route-error'
 
 interface AuthenticatedLayoutProps {
   children?: React.ReactNode
@@ -51,7 +53,17 @@ export function AuthenticatedLayout({ children }: AuthenticatedLayoutProps) {
               <ProfileDropdown />
             </div>
           </Header>
-          {children ?? <Outlet />}
+          <ErrorBoundary
+            fallback={(error, reset) => (
+              <RouteError
+                error={error}
+                reset={reset}
+                source='authenticated-layout'
+              />
+            )}
+          >
+            {children ?? <Outlet />}
+          </ErrorBoundary>
         </SidebarInset>
       </SidebarProvider>
     </SearchProvider>

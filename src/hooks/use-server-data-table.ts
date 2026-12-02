@@ -2,7 +2,6 @@ import { useCallback, useMemo } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import type {
   ColumnFiltersState,
-  PaginationState,
   SortingState,
   Updater,
 } from '@tanstack/react-table'
@@ -20,14 +19,14 @@ import {
   serializeDataTableQuery,
 } from '@/hooks/use-data-table-query'
 
-interface UseServerDataTableOptions extends DataTableQueryDefaults {
-  columnTypes?: Record<string, DataTableColumnFilterType>
-}
-
-interface ServerTableControl<TValue> {
-  value: TValue
-  onChange: (updater: Updater<TValue>) => void
-}
+const DATA_TABLE_SEARCH_KEYS = [
+  'page',
+  'per_page',
+  'search',
+  'sort',
+  'dir',
+  'filters',
+] as const
 
 interface ServerPaginationControl {
   pageIndex: number
@@ -35,6 +34,15 @@ interface ServerPaginationControl {
   total: number
   onPageChange: (page: number) => void
   onPageSizeChange: (perPage: number) => void
+}
+
+interface UseServerDataTableOptions extends DataTableQueryDefaults {
+  columnTypes?: Record<string, DataTableColumnFilterType>
+}
+
+interface ServerTableControl<TValue> {
+  value: TValue
+  onChange: (updater: Updater<TValue>) => void
 }
 
 export function createServerPagination(
@@ -76,23 +84,24 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
 
   const updateState = useCallback(
     (patch: Partial<ParsedDataTableQueryState>) => {
-      const nextState: ParsedDataTableQueryState = { ...state, ...patch }
-      const serialized = serializeDataTableQuery(nextState, queryDefaults)
       void navigate({
         search: ((prev: Record<string, unknown>) => {
+          const currentState = parseDataTableQuery(prev, queryDefaults)
+          const nextState: ParsedDataTableQueryState = {
+            ...currentState,
+            ...patch,
+          }
+          const serialized = serializeDataTableQuery(nextState, queryDefaults)
           const preserved = { ...prev }
-          delete preserved.page
-          delete preserved.per_page
-          delete preserved.search
-          delete preserved.sort
-          delete preserved.dir
-          delete preserved.filters
+          for (const key of DATA_TABLE_SEARCH_KEYS) {
+            delete preserved[key]
+          }
           return { ...preserved, ...serialized }
         }) as never,
         replace: true,
       })
     },
-    [navigate, queryDefaults, state]
+    [navigate, queryDefaults]
   )
 
   const query = useMemo<DataTableQuery>(
@@ -178,30 +187,11 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
     [state.search, updateState]
   )
 
-  const serverPagination = useMemo(
-    () => ({
-      onChange: (updater: Updater<PaginationState>) => {
-        const current: PaginationState = {
-          pageIndex: Math.max(0, state.page - 1),
-          pageSize: state.perPage,
-        }
-        const next = typeof updater === 'function' ? updater(current) : updater
-        if (next.pageSize !== state.perPage) {
-          updateState({ page: 1, perPage: next.pageSize as PageSize })
-        } else {
-          updateState({ page: Math.max(1, next.pageIndex + 1) })
-        }
-      },
-    }),
-    [state.page, state.perPage, updateState]
-  )
-
   return {
     state,
     query,
     setPage,
     setPageSize,
-    serverPagination,
     serverSorting,
     serverFiltering,
     serverGlobalFilter,
