@@ -2,11 +2,12 @@ import { type FormEvent, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
-import type { Permission } from '@/types/api'
+import type {
+  CreatePermissionRequest,
+  Permission,
+  UpdatePermissionRequest,
+} from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
-import { getErrorMessage } from '@/api/errors'
-import { createPermission, updatePermission } from '@/api/services/permissions'
 import {
   type PermissionFormValues,
   createPermissionFormSchema,
@@ -14,8 +15,10 @@ import {
   toPermissionFormValues,
   toUpdatePermissionPayload,
 } from '@/validators/permission'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
+import type { ResourceMutations } from '@/hooks/use-resource-mutations'
 import {
   Form,
   FormControl,
@@ -33,7 +36,12 @@ interface PermissionFormDialogProps {
   onOpenChange: (open: boolean) => void
   mode: FormDialogMode
   permission?: Permission | null
-  onSaved: () => Promise<void> | void
+  mutations: ResourceMutations<
+    Permission,
+    CreatePermissionRequest,
+    UpdatePermissionRequest,
+    number
+  >
 }
 
 export function PermissionFormDialog({
@@ -41,24 +49,26 @@ export function PermissionFormDialog({
   onOpenChange,
   mode,
   permission,
-  onSaved,
+  mutations,
 }: PermissionFormDialogProps) {
-  const { t, i18n } = useTranslation('settings')
+  const { t } = useTranslation('settings')
   const isView = mode === 'view'
 
   const form = useForm<PermissionFormValues>({
-    resolver: zodResolver(createPermissionFormSchema()),
+    resolver: zodResolver(createPermissionFormSchema(t)),
     defaultValues: toPermissionFormValues(permission),
   })
 
   const { isSubmitting } = form.formState
   const generalError = form.formState.errors.root?.message ?? ''
-  const disabled = isView || isSubmitting
+  const isMutating = mutations.create.isPending || mutations.update.isPending
+  const disabled = isView || isSubmitting || isMutating
 
   useEffect(() => {
     if (!open) return
     form.reset(toPermissionFormValues(mode === 'create' ? null : permission))
-  }, [form, i18n.language, mode, open, permission])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, mode, open, permission?.m_permissions_id])
 
   const title =
     mode === 'create'
@@ -83,8 +93,9 @@ export function PermissionFormDialog({
       async (values) => {
         try {
           if (mode === 'create') {
-            await createPermission(toCreatePermissionPayload(values))
-            toast.success(t('permissions.toast.created'))
+            await mutations.create.mutateAsync(
+              toCreatePermissionPayload(values, t)
+            )
           } else {
             if (!permission) {
               form.setError('root', {
@@ -93,16 +104,14 @@ export function PermissionFormDialog({
               })
               return
             }
-            await updatePermission(
-              permission.m_permissions_id,
-              toUpdatePermissionPayload(values)
-            )
-            toast.success(t('permissions.toast.updated'))
+            await mutations.update.mutateAsync({
+              id: permission.m_permissions_id,
+              payload: toUpdatePermissionPayload(values, t),
+            })
           }
-          await onSaved()
           onOpenChange(false)
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -131,7 +140,7 @@ export function PermissionFormDialog({
           ? t('permissions.form.saveCreate')
           : t('permissions.form.saveEdit')
       }
-      submitting={isSubmitting}
+      submitting={isSubmitting || isMutating}
       readOnly={isView}
       size='md'
     >

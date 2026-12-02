@@ -1,22 +1,17 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  keepPreviousData,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { KeyRound, Plus, Trash2 } from 'lucide-react'
-import { toast } from 'sonner'
 import type { Permission } from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
-import { getErrorMessage } from '@/api/errors'
 import { queryKeys } from '@/api/query-keys'
-import {
-  bulkDeletePermissions,
-  deletePermission,
-  listPermissions,
-} from '@/api/services/permissions'
+import { listPermissions } from '@/api/services/permissions'
 import { useAuthStore } from '@/stores/auth-store'
+import { getErrorMessage } from '@/lib/error-message'
+import {
+  useBulkDeleteResource,
+  useDeleteResource,
+} from '@/hooks/use-delete-resource'
 import {
   createServerPagination,
   useServerDataTable,
@@ -33,17 +28,12 @@ import { ConfirmDialog } from '@/components/confirm-dialog'
 import {
   DataTable,
   DataTableBulkActions,
-  type DataTableInstance,
   DataTableToolbar,
 } from '@/components/data-table'
-import { BasicPage } from '@/components/global-layout/basic-page'
-import { Main } from '@/components/layout/main'
-import {
-  SettingsLoadErrorCard,
-  SettingsNoPermissionCard,
-} from '../components/settings-states'
+import { ResourceListPage } from '@/components/resource-list/resource-list-page'
 import { PermissionFormDialog } from './components/permission-form-dialog'
 import { createPermissionColumns } from './data/columns'
+import { usePermissionMutations } from './hooks/use-permission-mutations'
 
 const PERMISSION_SORT_FIELDS = [
   'code',
@@ -56,7 +46,7 @@ const PERMISSION_SORT_FIELDS = [
 
 export function PermissionsPage() {
   const { t } = useTranslation(['settings', 'common'])
-  const queryClient = useQueryClient()
+  const mutations = usePermissionMutations()
   const canView = useAuthStore((state) =>
     state.hasPermission('settings.permissions.view')
   )
@@ -89,7 +79,7 @@ export function PermissionsPage() {
 
   const { data, error, isError, isFetching, isPending, refetch } = useQuery({
     queryKey: queryKeys.permissions.list(query),
-    queryFn: () => listPermissions(query),
+    queryFn: ({ signal }) => listPermissions(query, signal),
     enabled: canView,
     placeholderData: keepPreviousData,
   })
@@ -98,32 +88,33 @@ export function PermissionsPage() {
   const [formMode, setFormMode] = useState<FormDialogMode>('create')
   const [selectedPermission, setSelectedPermission] =
     useState<Permission | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<Permission | null>(null)
-  const [deleteLoading, setDeleteLoading] = useState(false)
-  const [bulkDeleteIds, setBulkDeleteIds] = useState<number[]>([])
-  const [bulkDeleteTable, setBulkDeleteTable] =
-    useState<DataTableInstance<Permission> | null>(null)
-  const [bulkDeleteLoading, setBulkDeleteLoading] = useState(false)
 
   const permissions = data?.data ?? []
   const total = data?.meta.total ?? 0
   const hasData = Boolean(data)
+  const isLastPageRow = permissions.length === 1 && state.page > 1
+
+  const clampPageAfterDelete = () => {
+    if (isLastPageRow) setPage(state.page - 1)
+  }
+
+  const deleteState = useDeleteResource<Permission, number>({
+    mutation: mutations.remove,
+    getTargetId: (permission) => permission.m_permissions_id,
+    onDeleted: clampPageAfterDelete,
+  })
+
+  const bulkDelete = useBulkDeleteResource<number>({
+    mutation: mutations.bulkRemove,
+    validate: (ids) =>
+      ids.length > 100 ? t('settings:permissions.confirm.maxBulkLimit') : null,
+    onDeleted: clampPageAfterDelete,
+  })
 
   const serverPagination = useMemo(
     () => createServerPagination(state, total, setPage, setPageSize),
     [setPage, setPageSize, state, total]
   )
-
-  const invalidatePermissionQueries = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: queryKeys.permissions.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.roles.all }),
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.rolePermissions.all,
-      }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary }),
-    ])
-  }
 
   const columns = useMemo(
     () =>
@@ -141,194 +132,140 @@ export function PermissionsPage() {
           setSelectedPermission(permission)
           setFormOpen(true)
         },
-        onDelete: (permission) => setDeleteTarget(permission),
+        onDelete: deleteState.open,
       }),
-    [canDelete, canUpdate, t]
+    [canDelete, canUpdate, deleteState.open, t]
   )
 
-  const handleConfirmDelete = async () => {
-    if (!deleteTarget || deleteLoading) return
-    setDeleteLoading(true)
-    try {
-      await deletePermission(deleteTarget.m_permissions_id)
-      toast.success(t('settings:permissions.toast.deleted'))
-      setDeleteTarget(null)
-      await invalidatePermissionQueries()
-    } catch (err) {
-      toast.error(
-        getErrorMessage(err, t('settings:permissions.toast.deleteError'))
-      )
-    } finally {
-      setDeleteLoading(false)
-    }
-  }
-
-  const handleConfirmBulkDelete = async () => {
-    if (bulkDeleteIds.length === 0 || bulkDeleteLoading) return
-    setBulkDeleteLoading(true)
-    try {
-      const result = await bulkDeletePermissions(bulkDeleteIds)
-      toast.success(
-        t('settings:permissions.toast.bulkDeleted', { count: result.deleted })
-      )
-      setBulkDeleteIds([])
-      bulkDeleteTable?.resetRowSelection()
-      setBulkDeleteTable(null)
-      await invalidatePermissionQueries()
-    } catch (err) {
-      toast.error(
-        getErrorMessage(err, t('settings:permissions.toast.deleteError'))
-      )
-    } finally {
-      setBulkDeleteLoading(false)
-    }
-  }
-
-  const handleOpenBulkDelete = (table: DataTableInstance<Permission>) => {
-    const ids = table
-      .getSelectedRowModel()
-      .rows.map((row) => row.original.m_permissions_id)
-    if (ids.length === 0) return
-
-    if (ids.length > 100) {
-      toast.error(t('settings:permissions.confirm.maxBulkLimit'))
-      return
-    }
-
-    setBulkDeleteTable(table)
-    setBulkDeleteIds(ids)
-  }
-
   return (
-    <Main>
-      <BasicPage
-        title={t('settings:permissions.title')}
-        description={t('settings:permissions.description')}
-        actions={
-          canCreate ? (
-            <Button
-              type='button'
-              size='sm'
-              onClick={() => {
-                setFormMode('create')
-                setSelectedPermission(null)
-                setFormOpen(true)
-              }}
-            >
-              <Plus className='mr-2 size-4' />
-              {t('settings:permissions.createButton')}
-            </Button>
-          ) : null
-        }
-      >
-        {!canView ? (
-          <SettingsNoPermissionCard
-            message={t('settings:permissions.noPermission')}
-          />
-        ) : isError && !hasData ? (
-          <SettingsLoadErrorCard
-            title={t('settings:permissions.loadErrorTitle')}
-            description={getErrorMessage(
-              error,
-              t('settings:permissions.loadError')
-            )}
-            isFetching={isFetching}
-            onRetry={() => void refetch()}
-          />
-        ) : (
-          <DataTable
-            columns={columns}
-            data={permissions}
-            loading={isPending}
-            fetching={isFetching && !isPending}
-            serverPagination={serverPagination}
-            serverSorting={serverSorting}
-            serverFiltering={serverFiltering}
-            serverGlobalFilter={serverGlobalFilter}
-            toolbar={(table) => (
-              <DataTableToolbar
-                table={table}
-                searchPlaceholder={t('settings:permissions.searchPlaceholder')}
-              />
-            )}
-            bulkActions={(table) => {
-              if (!canDelete) return null
-              return (
-                <DataTableBulkActions table={table} entityName='permissions'>
-                  <Button
-                    type='button'
-                    variant='destructive'
-                    size='icon'
-                    aria-label={t('common:actions.bulkDelete')}
-                    title={t('common:actions.bulkDelete')}
-                    onClick={() => handleOpenBulkDelete(table)}
-                  >
-                    <Trash2 className='size-4' />
-                  </Button>
-                </DataTableBulkActions>
-              )
+    <ResourceListPage
+      title={t('settings:permissions.title')}
+      description={t('settings:permissions.description')}
+      actions={
+        canCreate ? (
+          <Button
+            type='button'
+            size='sm'
+            onClick={() => {
+              setFormMode('create')
+              setSelectedPermission(null)
+              setFormOpen(true)
             }}
-            empty={() => (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyMedia variant='icon'>
-                    <KeyRound />
-                  </EmptyMedia>
-                  <EmptyTitle>
-                    {t('settings:permissions.emptyTitle')}
-                  </EmptyTitle>
-                  <EmptyDescription>
-                    {t('settings:permissions.emptyDesc')}
-                  </EmptyDescription>
-                </EmptyHeader>
-              </Empty>
-            )}
+          >
+            <Plus className='mr-2 size-4' />
+            {t('settings:permissions.createButton')}
+          </Button>
+        ) : null
+      }
+      canView={canView}
+      noPermissionMessage={t('settings:permissions.noPermission')}
+      isError={isError}
+      hasData={hasData}
+      errorTitle={t('settings:permissions.loadErrorTitle')}
+      errorDescription={getErrorMessage(
+        error,
+        t('settings:permissions.loadError')
+      )}
+      retryLabel={t('common:actions.retry')}
+      isFetching={isFetching}
+      onRetry={() => void refetch()}
+      dialogs={
+        <>
+          <PermissionFormDialog
+            open={formOpen}
+            onOpenChange={setFormOpen}
+            mode={formMode}
+            permission={selectedPermission}
+            mutations={mutations}
+          />
+
+          <ConfirmDialog
+            open={deleteState.target !== null}
+            onOpenChange={(open) => {
+              if (!open) deleteState.close()
+            }}
+            title={t('settings:permissions.confirm.deleteTitle')}
+            desc={t('settings:permissions.confirm.deleteDesc', {
+              name: deleteState.target?.name || deleteState.target?.code || '',
+            })}
+            confirmText={t('common:actions.delete')}
+            cancelBtnText={t('common:actions.cancel')}
+            destructive
+            isLoading={deleteState.isPending}
+            handleConfirm={() => void deleteState.confirm()}
+          />
+
+          <ConfirmDialog
+            open={bulkDelete.count > 0}
+            onOpenChange={(open) => {
+              if (!open) bulkDelete.close()
+            }}
+            title={t('settings:permissions.confirm.bulkDeleteTitle')}
+            desc={t('settings:permissions.confirm.bulkDeleteDesc', {
+              count: bulkDelete.count,
+            })}
+            confirmText={t('common:actions.delete')}
+            cancelBtnText={t('common:actions.cancel')}
+            destructive
+            isLoading={bulkDelete.isPending}
+            handleConfirm={() => void bulkDelete.confirm()}
+          />
+        </>
+      }
+    >
+      <DataTable
+        columns={columns}
+        data={permissions}
+        loading={isPending}
+        fetching={isFetching && !isPending}
+        serverPagination={serverPagination}
+        serverSorting={serverSorting}
+        serverFiltering={serverFiltering}
+        serverGlobalFilter={serverGlobalFilter}
+        toolbar={(table) => (
+          <DataTableToolbar
+            table={table}
+            searchPlaceholder={t('settings:permissions.searchPlaceholder')}
           />
         )}
-
-        <PermissionFormDialog
-          open={formOpen}
-          onOpenChange={setFormOpen}
-          mode={formMode}
-          permission={selectedPermission}
-          onSaved={invalidatePermissionQueries}
-        />
-
-        <ConfirmDialog
-          open={Boolean(deleteTarget)}
-          onOpenChange={(open) => {
-            if (!open) setDeleteTarget(null)
-          }}
-          title={t('settings:permissions.confirm.deleteTitle')}
-          desc={t('settings:permissions.confirm.deleteDesc', {
-            name: deleteTarget?.name ?? deleteTarget?.code ?? '',
-          })}
-          confirmText={t('common:actions.delete')}
-          cancelBtnText={t('common:actions.cancel')}
-          destructive
-          isLoading={deleteLoading}
-          handleConfirm={handleConfirmDelete}
-        />
-
-        <ConfirmDialog
-          open={bulkDeleteIds.length > 0}
-          onOpenChange={(open) => {
-            if (!open) {
-              setBulkDeleteIds([])
-              setBulkDeleteTable(null)
-            }
-          }}
-          title={t('settings:permissions.confirm.bulkDeleteTitle')}
-          desc={t('settings:permissions.confirm.bulkDeleteDesc', {
-            count: bulkDeleteIds.length,
-          })}
-          confirmText={t('common:actions.delete')}
-          cancelBtnText={t('common:actions.cancel')}
-          destructive
-          isLoading={bulkDeleteLoading}
-          handleConfirm={handleConfirmBulkDelete}
-        />
-      </BasicPage>
-    </Main>
+        bulkActions={(table) => {
+          if (!canDelete) return null
+          return (
+            <DataTableBulkActions table={table} entityName='permissions'>
+              <Button
+                type='button'
+                variant='destructive'
+                size='icon'
+                aria-label={t('common:actions.bulkDelete')}
+                title={t('common:actions.bulkDelete')}
+                onClick={() =>
+                  bulkDelete.open(
+                    table,
+                    table
+                      .getSelectedRowModel()
+                      .rows.map((row) => row.original.m_permissions_id)
+                  )
+                }
+              >
+                <Trash2 className='size-4' />
+              </Button>
+            </DataTableBulkActions>
+          )
+        }}
+        empty={() => (
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant='icon'>
+                <KeyRound />
+              </EmptyMedia>
+              <EmptyTitle>{t('settings:permissions.emptyTitle')}</EmptyTitle>
+              <EmptyDescription>
+                {t('settings:permissions.emptyDesc')}
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        )}
+      />
+    </ResourceListPage>
   )
 }
