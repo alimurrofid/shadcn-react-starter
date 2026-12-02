@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
-import { getErrorMessage } from '@/api/errors'
 import { queryKeys } from '@/api/query-keys'
 import { getUser } from '@/api/services/users'
+import { getErrorMessage } from '@/lib/error-message'
 import { formatDateTime } from '@/lib/formatters'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -44,12 +44,12 @@ function UserDetailPage({ rawId }: { rawId: string }) {
     refetch,
   } = useQuery({
     queryKey: queryKeys.users.detail(userId),
-    queryFn: () => getUser(userId),
+    queryFn: ({ signal }) => getUser(userId, signal),
     enabled: isValidUserId,
   })
 
   const goBack = () => {
-    void navigate({ to: '/settings/users' as never })
+    void navigate({ to: '/settings/users' })
   }
 
   return (

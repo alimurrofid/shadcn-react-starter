@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useParams, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
-import { getErrorMessage } from '@/api/errors'
 import { queryKeys } from '@/api/query-keys'
 import { getUser } from '@/api/services/users'
 import { useAuthStore } from '@/stores/auth-store'
+import { getErrorMessage } from '@/lib/error-message'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -19,6 +19,7 @@ import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Main } from '@/components/layout/main'
 import { SettingsLoadErrorCard } from '../components/settings-states'
 import { UserForm } from './components/user-form'
+import { useUserMutations } from './hooks/use-user-mutations'
 
 export function UserEditRoutePage() {
   const { id } = useParams({ from: '/_authenticated/settings/users/$id/edit' })
@@ -28,7 +29,7 @@ export function UserEditRoutePage() {
 function UserEditPage({ rawId }: { rawId: string }) {
   const { t } = useTranslation(['settings', 'common'])
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
+  const mutations = useUserMutations()
   const currentUserId = useAuthStore((state) => state.user?.m_users_id)
   const refreshMe = useAuthStore((state) => state.refreshMe)
 
@@ -44,20 +45,15 @@ function UserEditPage({ rawId }: { rawId: string }) {
     refetch,
   } = useQuery({
     queryKey: queryKeys.users.detail(userId),
-    queryFn: () => getUser(userId),
+    queryFn: ({ signal }) => getUser(userId, signal),
     enabled: isValidUserId,
   })
 
   const goBack = () => {
-    void navigate({ to: '/settings/users' as never })
+    void navigate({ to: '/settings/users' })
   }
 
   const handleSaved = async (savedUserId: number) => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: queryKeys.users.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.userAccess.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary }),
-    ])
     if (savedUserId === currentUserId) {
       await refreshMe().catch(() => {})
     }
@@ -120,6 +116,7 @@ function UserEditPage({ rawId }: { rawId: string }) {
               <UserForm
                 mode='edit'
                 user={user}
+                mutations={mutations}
                 onSaved={handleSaved}
                 onCancel={goBack}
               />

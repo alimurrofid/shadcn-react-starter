@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
-import { queryKeys } from '@/api/query-keys'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -14,23 +12,15 @@ import {
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Main } from '@/components/layout/main'
 import { UserForm } from './components/user-form'
+import { useUserMutations } from './hooks/use-user-mutations'
 
 export function UserCreatePage() {
   const { t } = useTranslation('settings')
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
+  const mutations = useUserMutations()
 
   const goBack = () => {
-    void navigate({ to: '/settings/users' as never })
-  }
-
-  const handleSaved = async () => {
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: queryKeys.users.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.userAccess.all }),
-      queryClient.invalidateQueries({ queryKey: queryKeys.dashboard.summary }),
-    ])
-    goBack()
+    void navigate({ to: '/settings/users' })
   }
 
   return (
@@ -55,7 +45,12 @@ export function UserCreatePage() {
             </div>
           </CardHeader>
           <CardContent>
-            <UserForm mode='create' onSaved={handleSaved} onCancel={goBack} />
+            <UserForm
+              mode='create'
+              mutations={mutations}
+              onSaved={goBack}
+              onCancel={goBack}
+            />
           </CardContent>
         </Card>
       </div>

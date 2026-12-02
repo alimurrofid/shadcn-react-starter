@@ -4,9 +4,12 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Save } from 'lucide-react'
 import { toast } from 'sonner'
-import type { User } from '@/types/api'
-import { getErrorMessage } from '@/api/errors'
-import { createUser, updateUser } from '@/api/services/users'
+import type {
+  CreateUserRequest,
+  UpdateUserRequest,
+  User,
+  UserDetail,
+} from '@/types/api'
 import { useAuthStore } from '@/stores/auth-store'
 import {
   type UserFormValues,
@@ -15,8 +18,10 @@ import {
   toUpdateUserPayload,
   toUserFormValues,
 } from '@/validators/user'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
+import type { ResourceMutations } from '@/hooks/use-resource-mutations'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -36,27 +41,43 @@ import { PasswordInput } from '@/components/password-input'
 interface UserFormProps {
   mode: 'create' | 'edit'
   user?: User | null
+  mutations: ResourceMutations<
+    UserDetail,
+    CreateUserRequest,
+    UpdateUserRequest,
+    number
+  >
   onSaved: (userId: number) => Promise<void> | void
   onCancel: () => void
 }
 
-export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
-  const { t, i18n } = useTranslation(['settings', 'common'])
+export function UserForm({
+  mode,
+  user,
+  mutations,
+  onSaved,
+  onCancel,
+}: UserFormProps) {
+  const { t } = useTranslation(['settings', 'common'])
   const currentUserId = useAuthStore((state) => state.user?.m_users_id)
   const isSelf =
     currentUserId !== undefined && user?.m_users_id === currentUserId
 
   const form = useForm<UserFormValues>({
-    resolver: zodResolver(createUserFormSchema(mode)),
+    resolver: zodResolver(createUserFormSchema(t, mode)),
     defaultValues: toUserFormValues(user),
   })
 
   const { isSubmitting } = form.formState
+  const isMutating = mutations.create.isPending || mutations.update.isPending
   const generalError = form.formState.errors.root?.message ?? ''
 
   useEffect(() => {
     form.reset(toUserFormValues(mode === 'create' ? null : user))
-  }, [form, i18n.language, mode, user])
+    // Reset only when the target record changes, not on background refetch
+    // or locale switch, to avoid wiping unsaved input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, mode, user?.m_users_id])
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     const formElement = event.currentTarget
@@ -65,7 +86,9 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
       async (values) => {
         try {
           if (mode === 'create') {
-            const created = await createUser(toCreateUserPayload(values))
+            const created = await mutations.create.mutateAsync(
+              toCreateUserPayload(values, t)
+            )
             toast.success(t('settings:users.toast.created'))
             await onSaved(created.m_users_id)
           } else {
@@ -76,15 +99,15 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
               })
               return
             }
-            const updated = await updateUser(
-              user.m_users_id,
-              toUpdateUserPayload(values)
-            )
+            const updated = await mutations.update.mutateAsync({
+              id: user.m_users_id,
+              payload: toUpdateUserPayload(values, t),
+            })
             toast.success(t('settings:users.toast.updated'))
             await onSaved(updated.m_users_id)
           }
         } catch (err) {
-          const mapped = applyFormApiError(err, form.setError)
+          const mapped = applyFormApiError(err, form)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -126,7 +149,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                 <FormControl>
                   <Input
                     placeholder={t('settings:users.form.namePlaceholder')}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     {...field}
                   />
                 </FormControl>
@@ -147,7 +170,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                 <FormControl>
                   <Input
                     placeholder={t('settings:users.form.usernamePlaceholder')}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     {...field}
                   />
                 </FormControl>
@@ -166,7 +189,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                   <Input
                     type='email'
                     placeholder={t('settings:users.form.emailPlaceholder')}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     {...field}
                   />
                 </FormControl>
@@ -184,7 +207,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                 <FormControl>
                   <Input
                     placeholder={t('settings:users.form.phonePlaceholder')}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     {...field}
                   />
                 </FormControl>
@@ -203,7 +226,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                   <Textarea
                     rows={3}
                     placeholder={t('settings:users.form.addressPlaceholder')}
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     {...field}
                   />
                 </FormControl>
@@ -228,7 +251,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                 <FormControl>
                   <PasswordInput
                     autoComplete='new-password'
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isMutating}
                     placeholder={
                       mode === 'create'
                         ? t('settings:users.form.passwordPlaceholderCreate')
@@ -256,7 +279,7 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
                   <Switch
                     checked={field.value}
                     onCheckedChange={field.onChange}
-                    disabled={isSelf || isSubmitting}
+                    disabled={isSelf || isSubmitting || isMutating}
                   />
                 </FormControl>
                 <FormLabel className='cursor-pointer text-sm font-medium'>
@@ -273,12 +296,12 @@ export function UserForm({ mode, user, onSaved, onCancel }: UserFormProps) {
           <Button
             type='button'
             variant='outline'
-            disabled={isSubmitting}
+            disabled={isSubmitting || isMutating}
             onClick={onCancel}
           >
             {t('common:actions.cancel')}
           </Button>
-          <Button type='submit' disabled={isSubmitting}>
+          <Button type='submit' disabled={isSubmitting || isMutating}>
             {isSubmitting ? (
               <Spinner className='mr-2' />
             ) : (
