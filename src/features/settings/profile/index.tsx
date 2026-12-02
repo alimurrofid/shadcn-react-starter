@@ -3,9 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { KeyRound, UserCheck } from 'lucide-react'
-import { toast } from 'sonner'
-import { getErrorMessage } from '@/api/errors'
-import { changePassword, updateProfile } from '@/api/services/auth'
 import { useAuthStore } from '@/stores/auth-store'
 import {
   type PasswordFormValues,
@@ -15,6 +12,7 @@ import {
   toProfileFormValues,
   toProfilePayload,
 } from '@/validators/profile'
+import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
 import { Button } from '@/components/ui/button'
@@ -40,19 +38,20 @@ import { Textarea } from '@/components/ui/textarea'
 import { BasicPage } from '@/components/global-layout/basic-page'
 import { Main } from '@/components/layout/main'
 import { PasswordInput } from '@/components/password-input'
+import { useProfileMutations } from './hooks/use-profile-mutations'
 
 export function SettingsProfile() {
-  const { t, i18n } = useTranslation('settings')
+  const { t } = useTranslation('settings')
   const user = useAuthStore((state) => state.user)
-  const refreshMe = useAuthStore((state) => state.refreshMe)
+  const mutations = useProfileMutations()
 
   const profileForm = useForm<ProfileFormValues>({
-    resolver: zodResolver(createProfileFormSchema()),
+    resolver: zodResolver(createProfileFormSchema(t)),
     defaultValues: toProfileFormValues(user),
   })
 
   const passwordForm = useForm<PasswordFormValues>({
-    resolver: zodResolver(createPasswordSchema()),
+    resolver: zodResolver(createPasswordSchema(t)),
     defaultValues: {
       current_password: '',
       password: '',
@@ -62,11 +61,8 @@ export function SettingsProfile() {
 
   useEffect(() => {
     profileForm.reset(toProfileFormValues(user))
-  }, [i18n.language, profileForm, user])
-
-  useEffect(() => {
-    passwordForm.clearErrors()
-  }, [i18n.language, passwordForm])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profileForm, user?.m_users_id])
 
   function handleProfileSubmit(event: FormEvent<HTMLFormElement>) {
     const formElement = event.currentTarget
@@ -74,11 +70,9 @@ export function SettingsProfile() {
     void profileForm.handleSubmit(
       async (values) => {
         try {
-          await updateProfile(toProfilePayload(values))
-          await refreshMe()
-          toast.success(t('profile.updateSuccess'))
+          await mutations.updateProfile.mutateAsync(toProfilePayload(values, t))
         } catch (err) {
-          const mapped = applyFormApiError(err, profileForm.setError)
+          const mapped = applyFormApiError(err, profileForm)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -101,15 +95,14 @@ export function SettingsProfile() {
     void passwordForm.handleSubmit(
       async (values) => {
         try {
-          await changePassword(values)
+          await mutations.changePassword.mutateAsync(values)
           passwordForm.reset({
             current_password: '',
             password: '',
             password_confirmation: '',
           })
-          toast.success(t('profile.passwordSuccess'))
         } catch (err) {
-          const mapped = applyFormApiError(err, passwordForm.setError)
+          const mapped = applyFormApiError(err, passwordForm)
           if (mapped) {
             requestAnimationFrame(() => focusFirstInvalidField(formElement))
             return
@@ -126,8 +119,10 @@ export function SettingsProfile() {
     )(event)
   }
 
-  const profileSubmitting = profileForm.formState.isSubmitting
-  const passwordSubmitting = passwordForm.formState.isSubmitting
+  const profileSubmitting =
+    profileForm.formState.isSubmitting || mutations.updateProfile.isPending
+  const passwordSubmitting =
+    passwordForm.formState.isSubmitting || mutations.changePassword.isPending
   const profileError = profileForm.formState.errors.root?.message ?? ''
   const passwordError = passwordForm.formState.errors.root?.message ?? ''
 
