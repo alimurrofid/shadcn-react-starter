@@ -27,7 +27,7 @@ import {
   rowSortingFeature,
   tableFeatures,
 } from '@tanstack/react-table'
-import { operatorFilterFn } from '@/lib/table-filters'
+import { operatorFilterFn, smartGlobalFilterFn } from '@/lib/table-filters'
 import { DEFAULT_PAGE_SIZE } from '@/constants/app'
 
 const dataTableFeatures = tableFeatures({
@@ -50,6 +50,7 @@ const dataTableFeatures = tableFeatures({
   filterFns: {
     includesString: filterFn_includesString,
     operator: operatorFilterFn,
+    smartGlobal: smartGlobalFilterFn,
   },
 })
 
@@ -173,7 +174,7 @@ export function useDataTable<TData extends RowData>({
     enableColumnResizing: true,
     columnResizeMode: 'onChange',
     enableSortingRemoval: false,
-    globalFilterFn: 'includesString',
+    globalFilterFn: 'smartGlobal',
     manualPagination: !paginated || manualPagination,
     manualSorting,
     manualFiltering,

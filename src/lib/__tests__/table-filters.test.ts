@@ -6,6 +6,7 @@ import {
 import {
   columnFiltersToTableFilters,
   operatorFilterFn,
+  smartGlobalFilterFn,
   tableFiltersToColumnFilters,
 } from '../table-filters'
 
@@ -56,9 +57,23 @@ describe('table-filters and data-table-query helpers', () => {
       })
     ).toBe(true)
     expect(operatorFilterFn(row(''), 'note', { operator: 'blank' })).toBe(true)
+    expect(operatorFilterFn(row([]), 'tags', { operator: 'blank' })).toBe(true)
     expect(operatorFilterFn(row('abc'), 'note', { operator: 'notBlank' })).toBe(
       true
     )
+    expect(
+      operatorFilterFn(row(100), 'price', {
+        operator: 'equals',
+        value: '100.0',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(null), 'price', {
+        operator: 'between',
+        value: 100,
+        valueTo: 600,
+      })
+    ).toBe(false)
     expect(
       operatorFilterFn(row(500), 'price', {
         operator: 'between',
@@ -78,6 +93,35 @@ describe('table-filters and data-table-query helpers', () => {
     expect(
       operatorFilterFn(row(500), 'price', { operator: 'lte', value: '500' })
     ).toBe(true)
+  })
+
+  it('matches boolean literals without matching inactive labels when searching for aktif', () => {
+    const activeRow = { getValue: () => true }
+    const inactiveRow = { getValue: () => false }
+
+    expect(smartGlobalFilterFn(activeRow, 'is_active', 'aktif')).toBe(true)
+    expect(smartGlobalFilterFn(inactiveRow, 'is_active', 'aktif')).toBe(false)
+    expect(smartGlobalFilterFn(activeRow, 'is_active', 'active')).toBe(true)
+    expect(smartGlobalFilterFn(inactiveRow, 'is_active', 'active')).toBe(false)
+    expect(smartGlobalFilterFn(inactiveRow, 'is_active', 'nonaktif')).toBe(true)
+    expect(smartGlobalFilterFn(activeRow, 'is_active', 'nonaktif')).toBe(false)
+    expect(smartGlobalFilterFn(inactiveRow, 'is_active', 'inactive')).toBe(true)
+    expect(smartGlobalFilterFn(activeRow, 'is_active', 'inactive')).toBe(false)
+
+    expect(operatorFilterFn(activeRow, 'is_active', ['aktif'])).toBe(true)
+    expect(operatorFilterFn(inactiveRow, 'is_active', ['aktif'])).toBe(false)
+    expect(
+      operatorFilterFn(inactiveRow, 'is_active', {
+        operator: 'in',
+        value: ['nonaktif'],
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(activeRow, 'is_active', {
+        operator: 'notEquals',
+        value: 'active',
+      })
+    ).toBe(false)
   })
 
   it('roundtrips ColumnFiltersState and TableFilter[] including between, numbers, and booleans', () => {

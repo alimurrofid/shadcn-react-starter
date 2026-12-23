@@ -239,7 +239,41 @@ export function tableFiltersToColumnFilters(
 }
 
 function isBlank(value: unknown): boolean {
-  return value === null || value === undefined || String(value).trim() === ''
+  return (
+    value === null ||
+    value === undefined ||
+    String(value).trim() === '' ||
+    (Array.isArray(value) && value.length === 0)
+  )
+}
+
+function matchesBooleanLiteral(
+  rawVal: boolean,
+  candidate: string,
+  substringMatch = false
+): boolean {
+  const normalized = candidate.trim().toLowerCase()
+  if (!normalized) return false
+
+  if (rawVal) {
+    return (
+      normalized === '1' ||
+      normalized === 'true' ||
+      normalized === 'aktif' ||
+      normalized === 'active' ||
+      (substringMatch &&
+        (normalized.startsWith('aktif') || normalized.startsWith('active')))
+    )
+  }
+
+  return (
+    normalized === '0' ||
+    normalized === 'false' ||
+    normalized === 'nonaktif' ||
+    normalized === 'inactive' ||
+    (substringMatch &&
+      (normalized.startsWith('nonaktif') || normalized.startsWith('inactive')))
+  )
 }
 
 export function operatorFilterFn(
@@ -255,11 +289,16 @@ export function operatorFilterFn(
 
   if (Array.isArray(filterValue)) {
     if (filterValue.length === 0) return true
-    const cellText =
-      rawCell === null || rawCell === undefined
-        ? ''
-        : String(rawCell).toLowerCase()
-    return filterValue.some((entry) => String(entry).toLowerCase() === cellText)
+    if (rawCell === null || rawCell === undefined) return false
+    const cellText = String(rawCell).toLowerCase()
+    return filterValue.some((entry) => {
+      const candidate = String(entry).toLowerCase()
+      if (candidate === cellText) return true
+      if (typeof rawCell === 'boolean') {
+        return matchesBooleanLiteral(rawCell, candidate)
+      }
+      return false
+    })
   }
 
   let operator: FilterOperator = 'contains'
@@ -277,15 +316,19 @@ export function operatorFilterFn(
   if (operator === 'blank') return isBlank(rawCell)
   if (operator === 'notBlank') return !isBlank(rawCell)
 
-  const text = rawCell === null || rawCell === undefined ? '' : String(rawCell)
-  const lowerText = text.toLowerCase()
-
   if (operator === 'in' || operator === 'notIn') {
-    const candidates = parseListValue(targetValue).map((item) =>
-      String(item).toLowerCase()
-    )
+    const candidates = parseListValue(targetValue)
     if (candidates.length === 0) return true
-    const matched = candidates.includes(lowerText)
+    if (rawCell === null || rawCell === undefined) return operator === 'notIn'
+    const lowerText = String(rawCell).toLowerCase()
+    const matched = candidates.some((item) => {
+      const candidate = String(item).toLowerCase()
+      if (candidate === lowerText) return true
+      if (typeof rawCell === 'boolean') {
+        return matchesBooleanLiteral(rawCell, candidate)
+      }
+      return false
+    })
     return operator === 'in' ? matched : !matched
   }
 
@@ -293,20 +336,49 @@ export function operatorFilterFn(
     const pair = Array.isArray(targetValue)
       ? targetValue
       : [targetValue, targetValueTo]
-    if (pair[0] === undefined || pair[1] === undefined) return true
+    const hasMin = pair[0] !== undefined && pair[0] !== null && pair[0] !== ''
+    const hasMax = pair[1] !== undefined && pair[1] !== null && pair[1] !== ''
+    if (!hasMin && !hasMax) return true
+    if (rawCell === null || rawCell === undefined) return false
     const num = Number(rawCell)
     const min = Number(pair[0])
     const max = Number(pair[1])
-    if (Number.isFinite(num) && Number.isFinite(min) && Number.isFinite(max)) {
-      return num >= min && num <= max
+    if (
+      !Number.isNaN(num) &&
+      (!hasMin || !Number.isNaN(min)) &&
+      (!hasMax || !Number.isNaN(max))
+    ) {
+      if (hasMin && hasMax) return num >= min && num <= max
+      if (hasMin) return num >= min
+      return num <= max
     }
-    return text >= String(pair[0]) && text <= String(pair[1])
+    const text = String(rawCell)
+    if (hasMin && hasMax) {
+      return text >= String(pair[0]) && text <= String(pair[1])
+    }
+    if (hasMin) return text >= String(pair[0])
+    return text <= String(pair[1])
   }
 
   const targetText =
-    targetValue === undefined || targetValue === null ? '' : String(targetValue)
+    targetValue === undefined || targetValue === null
+      ? ''
+      : String(targetValue).trim()
   if (targetText === '') return true
+  if (rawCell === null || rawCell === undefined) return false
+
+  if (typeof rawCell === 'boolean') {
+    const matched = matchesBooleanLiteral(rawCell, targetText, true)
+    return operator === 'notEquals' ? !matched : matched
+  }
+
+  const text = String(rawCell)
+  const lowerText = text.toLowerCase()
   const lowerTarget = targetText.toLowerCase()
+  const numCell = Number(rawCell)
+  const numTarget = Number(targetText)
+  const isBothNumeric =
+    !Number.isNaN(numCell) && !Number.isNaN(numTarget) && targetText !== ''
 
   switch (operator) {
     case 'contains':
@@ -316,18 +388,59 @@ export function operatorFilterFn(
     case 'endsWith':
       return lowerText.endsWith(lowerTarget)
     case 'equals':
-      return lowerText === lowerTarget
+      return isBothNumeric ? numCell === numTarget : lowerText === lowerTarget
     case 'notEquals':
-      return lowerText !== lowerTarget
+      return isBothNumeric ? numCell !== numTarget : lowerText !== lowerTarget
     case 'gt':
-      return Number(rawCell) > Number(targetText)
+      return isBothNumeric
+        ? numCell > numTarget
+        : text.localeCompare(targetText) > 0
     case 'gte':
-      return Number(rawCell) >= Number(targetText)
+      return isBothNumeric
+        ? numCell >= numTarget
+        : text.localeCompare(targetText) >= 0
     case 'lt':
-      return Number(rawCell) < Number(targetText)
+      return isBothNumeric
+        ? numCell < numTarget
+        : text.localeCompare(targetText) < 0
     case 'lte':
-      return Number(rawCell) <= Number(targetText)
+      return isBothNumeric
+        ? numCell <= numTarget
+        : text.localeCompare(targetText) <= 0
     default:
       return true
   }
+}
+
+export function smartGlobalFilterFn(
+  row: { getValue: (columnId: string) => unknown },
+  columnId: string,
+  filterValue: unknown
+): boolean {
+  if (filterValue === undefined || filterValue === null || filterValue === '') {
+    return true
+  }
+  const search = String(filterValue).trim().toLowerCase()
+  if (!search) return true
+
+  const rawVal = row.getValue(columnId)
+  if (rawVal === null || rawVal === undefined) return false
+
+  if (typeof rawVal === 'boolean') {
+    return matchesBooleanLiteral(rawVal, search, true)
+  }
+
+  if (typeof rawVal === 'object') {
+    if (Array.isArray(rawVal)) {
+      return rawVal.some((item) => {
+        if (typeof item === 'object' && item !== null) {
+          return JSON.stringify(item).toLowerCase().includes(search)
+        }
+        return String(item).toLowerCase().includes(search)
+      })
+    }
+    return JSON.stringify(rawVal).toLowerCase().includes(search)
+  }
+
+  return String(rawVal).toLowerCase().includes(search)
 }
