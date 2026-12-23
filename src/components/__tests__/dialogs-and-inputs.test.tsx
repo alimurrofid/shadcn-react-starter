@@ -14,12 +14,12 @@ import { FormDialog } from '../form-dialog'
 import { SearchableSelect } from '../searchable-select'
 
 const CHECKBOX_ITEMS: EntityCheckboxItem[] = [
-  { id: 1, label: 'products.view', description: 'Melihat produk' },
-  { id: 2, label: 'products.create', description: 'Membuat produk' },
+  { id: 1, label: 'products.view', description: 'View products' },
+  { id: 2, label: 'products.create', description: 'Create products' },
   {
     id: 3,
     label: 'settings.locked',
-    description: 'Terkunci',
+    description: 'Locked',
     disabled: true,
   },
 ]
@@ -38,11 +38,11 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
         <FormDialog
           open
           onOpenChange={onOpenChange}
-          title='Edit Produk'
-          description='Perbarui data'
+          title='Edit Product'
+          description='Update details'
           onSubmit={onSubmit}
         >
-          <p>Isi form</p>
+          <p>Form content</p>
         </FormDialog>
       </I18nextProvider>
     )
@@ -55,10 +55,10 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
         <FormDialog
           open
           onOpenChange={onOpenChange}
-          title='Detail Produk'
+          title='Product Details'
           readOnly
         >
-          <p>Isi detail</p>
+          <p>Detail content</p>
         </FormDialog>
       </I18nextProvider>
     )
@@ -94,7 +94,7 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
     await userEvent.click(page.getByRole('button', { name: 'Select All' }))
     await expect.element(page.getByText('2 selected')).toBeInTheDocument()
 
-    await userEvent.fill(page.getByPlaceholder('Search items...'), 'Membuat')
+    await userEvent.fill(page.getByPlaceholder('Search items...'), 'Create')
     await expect.element(page.getByText('products.create')).toBeInTheDocument()
     await expect
       .element(page.getByText('products.view'))
@@ -111,15 +111,15 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
           value='root'
           onChange={onChange}
           options={[
-            { value: 'root', label: 'Level Atas' },
-            { value: '4', label: 'Pengaturan', description: '/settings' },
+            { value: 'root', label: 'Top Level' },
+            { value: '4', label: 'Settings', description: '/settings' },
           ]}
         />
       </I18nextProvider>
     )
 
     await userEvent.click(page.getByRole('combobox', { name: 'Parent menu' }))
-    await userEvent.click(page.getByRole('option', { name: /Pengaturan/i }))
+    await userEvent.click(page.getByRole('option', { name: /Settings/i }))
     expect(onChange).toHaveBeenCalledWith('4')
   })
 
@@ -131,19 +131,19 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
           items={[
             {
               id: 1,
-              label: 'Lihat Produk',
+              label: 'View Products',
               description: 'products.view',
               group: 'products',
             },
             {
               id: 2,
-              label: 'Tambah Produk',
+              label: 'Add Products',
               description: 'products.create',
               group: 'products',
             },
             {
               id: 3,
-              label: 'Lihat Dashboard',
+              label: 'View Dashboard',
               description: 'dashboard.view',
               group: 'dashboard',
             },
@@ -165,8 +165,10 @@ describe('FormDialog, EntityCheckboxList, and SearchableSelect', () => {
     await expect.element(page.getByText('2 selected')).toBeInTheDocument()
 
     await userEvent.fill(page.getByPlaceholder('Search items...'), 'dashboard')
-    await expect.element(page.getByText('Lihat Dashboard')).toBeInTheDocument()
-    await expect.element(page.getByText('Lihat Produk')).not.toBeInTheDocument()
+    await expect.element(page.getByText('View Dashboard')).toBeInTheDocument()
+    await expect
+      .element(page.getByText('View Products'))
+      .not.toBeInTheDocument()
   })
 
   it('keeps SearchableSelect wheel-scrollable inside a modal FormDialog and avoids nested double scroll', async () => {

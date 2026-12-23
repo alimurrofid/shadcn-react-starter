@@ -42,7 +42,7 @@ const role: Role = {
 const detail: RoleDetail = {
   ...role,
   permissions: [
-    { m_permissions_id: 1, code: 'dashboard.view', name: 'Melihat dashboard' },
+    { m_permissions_id: 1, code: 'dashboard.view', name: 'View dashboard' },
   ],
 }
 
@@ -124,7 +124,7 @@ describe('roles service', () => {
     await expect(
       createRole({ code: 'operator', name: 'Operator' })
     ).resolves.toEqual(role)
-    await expect(updateRole(3, { name: 'Operator Baru' })).resolves.toEqual(
+    await expect(updateRole(3, { name: 'Updated Operator' })).resolves.toEqual(
       role
     )
     await expect(deleteRole(3)).resolves.toBeUndefined()
@@ -142,7 +142,7 @@ describe('roles service', () => {
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
     expect(api.PATCH).toHaveBeenCalledWith('/roles/{id}', {
-      body: { name: 'Operator Baru' },
+      body: { name: 'Updated Operator' },
       params: {
         header: { 'X-Requested-With': 'XMLHttpRequest' },
         path: { id: 3 },

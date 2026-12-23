@@ -27,8 +27,8 @@ describe('applyFormApiError', () => {
       code: 'VALIDATION_ERROR',
       message: 'Validation failed',
       errors: {
-        username: ['Username sudah digunakan.'],
-        product_code: ['Kode produk wajib unik.'],
+        username: ['Username is already taken.'],
+        product_code: ['Product code must be unique.'],
       },
     })
 
@@ -39,11 +39,11 @@ describe('applyFormApiError', () => {
     expect(handled).toBe(true)
     expect(setError).toHaveBeenCalledWith('username', {
       type: 'server',
-      message: 'Username sudah digunakan.',
+      message: 'Username is already taken.',
     })
     expect(setError).toHaveBeenCalledWith('code', {
       type: 'server',
-      message: 'Kode produk wajib unik.',
+      message: 'Product code must be unique.',
     })
   })
 

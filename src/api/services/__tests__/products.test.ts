@@ -30,7 +30,7 @@ const product: Product = {
   code: 'SKU-001',
   name: 'Indomie Goreng',
   brand: 'Indofood',
-  category: 'Makanan Instan',
+  category: 'Instant Food',
   unit: 'pcs',
   description: null,
   price: 3500,
@@ -130,15 +130,15 @@ describe('products service', () => {
         code: 'SKU-001',
         name: 'Indomie Goreng',
         brand: 'Indofood',
-        category: 'Makanan Instan',
+        category: 'Instant Food',
         unit: 'pcs',
         price: 3500,
         stock: 100,
       })
     ).resolves.toEqual(product)
-    await expect(updateProduct(1, { name: 'Indomie Baru' })).resolves.toEqual(
-      product
-    )
+    await expect(
+      updateProduct(1, { name: 'Indomie Goreng Jumbo' })
+    ).resolves.toEqual(product)
     await expect(deleteProduct(1)).resolves.toBeUndefined()
     await expect(bulkDeleteProducts([1, 2])).resolves.toEqual({ deleted: 2 })
 
@@ -150,7 +150,7 @@ describe('products service', () => {
         code: 'SKU-001',
         name: 'Indomie Goreng',
         brand: 'Indofood',
-        category: 'Makanan Instan',
+        category: 'Instant Food',
         unit: 'pcs',
         price: 3500,
         stock: 100,
@@ -170,7 +170,7 @@ describe('products service', () => {
       },
     })
     expect(api.PATCH).toHaveBeenCalledWith('/products/{id}', {
-      body: { name: 'Indomie Baru' },
+      body: { name: 'Indomie Goreng Jumbo' },
       params: {
         header: {
           'X-Requested-With': 'XMLHttpRequest',

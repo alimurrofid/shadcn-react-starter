@@ -81,9 +81,9 @@ describe('UserAuthForm', () => {
       new ApiError({
         status: 422,
         code: 'VALIDATION_ERROR',
-        message: 'Validasi gagal',
+        message: 'Validation failed',
         errors: {
-          username: ['Akun sedang dinonaktifkan.'],
+          username: ['Account is currently deactivated.'],
         },
       })
     )
@@ -93,7 +93,7 @@ describe('UserAuthForm', () => {
     await userEvent.click(submitButton)
 
     await expect
-      .element(screen.getByText('Akun sedang dinonaktifkan.'))
+      .element(screen.getByText('Account is currently deactivated.'))
       .toBeInTheDocument()
   })
 })

@@ -57,7 +57,7 @@ const sampleProduct = {
   code: 'SKU-001',
   name: 'Indomie Goreng',
   brand: 'Indofood',
-  category: 'Makanan Instan',
+  category: 'Instant Food',
   unit: 'pcs',
   description: null,
   price: 3500,
@@ -107,7 +107,7 @@ describe('ProductsPage', () => {
       ...sampleProduct,
       m_products_id: 2,
       code: 'SKU-002',
-      name: 'Aqua 600ml',
+      name: 'Aqua Botol 600ml',
     })
 
     await renderProducts()
@@ -120,10 +120,13 @@ describe('ProductsPage', () => {
       .toBeInTheDocument()
 
     await userEvent.fill(page.getByLabelText('SKU Code *'), 'SKU-002')
-    await userEvent.fill(page.getByLabelText('Product Name *'), 'Aqua 600ml')
+    await userEvent.fill(
+      page.getByLabelText('Product Name *'),
+      'Aqua Botol 600ml'
+    )
     await userEvent.fill(page.getByLabelText('Brand *'), 'Aqua')
-    await userEvent.fill(page.getByLabelText('Category *'), 'Minuman')
-    await userEvent.fill(page.getByLabelText('Unit *'), 'botol')
+    await userEvent.fill(page.getByLabelText('Category *'), 'Beverages')
+    await userEvent.fill(page.getByLabelText('Unit *'), 'pack')
     await userEvent.fill(page.getByLabelText('Price (IDR) *'), '4000')
     await userEvent.fill(page.getByLabelText('Stock *'), '50')
 
@@ -132,10 +135,10 @@ describe('ProductsPage', () => {
     await vi.waitFor(() =>
       expect(productsService.createProduct).toHaveBeenCalledWith({
         code: 'SKU-002',
-        name: 'Aqua 600ml',
+        name: 'Aqua Botol 600ml',
         brand: 'Aqua',
-        category: 'Minuman',
-        unit: 'botol',
+        category: 'Beverages',
+        unit: 'pack',
         description: null,
         price: 4000,
         stock: 50,

@@ -32,7 +32,7 @@ describe('settings validators', () => {
     const profileForm = createProfileFormSchema(i18n.t)
     expect(
       profileForm.safeParse({
-        name: 'Admin Utama',
+        name: 'Main Admin',
         username: 'Admin.One',
         email: '',
         phone: ' ',
@@ -43,7 +43,7 @@ describe('settings validators', () => {
     expect(
       toProfilePayload(
         {
-          name: ' Admin Utama ',
+          name: ' Main Admin ',
           username: ' Admin.One ',
           email: '',
           phone: ' ',
@@ -52,7 +52,7 @@ describe('settings validators', () => {
         i18n.t
       )
     ).toEqual({
-      name: 'Admin Utama',
+      name: 'Main Admin',
       username: 'admin.one',
       email: null,
       phone: null,
@@ -192,7 +192,7 @@ describe('settings validators', () => {
     expect(
       createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
-        name: 'Produk',
+        name: 'Products',
         url: 'products',
         icon: '',
         parent_id: 'root',
@@ -205,7 +205,7 @@ describe('settings validators', () => {
     expect(
       createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
-        name: 'Produk',
+        name: 'Products',
         url: '/products',
         icon: '',
         parent_id: 'root',
@@ -218,7 +218,7 @@ describe('settings validators', () => {
     expect(
       createMenuFormSchema(i18n.t).safeParse({
         code: 'products',
-        name: 'Produk',
+        name: 'Products',
         url: '/products',
         icon: '',
         parent_id: 'root',

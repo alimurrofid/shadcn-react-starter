@@ -3,7 +3,7 @@ import type { AuthContext } from '@/types/api'
 import { createApiClient, mutationHeaderParams } from '@/api/client'
 import { ApiError, unwrap } from '@/api/errors'
 
-const BASE_URL = 'https://api.test/api/v1'
+const BASE_URL = 'https://api.test/api'
 
 const authContext: AuthContext = {
   user: {
@@ -141,7 +141,7 @@ describe('api client', () => {
             return jsonResponse(
               {
                 success: false,
-                message: 'CSRF token tidak valid.',
+                message: 'Invalid CSRF token.',
                 code: 'CSRF_INVALID',
                 request_id: 'csrf-1',
                 timestamp: '2026-11-20T00:00:00Z',
@@ -365,7 +365,7 @@ describe('api client', () => {
 
     const request = fetchMock.mock.calls[0]?.[0] as Request
     const url = new URL(request.url)
-    expect(url.pathname).toBe('/api/v1/products')
+    expect(url.pathname).toBe('/api/products')
     expect(url.searchParams.get('page')).toBe('2')
     expect(url.searchParams.get('per_page')).toBe('20')
     expect(url.searchParams.get('search')).toBe('mie')
@@ -460,9 +460,9 @@ describe('api client', () => {
       jsonResponse(
         {
           success: false,
-          message: 'Validasi gagal.',
+          message: 'Validation failed.',
           code: 'VALIDATION_ERROR',
-          errors: { name: ['Nama wajib diisi.'] },
+          errors: { name: ['Name is required.'] },
           request_id: 'req-42',
           timestamp: '2026-11-20T00:00:00Z',
         },
@@ -487,8 +487,8 @@ describe('api client', () => {
     expect(thrown).toMatchObject({
       status: 422,
       code: 'VALIDATION_ERROR',
-      message: 'Validasi gagal.',
-      errors: { name: ['Nama wajib diisi.'] },
+      message: 'Validation failed.',
+      errors: { name: ['Name is required.'] },
       requestId: 'req-42',
     })
   })

@@ -76,7 +76,7 @@ const samplePermissions = [
   {
     m_permissions_id: 1,
     code: 'dashboard.view',
-    name: 'Lihat Dashboard',
+    name: 'View Dashboard',
     group_name: 'dashboard',
     description: null,
     is_active: true,
@@ -88,7 +88,7 @@ const samplePermissions = [
   {
     m_permissions_id: 2,
     code: 'products.view',
-    name: 'Lihat Produk',
+    name: 'View Products',
     group_name: 'products',
     description: null,
     is_active: true,
@@ -107,7 +107,7 @@ describe('RBAC and Menu Management pages', () => {
       isAuthenticated: true,
       user: {
         m_users_id: 1,
-        name: 'Admin Utama',
+        name: 'Main Admin',
         username: 'admin',
         email: 'admin@example.com',
         phone: null,
@@ -202,7 +202,7 @@ describe('RBAC and Menu Management pages', () => {
       data: [
         {
           m_users_id: 2,
-          name: 'Operator Satu',
+          name: 'Operator One',
           username: 'operator1',
           email: 'op@example.com',
           is_active: true,
@@ -219,7 +219,7 @@ describe('RBAC and Menu Management pages', () => {
     )
     vi.mocked(accessService.setUserAccess).mockResolvedValue({
       m_users_id: 2,
-      name: 'Operator Satu',
+      name: 'Operator One',
       username: 'operator1',
       email: 'op@example.com',
       is_active: true,
@@ -230,14 +230,14 @@ describe('RBAC and Menu Management pages', () => {
 
     await renderWithProviders(<UserAccessPage />)
 
-    await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
+    await expect.element(page.getByText('Operator One')).toBeInTheDocument()
     await userEvent.click(
       page.getByRole('button', { name: 'Manage Direct Permissions' })
     )
     await expect
       .element(
         page.getByRole('heading', {
-          name: 'Manage Direct Permissions: Operator Satu',
+          name: 'Manage Direct Permissions: Operator One',
         })
       )
       .toBeInTheDocument()
@@ -264,7 +264,7 @@ describe('RBAC and Menu Management pages', () => {
       data: [
         {
           m_users_id: 2,
-          name: 'Operator Satu',
+          name: 'Operator One',
           username: 'operator1',
           email: 'op@example.com',
           is_active: true,
@@ -306,7 +306,7 @@ describe('RBAC and Menu Management pages', () => {
     )
     vi.mocked(accessService.setUserAccess).mockResolvedValue({
       m_users_id: 2,
-      name: 'Operator Satu',
+      name: 'Operator One',
       username: 'operator1',
       email: 'op@example.com',
       is_active: true,
@@ -320,7 +320,7 @@ describe('RBAC and Menu Management pages', () => {
 
     await renderWithProviders(<UserAccessPage />)
 
-    await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
+    await expect.element(page.getByText('Operator One')).toBeInTheDocument()
     await userEvent.click(page.getByRole('button', { name: 'Manage Roles' }))
     await userEvent.click(page.getByText('operator', { exact: true }))
     await userEvent.click(page.getByRole('button', { name: 'Save Roles' }))

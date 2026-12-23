@@ -10,7 +10,7 @@ describe('mock handlers', () => {
   afterAll(() => server.close())
 
   it('serves auth context compatible with the app', async () => {
-    const response = await fetch('http://localhost:3000/api/v1/auth/login', {
+    const response = await fetch('http://localhost:3000/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username: 'superadmin', password: 'password' }),
@@ -31,7 +31,7 @@ describe('mock handlers', () => {
 
   it('serves paginated products and the menu tree', async () => {
     const productsResponse = await fetch(
-      'http://localhost:3000/api/v1/products?page=1&per_page=10&sort=name&dir=asc'
+      'http://localhost:3000/api/products?page=1&per_page=10&sort=name&dir=asc'
     )
     const productsBody = (await productsResponse.json()) as {
       data: unknown[]
@@ -42,7 +42,7 @@ describe('mock handlers', () => {
     expect(productsBody.meta.per_page).toBe(10)
 
     const menusResponse = await fetch(
-      'http://localhost:3000/api/v1/menus/tree?include_inactive=true'
+      'http://localhost:3000/api/menus/tree?include_inactive=true'
     )
     const menusBody = (await menusResponse.json()) as {
       data: Array<{ code: string }>
@@ -52,7 +52,7 @@ describe('mock handlers', () => {
   })
 
   it('grants admin products.view, sorts user-access by roles, and persists menu reorder', async () => {
-    const loginRes = await fetch('http://localhost:3000/api/v1/auth/login', {
+    const loginRes = await fetch('http://localhost:3000/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username: 'admin', password: 'password' }),
@@ -63,7 +63,7 @@ describe('mock handlers', () => {
     expect(loginBody.data.permissions).toContain('products.view')
 
     const accessRes = await fetch(
-      'http://localhost:3000/api/v1/user-access?page=1&per_page=10&sort=roles&dir=desc'
+      'http://localhost:3000/api/user-access?page=1&per_page=10&sort=roles&dir=desc'
     )
     expect(accessRes.status).toBe(200)
     const accessBody = (await accessRes.json()) as {
@@ -71,24 +71,21 @@ describe('mock handlers', () => {
     }
     expect(accessBody.data[0]?.roles[0]?.name).toBe('User')
 
-    const reorderRes = await fetch(
-      'http://localhost:3000/api/v1/menus/reorder',
-      {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          items: [
-            { id: 4, sort_order: 1 },
-            { id: 1, sort_order: 2 },
-            { id: 3, sort_order: 3 },
-          ],
-        }),
-      }
-    )
+    const reorderRes = await fetch('http://localhost:3000/api/menus/reorder', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: [
+          { id: 4, sort_order: 1 },
+          { id: 1, sort_order: 2 },
+          { id: 3, sort_order: 3 },
+        ],
+      }),
+    })
     expect(reorderRes.status).toBe(204)
 
     const menusRes = await fetch(
-      'http://localhost:3000/api/v1/menus/tree?include_inactive=true'
+      'http://localhost:3000/api/menus/tree?include_inactive=true'
     )
     const menusBody = (await menusRes.json()) as {
       data: Array<{ code: string }>

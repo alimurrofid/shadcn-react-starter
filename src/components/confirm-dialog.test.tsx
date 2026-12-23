@@ -18,18 +18,18 @@ describe('ConfirmDialog', () => {
         <ConfirmDialog
           open
           onOpenChange={vi.fn()}
-          title='Hapus data'
-          desc='Tindakan ini tidak dapat dibatalkan.'
+          title='Delete record'
+          desc='This action cannot be undone.'
           handleConfirm={vi.fn()}
         />
       </I18nextProvider>
     )
 
     await expect
-      .element(getByRole('heading', { name: 'Hapus data' }))
+      .element(getByRole('heading', { name: 'Delete record' }))
       .toBeInTheDocument()
     await expect
-      .element(getByText('Tindakan ini tidak dapat dibatalkan.'))
+      .element(getByText('This action cannot be undone.'))
       .toBeInTheDocument()
     await expect
       .element(getByRole('button', { name: 'Cancel' }))

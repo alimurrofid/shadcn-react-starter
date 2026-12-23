@@ -118,7 +118,9 @@ describe('users service', () => {
         password: 'Password12345!',
       })
     ).resolves.toEqual(detail)
-    await expect(updateUser(2, { name: 'Admin Baru' })).resolves.toEqual(detail)
+    await expect(updateUser(2, { name: 'Updated Admin' })).resolves.toEqual(
+      detail
+    )
     await expect(deleteUser(2)).resolves.toBeUndefined()
     await expect(bulkDeleteUsers([2, 3])).resolves.toEqual({ deleted: 2 })
 
@@ -134,7 +136,7 @@ describe('users service', () => {
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
     expect(api.PATCH).toHaveBeenCalledWith('/users/{id}', {
-      body: { name: 'Admin Baru' },
+      body: { name: 'Updated Admin' },
       params: {
         header: { 'X-Requested-With': 'XMLHttpRequest' },
         path: { id: 2 },

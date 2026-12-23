@@ -28,7 +28,7 @@ vi.mock('@/api/client', () => ({
 const permission: Permission = {
   m_permissions_id: 5,
   code: 'products.create',
-  name: 'Menambah produk',
+  name: 'Create products',
   group_name: 'products',
   description: null,
   is_active: true,
@@ -98,12 +98,12 @@ describe('permissions service', () => {
     await expect(
       createPermission({
         code: 'products.create',
-        name: 'Menambah produk',
+        name: 'Create products',
         group_name: 'products',
       })
     ).resolves.toEqual(permission)
     await expect(
-      updatePermission(5, { name: 'Tambah produk' })
+      updatePermission(5, { name: 'Add products' })
     ).resolves.toEqual(permission)
     await expect(deletePermission(5)).resolves.toBeUndefined()
     await expect(bulkDeletePermissions([5])).resolves.toEqual({ deleted: 1 })
@@ -111,13 +111,13 @@ describe('permissions service', () => {
     expect(api.POST).toHaveBeenNthCalledWith(1, '/permissions', {
       body: {
         code: 'products.create',
-        name: 'Menambah produk',
+        name: 'Create products',
         group_name: 'products',
       },
       params: { header: { 'X-Requested-With': 'XMLHttpRequest' } },
     })
     expect(api.PATCH).toHaveBeenCalledWith('/permissions/{id}', {
-      body: { name: 'Tambah produk' },
+      body: { name: 'Add products' },
       params: {
         header: { 'X-Requested-With': 'XMLHttpRequest' },
         path: { id: 5 },

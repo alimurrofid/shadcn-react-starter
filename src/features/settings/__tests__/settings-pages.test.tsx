@@ -116,7 +116,7 @@ const sampleRole = {
 const samplePermission = {
   m_permissions_id: 2,
   code: 'products.view',
-  name: 'Lihat Produk',
+  name: 'View Products',
   group_name: 'products',
   description: null,
   is_active: true,
@@ -128,7 +128,7 @@ const samplePermission = {
 
 const sampleUserRow = {
   m_users_id: 2,
-  name: 'Operator Satu',
+  name: 'Operator One',
   username: 'operator1',
   email: 'operator1@example.com',
   phone: '08123456789',
@@ -148,7 +148,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
       isAuthenticated: true,
       user: {
         m_users_id: 1,
-        name: 'Admin Utama',
+        name: 'Main Admin',
         username: 'admin',
         email: 'admin@example.com',
         phone: null,
@@ -179,7 +179,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
   it('submits profile update and validates password mismatch before calling changePassword', async () => {
     vi.mocked(authService.updateProfile).mockResolvedValue({
       m_users_id: 1,
-      name: 'Admin Baru',
+      name: 'Updated Admin',
       username: 'admin',
       email: 'admin@example.com',
       phone: null,
@@ -195,12 +195,12 @@ describe('Settings profile, users, roles, and permissions pages', () => {
 
     const nameInput = page.getByLabelText(/Full Name/)
     await userEvent.clear(nameInput)
-    await userEvent.fill(nameInput, 'Admin Baru')
+    await userEvent.fill(nameInput, 'Updated Admin')
     await userEvent.click(page.getByRole('button', { name: 'Save Profile' }))
 
     await vi.waitFor(() =>
       expect(authService.updateProfile).toHaveBeenCalledWith({
-        name: 'Admin Baru',
+        name: 'Updated Admin',
         username: 'admin',
         email: 'admin@example.com',
         phone: null,
@@ -276,7 +276,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     vi.mocked(permissionsService.deletePermission).mockResolvedValue(undefined)
 
     const permView = await renderWithProviders(<PermissionsPage />)
-    await expect.element(page.getByText('Lihat Produk')).toBeInTheDocument()
+    await expect.element(page.getByText('View Products')).toBeInTheDocument()
 
     await userEvent.click(page.getByRole('button', { name: 'Delete' }))
     await userEvent.click(
@@ -294,7 +294,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     vi.mocked(usersService.deleteUser).mockResolvedValue(undefined)
 
     await renderWithProviders(<UsersPage />)
-    await expect.element(page.getByText('Operator Satu')).toBeInTheDocument()
+    await expect.element(page.getByText('Operator One')).toBeInTheDocument()
     await userEvent.click(page.getByRole('button', { name: 'Delete' }))
     await userEvent.click(
       page.getByRole('alertdialog').getByRole('button', { name: 'Delete' })
@@ -354,7 +354,7 @@ describe('Settings profile, users, roles, and permissions pages', () => {
     })
 
     await renderWithProviders(<PermissionsPage />)
-    await expect.element(page.getByText('Lihat Produk')).toBeInTheDocument()
+    await expect.element(page.getByText('View Products')).toBeInTheDocument()
 
     const permDescBtn = page.getByRole('button', {
       name: 'Column options for Description',

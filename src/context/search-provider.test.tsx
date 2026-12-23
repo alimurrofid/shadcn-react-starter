@@ -39,7 +39,7 @@ const testMenus: MenuNode[] = [
   {
     m_menus_id: 4,
     code: 'settings',
-    name: 'Pengaturan',
+    name: 'Settings',
     url: null,
     icon: 'Settings',
     parent_id: null,
@@ -51,7 +51,7 @@ const testMenus: MenuNode[] = [
       {
         m_menus_id: 5,
         code: 'settings.users',
-        name: 'Pengguna',
+        name: 'Users',
         url: '/settings/users',
         icon: 'Users',
         parent_id: 4,

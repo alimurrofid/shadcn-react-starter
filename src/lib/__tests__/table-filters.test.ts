@@ -46,13 +46,13 @@ describe('table-filters and data-table-query helpers', () => {
     expect(
       operatorFilterFn(row('Snack'), 'category', {
         operator: 'in',
-        value: ['Snack', 'Minuman'],
+        value: ['Snack', 'Beverages'],
       })
     ).toBe(true)
     expect(
       operatorFilterFn(row('Snack'), 'category', {
         operator: 'notIn',
-        value: ['Minuman'],
+        value: ['Beverages'],
       })
     ).toBe(true)
     expect(operatorFilterFn(row(''), 'note', { operator: 'blank' })).toBe(true)
@@ -126,17 +126,17 @@ describe('table-filters and data-table-query helpers', () => {
       {
         page: '3',
         per_page: '20',
-        search: 'kopi',
+        search: 'coffee',
         sort: 'forbidden_field',
         dir: 'asc',
-        filters: JSON.stringify([{ id: 'name', value: 'kopi' }]),
+        filters: JSON.stringify([{ id: 'name', value: 'coffee' }]),
       },
       defaults
     )
 
     expect(parsed.page).toBe(3)
     expect(parsed.perPage).toBe(20)
-    expect(parsed.search).toBe('kopi')
+    expect(parsed.search).toBe('coffee')
     expect(parsed.sort).toBe('created_at')
     expect(parsed.dir).toBe('asc')
     expect(parsed.filters).toHaveLength(1)
@@ -145,10 +145,10 @@ describe('table-filters and data-table-query helpers', () => {
     expect(serialized).toEqual({
       page: 3,
       per_page: 20,
-      search: 'kopi',
+      search: 'coffee',
       sort: 'created_at',
       dir: 'asc',
-      filters: JSON.stringify([{ id: 'name', value: 'kopi' }]),
+      filters: JSON.stringify([{ id: 'name', value: 'coffee' }]),
     })
   })
 })

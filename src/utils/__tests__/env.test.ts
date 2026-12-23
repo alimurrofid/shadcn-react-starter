@@ -6,13 +6,13 @@ describe('EnvSchema validation', () => {
     it('validates with all required fields', () => {
       const result = EnvSchema.safeParse({
         VITE_SERVER_API_URL: 'https://api.example.com',
-        VITE_SERVER_API_PREFIX: '/v1',
+        VITE_SERVER_API_PREFIX: '/api',
       })
 
       expect(result.success).toBe(true)
       if (result.success) {
         expect(result.data.VITE_SERVER_API_URL).toBe('https://api.example.com')
-        expect(result.data.VITE_SERVER_API_PREFIX).toBe('/v1')
+        expect(result.data.VITE_SERVER_API_PREFIX).toBe('/api')
         expect(result.data.VITE_SERVER_API_TIMEOUT).toBe(5000)
         expect(result.data.VITE_USE_MOCK).toBe(false)
       }
@@ -21,7 +21,7 @@ describe('EnvSchema validation', () => {
     it('parses the mock flag from a string', () => {
       const result = EnvSchema.safeParse({
         VITE_SERVER_API_URL: 'https://api.example.com',
-        VITE_SERVER_API_PREFIX: '/api/v1',
+        VITE_SERVER_API_PREFIX: '/api',
         VITE_USE_MOCK: 'true',
       })
 
@@ -61,7 +61,7 @@ describe('EnvSchema validation', () => {
     it('fails when VITE_SERVER_API_PREFIX does not start with /', () => {
       const result = EnvSchema.safeParse({
         VITE_SERVER_API_URL: 'https://api.example.com',
-        VITE_SERVER_API_PREFIX: 'api/v1',
+        VITE_SERVER_API_PREFIX: 'api',
       })
 
       expect(result.success).toBe(false)
@@ -70,7 +70,7 @@ describe('EnvSchema validation', () => {
     it('rejects relative URLs', () => {
       const result = EnvSchema.safeParse({
         VITE_SERVER_API_URL: '/api',
-        VITE_SERVER_API_PREFIX: '/v1',
+        VITE_SERVER_API_PREFIX: '/api',
       })
 
       expect(result.success).toBe(false)
@@ -93,14 +93,14 @@ describe('env module', () => {
 
     expect(envError).not.toBeNull()
     expect(env.VITE_SERVER_API_URL).toBe('')
-    expect(env.VITE_SERVER_API_PREFIX).toBe('/api/v1')
+    expect(env.VITE_SERVER_API_PREFIX).toBe('/api')
     expect(env.VITE_SERVER_API_TIMEOUT).toBe(5000)
     expect(env.VITE_USE_MOCK).toBe(false)
   })
 
   it('uses the parsed values when env is valid', async () => {
     vi.stubEnv('VITE_SERVER_API_URL', 'https://api.example.com')
-    vi.stubEnv('VITE_SERVER_API_PREFIX', '/v1')
+    vi.stubEnv('VITE_SERVER_API_PREFIX', '/api')
     vi.stubEnv('VITE_SERVER_API_TIMEOUT', '9000')
 
     const { env, envError } = await import('@/utils/env')
@@ -108,7 +108,7 @@ describe('env module', () => {
     expect(envError).toBeNull()
     expect(env).toEqual({
       VITE_SERVER_API_URL: 'https://api.example.com',
-      VITE_SERVER_API_PREFIX: '/v1',
+      VITE_SERVER_API_PREFIX: '/api',
       VITE_SERVER_API_TIMEOUT: 9000,
       VITE_USE_MOCK: false,
     })

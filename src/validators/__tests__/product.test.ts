@@ -16,10 +16,10 @@ describe('product validator', () => {
     const payload = toProductPayload(
       {
         code: ' SKU-999 ',
-        name: ' Kopi Robusta ',
-        brand: ' Kapal Api ',
-        category: ' Minuman ',
-        unit: 'bag',
+        name: ' Kopi Kapal Api 200g ',
+        brand: ' Mayora ',
+        category: ' Beverages ',
+        unit: 'pack',
         description: '',
         price: '25000',
         stock: '15',
@@ -30,10 +30,10 @@ describe('product validator', () => {
 
     expect(payload).toEqual({
       code: 'SKU-999',
-      name: 'Kopi Robusta',
-      brand: 'Kapal Api',
-      category: 'Minuman',
-      unit: 'bag',
+      name: 'Kopi Kapal Api 200g',
+      brand: 'Mayora',
+      category: 'Beverages',
+      unit: 'pack',
       description: null,
       price: 25000,
       stock: 15,

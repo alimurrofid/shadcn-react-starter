@@ -7,12 +7,12 @@ import { DEFAULT_LOCALE } from '@/plugins/i18n'
 import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import { useAuthStore } from '@/stores/auth-store'
 import { SearchProvider } from '@/context/search-provider'
-import { Checkbox } from '@/components/ui/checkbox'
-import { SidebarProvider } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/components/layout/app-sidebar'
 import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Main } from '@/components/layout/main'
+import { Checkbox } from '@/components/ui/checkbox'
+import { SidebarProvider } from '@/components/ui/sidebar'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { UserCreatePage } from '@/features/settings/users/create'
@@ -105,7 +105,7 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
       isAuthenticated: true,
       user: {
         m_users_id: 1,
-        name: 'Admin Utama',
+        name: 'Main Admin',
         username: 'admin',
         email: 'admin@example.com',
         phone: null,
@@ -278,9 +278,9 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
       </I18nextProvider>
     )
 
-    const profileTrigger = page.getByRole('button', { name: /Admin Utama/ })
+    const profileTrigger = page.getByRole('button', { name: /Main Admin/ })
     await expect.element(profileTrigger).toBeInTheDocument()
-    expect(profileTrigger.element().textContent).toContain('Admin Utama')
+    expect(profileTrigger.element().textContent).toContain('Main Admin')
     expect(profileTrigger.element().textContent).toContain('admin')
 
     await userEvent.click(profileTrigger)

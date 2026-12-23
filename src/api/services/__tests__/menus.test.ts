@@ -29,7 +29,7 @@ vi.mock('@/api/client', () => ({
 const menu: MenuNode = {
   m_menus_id: 3,
   code: 'products',
-  name: 'Produk',
+  name: 'Products',
   url: '/products',
   icon: 'Package',
   parent_id: 2,
@@ -78,12 +78,14 @@ describe('menus service', () => {
     await expect(
       createMenu({
         code: 'products',
-        name: 'Produk',
+        name: 'Products',
         permission_id: 2,
         sort_order: 2,
       })
     ).resolves.toEqual(menu)
-    await expect(updateMenu(3, { name: 'Produk Baru' })).resolves.toEqual(menu)
+    await expect(updateMenu(3, { name: 'Updated Products' })).resolves.toEqual(
+      menu
+    )
     await expect(deleteMenu(3)).resolves.toBeUndefined()
     await expect(bulkDeleteMenus([3])).resolves.toEqual({ deleted: 2 })
     await expect(
