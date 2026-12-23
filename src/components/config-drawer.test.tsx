@@ -93,7 +93,7 @@ describe('ConfigDrawer', () => {
       document.querySelector('[data-name="icon-menu-collapsible"]')
     ).not.toBeNull()
     expect(
-      document.querySelector('[data-name="icon-menu-vercel"]')
+      document.querySelector('[data-name="icon-menu-stacked"]')
     ).not.toBeNull()
 
     await userEvent.click(page.getByRole('radio', { name: 'Select floating' }))
@@ -103,8 +103,10 @@ describe('ConfigDrawer', () => {
     expect(useThemeStore.getState().radius).toBe(0.75)
 
     await userEvent.click(page.getByRole('radio', { name: 'Select stacked' }))
-    expect(useSidebarConfigStore.getState().menuMode).toBe('vercel')
-    expect(window.localStorage.getItem(SIDEBAR_STORAGE_KEY)).toContain('vercel')
+    expect(useSidebarConfigStore.getState().menuMode).toBe('stacked')
+    expect(window.localStorage.getItem(SIDEBAR_STORAGE_KEY)).toContain(
+      'stacked'
+    )
 
     await userEvent.click(
       page.getByRole('button', { name: 'Reset Preferences' })

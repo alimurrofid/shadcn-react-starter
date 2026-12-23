@@ -51,6 +51,22 @@ export const useSidebarConfigStore = create<SidebarConfigStoreState>()(
     }),
     {
       name: SIDEBAR_STORAGE_KEY,
+      version: 1,
+      migrate: (persistedState) => {
+        const state = (persistedState ?? {}) as Partial<{
+          menuMode: MenuMode | 'vercel'
+          variant: SidebarVariant
+          collapsible: SidebarCollapsible
+        }>
+        return {
+          menuMode:
+            state.menuMode === 'vercel'
+              ? 'stacked'
+              : (state.menuMode ?? DEFAULT_MENU_MODE),
+          variant: state.variant ?? DEFAULT_SIDEBAR_VARIANT,
+          collapsible: state.collapsible ?? DEFAULT_SIDEBAR_COLLAPSIBLE,
+        }
+      },
       partialize: (state) => ({
         menuMode: state.menuMode,
         variant: state.variant,

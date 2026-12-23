@@ -101,7 +101,7 @@
     "menuLayout": "Sidebar Layout",
     "hover": "Hover",
     "collapsible": "Collapsible",
-    "vercel": "Stacked",
+    "stacked": "Stacked",
     "reset": "Reset Preferences",
     "resetDesc": "Restore default theme and layout preferences"
   },

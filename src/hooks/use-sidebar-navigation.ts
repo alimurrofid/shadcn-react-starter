@@ -23,7 +23,7 @@ function findNodeById(
 }
 
 /**
- * Computes active sidebar items, breadcrumb trail, and Vercel-style nested drill-down stack.
+ * Computes active sidebar items, breadcrumb trail, and stacked nested drill-down stack.
  */
 export function useSidebarNavigation() {
   const { t } = useTranslation('common')
@@ -50,7 +50,7 @@ export function useSidebarNavigation() {
   const [hasManualSelection, setHasManualSelection] = useState(false)
 
   const activeParentId =
-    menuMode === 'vercel'
+    menuMode === 'stacked'
       ? hasManualSelection
         ? manualParentId
         : inferredParentId
@@ -62,7 +62,7 @@ export function useSidebarNavigation() {
   )
 
   const visibleItems = useMemo(() => {
-    if (menuMode === 'vercel' && activeParentNode) {
+    if (menuMode === 'stacked' && activeParentNode) {
       return activeParentNode.children
     }
     return navTree

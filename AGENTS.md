@@ -48,7 +48,7 @@ Note: If you add, rename, move, or remove route files in `src/routes/**`, run `p
 
 5. **Layout, Theme & UI (`src/stores/theme-store.ts`, `src/stores/sidebar-config-store.ts`):**
    - Standard LTR layout (`left-*` / `right-*`, no RTL direction providers).
-   - Theme presets (`src/constants/themes.ts` + `src/styles/themes.css`), radius, color mode (`light`/`dark`/`system`), and sidebar config (`hover`/`collapsible`/`vercel`, variants) persist in dedicated Zustand stores.
+   - Theme presets (`src/constants/themes.ts` + `src/styles/themes.css`), radius, color mode (`light`/`dark`/`system`), and sidebar config (`hover`/`collapsible`/`stacked`, variants) persist in dedicated Zustand stores.
 
 6. **Forms & Server Tables (`src/validators/`, `src/components/data-table/`, `src/hooks/use-server-data-table.ts`):**
    - Pair React Hook Form + `@hookform/resolvers/zod` with form-specific schemas (`create*FormSchema(t)`) and payload normalizers (`to*Payload(values, t)`).

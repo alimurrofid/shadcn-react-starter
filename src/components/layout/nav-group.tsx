@@ -64,7 +64,7 @@ export function NavGroup({
   return (
     <SidebarGroup>
       <SidebarGroupLabel>
-        {menuMode === 'vercel' && activeParentNode ? (
+        {menuMode === 'stacked' && activeParentNode ? (
           <button
             type='button'
             onClick={onExitSubmenu}
@@ -100,7 +100,7 @@ export function NavGroup({
             )
           }
 
-          if (menuMode === 'vercel' && hasChildren) {
+          if (menuMode === 'stacked' && hasChildren) {
             return (
               <SidebarMenuItem key={item.id}>
                 <SidebarMenuButton

@@ -1,9 +1,9 @@
 import { type SVGProps } from 'react'
 
-export function IconMenuVercel(props: SVGProps<SVGSVGElement>) {
+export function IconMenuStacked(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
-      data-name='icon-menu-vercel'
+      data-name='icon-menu-stacked'
       xmlns='http://www.w3.org/2000/svg'
       viewBox='0 0 79.86 51.14'
       {...props}

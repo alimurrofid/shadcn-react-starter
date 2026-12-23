@@ -32,7 +32,7 @@ The goal is simple: spend less time setting up common admin functionality and mo
 - **Data tables** — Server/client pagination, multi-column filtering, sorting, column visibility, pinning, resizing, drag-reorder, bulk actions, and URL query sync.
 - **Forms** — React Hook Form and Zod integration with server-side `422` validation errors and invalid-field focus.
 - **CRUD modules** — Dashboard analytics, products, profile & password management, users (`list`, `create`, `detail`, `edit`), roles, permissions, role permissions, user access, and menus.
-- **UI customization** — Light, dark, and system themes, preset colors, border radius controls, and sidebar layouts (`hover`, `collapsible`, `vercel`).
+- **UI customization** — Light, dark, and system themes, preset colors, border radius controls, and sidebar layouts (`hover`, `collapsible`, `stacked`).
 - **Command menu** — Keyboard-accessible navigation with `Ctrl/⌘ + K`.
 - **Localization** — English and Indonesian translations across 7 typed i18next namespaces. The UI locale defaults to English; Indonesian remains selectable.
 - **Formatting** — Formatting is intentionally Indonesian regardless of UI language: `id-ID`, `Asia/Jakarta`, and IDR currency.
@@ -61,7 +61,7 @@ The goal is simple: spend less time setting up common admin functionality and mo
 
 ### Prerequisites
 
-- Node.js `>= 22.15`
+- Node.js `>= 26`
 - pnpm `>= 12`
 - A backend implementing the OpenAPI contract, or mock mode enabled
 

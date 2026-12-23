@@ -21,7 +21,7 @@ export const COLOR_MODES = ['light', 'dark', 'system'] as const
 export type ColorMode = (typeof COLOR_MODES)[number]
 export type ResolvedColorMode = 'light' | 'dark'
 
-export const MENU_MODES = ['hover', 'collapsible', 'vercel'] as const
+export const MENU_MODES = ['hover', 'collapsible', 'stacked'] as const
 export type MenuMode = (typeof MENU_MODES)[number]
 
 export const SIDEBAR_VARIANTS = ['inset', 'sidebar', 'floating'] as const

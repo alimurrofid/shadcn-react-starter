@@ -7,7 +7,7 @@ import { IconLayoutDefault } from '@/assets/custom/icon-layout-default'
 import { IconLayoutFull } from '@/assets/custom/icon-layout-full'
 import { IconMenuCollapsible } from '@/assets/custom/icon-menu-collapsible'
 import { IconMenuHover } from '@/assets/custom/icon-menu-hover'
-import { IconMenuVercel } from '@/assets/custom/icon-menu-vercel'
+import { IconMenuStacked } from '@/assets/custom/icon-menu-stacked'
 import { IconSidebarFloating } from '@/assets/custom/icon-sidebar-floating'
 import { IconSidebarInset } from '@/assets/custom/icon-sidebar-inset'
 import { IconSidebarSidebar } from '@/assets/custom/icon-sidebar-sidebar'
@@ -446,7 +446,7 @@ function MenuModeConfig() {
   const iconMap: Record<MenuMode, typeof IconMenuHover> = {
     hover: IconMenuHover,
     collapsible: IconMenuCollapsible,
-    vercel: IconMenuVercel,
+    stacked: IconMenuStacked,
   }
 
   return (

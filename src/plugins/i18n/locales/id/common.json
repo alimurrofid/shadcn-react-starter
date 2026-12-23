@@ -101,7 +101,7 @@
     "menuLayout": "Tata Letak Sidebar",
     "hover": "Melayang",
     "collapsible": "Lipat",
-    "vercel": "Bertingkat",
+    "stacked": "Bertingkat",
     "reset": "Reset Pengaturan",
     "resetDesc": "Kembalikan tampilan dan warna ke setelan bawaan"
   },
