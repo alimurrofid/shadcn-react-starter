@@ -6,6 +6,8 @@ import { queryKeys } from '@/api/query-keys'
 import { getUser } from '@/api/services/users'
 import { getErrorMessage } from '@/lib/error-message'
 import { formatDateTime } from '@/lib/formatters'
+import { Breadcrumbs } from '@/components/layout/breadcrumbs'
+import { Main } from '@/components/layout/main'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -20,8 +22,6 @@ import { Label } from '@/components/ui/label'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { Breadcrumbs } from '@/components/layout/breadcrumbs'
-import { Main } from '@/components/layout/main'
 import { SettingsLoadErrorCard } from '../components/settings-states'
 
 export function UserDetailRoutePage() {

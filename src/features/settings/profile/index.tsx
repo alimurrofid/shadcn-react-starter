@@ -15,6 +15,7 @@ import {
 import { getErrorMessage } from '@/lib/error-message'
 import { focusFirstInvalidField } from '@/lib/focus'
 import { applyFormApiError } from '@/lib/form-errors'
+import { Main } from '@/components/layout/main'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -36,7 +37,6 @@ import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { Textarea } from '@/components/ui/textarea'
 import { BasicPage } from '@/components/global-layout/basic-page'
-import { Main } from '@/components/layout/main'
 import { PasswordInput } from '@/components/password-input'
 import { useProfileMutations } from './hooks/use-profile-mutations'
 

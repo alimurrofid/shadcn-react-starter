@@ -17,6 +17,7 @@ import { getDashboardSummary } from '@/api/services/dashboard'
 import { useAuthStore } from '@/stores/auth-store'
 import { getErrorMessage } from '@/lib/error-message'
 import { formatNumber, formatPercent } from '@/lib/formatters'
+import { Main } from '@/components/layout/main'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -35,7 +36,6 @@ import {
 } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
 import { BasicPage } from '@/components/global-layout/basic-page'
-import { Main } from '@/components/layout/main'
 
 const DashboardChart = lazy(() => import('./components/dashboard-chart'))
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
+import { Main } from '@/components/layout/main'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -9,7 +10,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { BasicPage } from '@/components/global-layout/basic-page'
-import { Main } from '@/components/layout/main'
 
 export interface ResourceListPageProps {
   title: string

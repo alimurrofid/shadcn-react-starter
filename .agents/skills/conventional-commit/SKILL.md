@@ -54,7 +54,7 @@ Do not combine:
 [optional footer: BREAKING CHANGE or issue reference]
 ```
 
-Allowed types (aligned with `cz_conventional_commits` in `cz.yaml`):
+Allowed types (Conventional Commits):
 
 - `feat` — new feature
 - `fix` — bug fix
@@ -112,7 +112,6 @@ Common scopes for `shadcn-react-starter`:
 - `test` — tests only
 - `deps` — dependency updates
 - `docs` — README, AGENTS, skills
-- `ci` — GitHub Actions workflows and templates
 
 Examples:
 

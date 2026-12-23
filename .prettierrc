@@ -27,7 +27,6 @@
     "^openapi-fetch$",
     "^i18next$",
     "^react-i18next$",
-    "^date-fns$",
     "^react-hook-form$",
     "^@radix-ui/(.*)$",
     "^@hookform/resolvers/zod$",
@@ -47,9 +46,8 @@
     "^@/constants/(.*)$",
     "^@/context/(.*)$",
     "^@/hooks/(.*)$",
-    "^@/components/layouts/(.*)$",
+    "^@/components/layout/(.*)$",
     "^@/components/ui/(.*)$",
-    "^@/components/errors/(.*)$",
     "^@/components/(.*)$",
     "^@/features/(.*)$",
     "^[./]"

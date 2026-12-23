@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
+import { Breadcrumbs } from '@/components/layout/breadcrumbs'
+import { Main } from '@/components/layout/main'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -9,8 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Breadcrumbs } from '@/components/layout/breadcrumbs'
-import { Main } from '@/components/layout/main'
 import { UserForm } from './components/user-form'
 import { useUserMutations } from './hooks/use-user-mutations'
 

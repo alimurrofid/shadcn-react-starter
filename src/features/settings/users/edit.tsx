@@ -6,6 +6,8 @@ import { queryKeys } from '@/api/query-keys'
 import { getUser } from '@/api/services/users'
 import { useAuthStore } from '@/stores/auth-store'
 import { getErrorMessage } from '@/lib/error-message'
+import { Breadcrumbs } from '@/components/layout/breadcrumbs'
+import { Main } from '@/components/layout/main'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -15,8 +17,6 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Breadcrumbs } from '@/components/layout/breadcrumbs'
-import { Main } from '@/components/layout/main'
 import { SettingsLoadErrorCard } from '../components/settings-states'
 import { UserForm } from './components/user-form'
 import { useUserMutations } from './hooks/use-user-mutations'
