@@ -375,7 +375,7 @@ export const users: User[] = [
   },
   {
     m_users_id: 2,
-    name: 'Operations Admin',
+    name: 'Admin',
     username: 'admin',
     email: 'admin@example.com',
     phone: '081298765432',
@@ -387,7 +387,7 @@ export const users: User[] = [
   },
   {
     m_users_id: 3,
-    name: 'Demo User',
+    name: 'User',
     username: 'user',
     email: 'user@example.com',
     phone: null,
