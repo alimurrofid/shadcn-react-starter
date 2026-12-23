@@ -172,7 +172,7 @@ export function PermissionFormDialog({
                 <FormControl>
                   <Input
                     placeholder={t('permissions.form.codePlaceholder')}
-                    disabled={disabled}
+                    disabled={disabled || mode === 'edit'}
                     {...field}
                   />
                 </FormControl>

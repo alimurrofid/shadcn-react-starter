@@ -1,7 +1,7 @@
 import { env } from '@/utils/env'
 
 const apiOrigin = env.VITE_SERVER_API_URL.replace(/\/+$/, '')
-const apiPrefix = (env.VITE_SERVER_API_PREFIX ?? '/api/v1').replace(/\/+$/, '')
+const apiPrefix = (env.VITE_SERVER_API_PREFIX ?? '/api').replace(/\/+$/, '')
 
 export const API_BASE_URL = `${apiOrigin}${apiPrefix}` as const
 export const API_TIMEOUT = env.VITE_SERVER_API_TIMEOUT

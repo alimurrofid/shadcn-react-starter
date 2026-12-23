@@ -47,6 +47,18 @@ function createRolePayloadSchema(t: Translate) {
   })
 }
 
+function createUpdateRolePayloadSchema(t: Translate) {
+  return z.object({
+    name: requiredText(t, t('settings:roles.form.nameLabel'), 100),
+    description: optionalText(
+      t,
+      t('settings:roles.form.descriptionLabel'),
+      2000
+    ),
+    is_active: z.boolean(),
+  })
+}
+
 export function toRoleFormValues(role?: Role | null): RoleFormValues {
   return {
     code: role?.code ?? '',
@@ -68,6 +80,6 @@ export function toUpdateRolePayload(
   values: RoleFormValues,
   t: Translate
 ): UpdateRoleRequest {
-  const payload = createRolePayloadSchema(t).parse(values)
+  const payload = createUpdateRolePayloadSchema(t).parse(values)
   return payload satisfies UpdateRoleRequest
 }

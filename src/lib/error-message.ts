@@ -11,6 +11,7 @@ const API_ERROR_I18N_KEYS: Partial<Record<ApiErrorCode, string>> = {
   CSRF_INVALID: 'errors:api.forbidden',
   NOT_FOUND: 'errors:api.notFound',
   CONFLICT: 'errors:api.conflict',
+  PAYLOAD_TOO_LARGE: 'errors:api.payloadTooLarge',
   RATE_LIMITED: 'errors:api.rateLimited',
   INTERNAL_ERROR: 'errors:api.internalError',
   SERVICE_UNAVAILABLE: 'errors:api.serviceUnavailable',

@@ -137,7 +137,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
     const payload = (await response.json()) as { data?: { token?: string } }
     const token = payload.data?.token ?? readCookie(CSRF_COOKIE_NAME)
     if (!token) {
-      throw new Error('CSRF token tidak tersedia dari server.')
+      throw new Error('CSRF token is not available from the server.')
     }
     return token
   }

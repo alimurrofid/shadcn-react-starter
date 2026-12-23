@@ -11,7 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ambil CSRF token */
+        /** Get CSRF token */
         get: operations["auth.csrf"];
         put?: never;
         post?: never;
@@ -30,7 +30,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Login user */
+        /** Sign in user */
         post: operations["auth.login"];
         delete?: never;
         options?: never;
@@ -64,7 +64,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Logout sesi saat ini */
+        /** Sign out current session */
         post: operations["auth.logout"];
         delete?: never;
         options?: never;
@@ -81,7 +81,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Logout semua sesi */
+        /** Sign out all sessions */
         post: operations["auth.logoutAll"];
         delete?: never;
         options?: never;
@@ -96,7 +96,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ambil konteks user login */
+        /** Get current user context */
         get: operations["auth.me"];
         put?: never;
         post?: never;
@@ -119,7 +119,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** Perbarui profil user */
+        /** Update user profile */
         patch: operations["auth.updateProfile"];
         trace?: never;
     };
@@ -131,7 +131,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Ubah password user */
+        /** Change user password */
         put: operations["auth.changePassword"];
         post?: never;
         delete?: never;
@@ -147,7 +147,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Cek kesehatan aplikasi */
+        /** Check application health */
         get: operations["health.check"];
         put?: never;
         post?: never;
@@ -164,10 +164,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar produk */
+        /** List products */
         get: operations["products.list"];
         put?: never;
-        /** Buat produk baru */
+        /** Create product */
         post: operations["products.create"];
         delete?: never;
         options?: never;
@@ -182,15 +182,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Detail produk */
+        /** Get product detail */
         get: operations["products.show"];
         put?: never;
         post?: never;
-        /** Hapus produk */
+        /** Delete product */
         delete: operations["products.delete"];
         options?: never;
         head?: never;
-        /** Perbarui produk */
+        /** Update product */
         patch: operations["products.update"];
         trace?: never;
     };
@@ -203,7 +203,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Hapus banyak produk */
+        /** Bulk delete products */
         post: operations["products.bulkDelete"];
         delete?: never;
         options?: never;
@@ -218,10 +218,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar user */
+        /** List users */
         get: operations["users.list"];
         put?: never;
-        /** Buat user baru */
+        /** Create user */
         post: operations["users.create"];
         delete?: never;
         options?: never;
@@ -236,15 +236,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Detail user */
+        /** Get user detail */
         get: operations["users.show"];
         put?: never;
         post?: never;
-        /** Hapus user */
+        /** Delete user */
         delete: operations["users.delete"];
         options?: never;
         head?: never;
-        /** Perbarui user */
+        /** Update user */
         patch: operations["users.update"];
         trace?: never;
     };
@@ -257,7 +257,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Hapus banyak user */
+        /** Bulk delete users */
         post: operations["users.bulkDelete"];
         delete?: never;
         options?: never;
@@ -272,10 +272,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar role */
+        /** List roles */
         get: operations["roles.list"];
         put?: never;
-        /** Buat role baru */
+        /** Create role */
         post: operations["roles.create"];
         delete?: never;
         options?: never;
@@ -290,15 +290,15 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Detail role */
+        /** Get role detail */
         get: operations["roles.show"];
         put?: never;
         post?: never;
-        /** Hapus role */
+        /** Delete role */
         delete: operations["roles.delete"];
         options?: never;
         head?: never;
-        /** Perbarui role */
+        /** Update role */
         patch: operations["roles.update"];
         trace?: never;
     };
@@ -311,7 +311,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Hapus banyak role */
+        /** Bulk delete roles */
         post: operations["roles.bulkDelete"];
         delete?: never;
         options?: never;
@@ -326,10 +326,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar permission */
+        /** List permissions */
         get: operations["permissions.list"];
         put?: never;
-        /** Buat permission baru */
+        /** Create permission */
         post: operations["permissions.create"];
         delete?: never;
         options?: never;
@@ -347,11 +347,11 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Hapus permission */
+        /** Delete permission */
         delete: operations["permissions.delete"];
         options?: never;
         head?: never;
-        /** Perbarui permission */
+        /** Update permission */
         patch: operations["permissions.update"];
         trace?: never;
     };
@@ -364,7 +364,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Hapus banyak permission */
+        /** Bulk delete permissions */
         post: operations["permissions.bulkDelete"];
         delete?: never;
         options?: never;
@@ -379,7 +379,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar permission per role */
+        /** List permissions per role */
         get: operations["rolePermissions.list"];
         put?: never;
         post?: never;
@@ -397,7 +397,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Perbarui permission role */
+        /** Update role permissions */
         put: operations["rolePermissions.update"];
         post?: never;
         delete?: never;
@@ -413,7 +413,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Daftar akses user */
+        /** List user access */
         get: operations["userAccess.list"];
         put?: never;
         post?: never;
@@ -431,7 +431,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Perbarui akses user */
+        /** Update user access */
         put: operations["userAccess.update"];
         post?: never;
         delete?: never;
@@ -447,7 +447,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ambil tree menu */
+        /** Get menu tree */
         get: operations["menus.tree"];
         put?: never;
         post?: never;
@@ -466,7 +466,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Buat menu baru */
+        /** Create menu */
         post: operations["menus.create"];
         delete?: never;
         options?: never;
@@ -484,11 +484,11 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Hapus menu dan subtree */
+        /** Delete menu and subtree */
         delete: operations["menus.delete"];
         options?: never;
         head?: never;
-        /** Perbarui menu */
+        /** Update menu */
         patch: operations["menus.update"];
         trace?: never;
     };
@@ -501,7 +501,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Hapus banyak menu */
+        /** Bulk delete menus */
         post: operations["menus.bulkDelete"];
         delete?: never;
         options?: never;
@@ -517,7 +517,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Urutkan ulang menu */
+        /** Reorder menus */
         put: operations["menus.reorder"];
         post?: never;
         delete?: never;
@@ -533,7 +533,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ringkasan data dashboard */
+        /** Get dashboard summary */
         get: operations["dashboard.summary"];
         put?: never;
         post?: never;
@@ -689,11 +689,11 @@ export interface components {
             name: string;
             /** @example Indofood */
             brand: string;
-            /** @example Makanan Instan */
+            /** @example Instant Food */
             category: string;
             /** @example pcs */
             unit: string;
-            /** @example Produk contoh SKU-001 */
+            /** @example Sample product SKU-001 */
             description: string | null;
             /** @example 3500 */
             price: number;
@@ -711,12 +711,12 @@ export interface components {
         };
         PaginationMeta: {
             /**
-             * @description Halaman saat ini.
+             * @description Current page number.
              * @example 1
              */
             current_page: number;
             /**
-             * @description Halaman terakhir (0 jika tidak ada data).
+             * @description Last page number (0 when there are no records).
              * @example 10
              */
             last_page: number;
@@ -843,7 +843,7 @@ export interface components {
             m_permissions_id: number;
             /** @example dashboard.view */
             code: string;
-            /** @example Melihat dashboard */
+            /** @example View dashboard */
             name: string;
         };
         UserDetailEnvelope: {
@@ -883,7 +883,7 @@ export interface components {
             code: string;
             /** @example Admin */
             name: string;
-            /** @example Administrator operasional */
+            /** @example Operations administrator */
             description: string | null;
             /** @example true */
             is_active: boolean;
@@ -919,7 +919,7 @@ export interface components {
             code: string;
             /** @example Admin */
             name: string;
-            /** @example Administrator operasional */
+            /** @example Operations administrator */
             description: string | null;
             /** @example true */
             is_active: boolean;
@@ -965,7 +965,6 @@ export interface components {
             is_active?: boolean;
         };
         UpdateRoleDto: {
-            code?: string;
             name?: string;
             description?: string | null;
             is_active?: boolean;
@@ -975,11 +974,11 @@ export interface components {
             m_permissions_id: number;
             /** @example dashboard.view */
             code: string;
-            /** @example Melihat dashboard */
+            /** @example View dashboard */
             name: string;
             /** @example dashboard */
             group_name: string;
-            /** @example Akses halaman dashboard */
+            /** @example Access the dashboard page */
             description: string | null;
             /** @example true */
             is_active: boolean;
@@ -1024,7 +1023,6 @@ export interface components {
             is_active?: boolean;
         };
         UpdatePermissionDto: {
-            code?: string;
             name?: string;
             group_name?: string;
             description?: string | null;
@@ -1085,7 +1083,7 @@ export interface components {
             permissions_count: number;
             /** @example 1 */
             users_count: number;
-            /** @example Administrator operasional */
+            /** @example Operations administrator */
             description: string | null;
             /**
              * Format: date-time
@@ -1243,18 +1241,18 @@ export interface components {
              * @constant
              */
             success: false;
-            /** @example Validasi gagal. */
+            /** @example Validation failed. */
             message: string;
             /**
              * @example VALIDATION_ERROR
              * @enum {string}
              */
-            code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "TOKEN_EXPIRED" | "TOKEN_REVOKED" | "FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "CONFLICT" | "RATE_LIMITED" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE";
+            code: "VALIDATION_ERROR" | "UNAUTHENTICATED" | "TOKEN_EXPIRED" | "TOKEN_REVOKED" | "FORBIDDEN" | "CSRF_INVALID" | "NOT_FOUND" | "CONFLICT" | "RATE_LIMITED" | "PAYLOAD_TOO_LARGE" | "INTERNAL_ERROR" | "SERVICE_UNAVAILABLE";
             /**
-             * @description Detail error per field.
+             * @description Validation error details per field.
              * @example {
              *       "name": [
-             *         "name harus berupa string"
+             *         "name must be a string"
              *       ]
              *     }
              */
@@ -1284,7 +1282,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description CSRF token dibuat atau dikembalikan; cookie csrf_token ditetapkan. */
+            /** @description Creates or returns the CSRF token and sets the csrf_token cookie. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1303,7 +1301,7 @@ export interface operations {
                     "application/json": components["schemas"]["CsrfTokenEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1312,7 +1310,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1321,7 +1319,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1330,7 +1328,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1339,7 +1337,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -1348,7 +1346,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1357,7 +1355,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1366,11 +1382,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -1380,7 +1396,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1389,7 +1405,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1398,7 +1414,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1407,7 +1423,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1422,7 +1438,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -1434,7 +1450,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Login berhasil; cookie auth ditetapkan. */
+            /** @description Sign-in succeeded; auth cookies are set. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1443,7 +1459,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Login berhasil.",
+                     *       "message": "Signed in successfully.",
                      *       "data": {
                      *         "user": {
                      *           "m_users_id": 1,
@@ -1482,7 +1498,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthContextEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1491,7 +1507,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1500,7 +1516,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1509,7 +1525,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1518,7 +1534,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -1527,7 +1543,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1536,7 +1552,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1545,11 +1579,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -1559,7 +1593,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1568,7 +1602,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1577,7 +1611,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1586,7 +1620,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1601,7 +1635,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -1609,7 +1643,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Refresh token dirotasi; cookie auth baru ditetapkan. */
+            /** @description Refresh token rotated; new auth cookies are set. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -1618,7 +1652,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Token diperbarui.",
+                     *       "message": "Token refreshed.",
                      *       "data": {
                      *         "user": {
                      *           "m_users_id": 1,
@@ -1657,7 +1691,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthContextEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1666,7 +1700,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1675,7 +1709,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1684,7 +1718,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1693,7 +1727,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -1702,7 +1736,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1711,7 +1745,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1720,11 +1772,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -1734,7 +1786,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1743,7 +1795,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1752,7 +1804,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1761,7 +1813,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1776,7 +1828,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -1784,14 +1836,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Session saat ini dicabut dan seluruh cookie auth dihapus. */
+            /** @description Revokes the current session and clears all auth cookies. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1800,7 +1852,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1809,7 +1861,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1818,7 +1870,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1827,7 +1879,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -1836,7 +1888,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1845,7 +1897,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1854,11 +1924,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -1868,7 +1938,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -1877,7 +1947,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1886,7 +1956,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1895,7 +1965,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1910,7 +1980,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -1918,14 +1988,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Seluruh session user dicabut dan seluruh cookie auth dihapus. */
+            /** @description Revokes all user sessions and clears all auth cookies. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -1934,7 +2004,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1943,7 +2013,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -1952,7 +2022,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1961,7 +2031,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -1970,7 +2040,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -1979,7 +2049,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -1988,11 +2076,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2002,7 +2090,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2011,7 +2099,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2020,7 +2108,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2029,7 +2117,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2049,7 +2137,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Auth context user saat ini. */
+            /** @description Auth context for the signed-in user. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2097,7 +2185,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuthContextEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2106,7 +2194,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2115,7 +2203,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2124,7 +2212,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2133,7 +2221,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2142,7 +2230,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2151,7 +2239,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2160,11 +2266,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2174,7 +2280,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2183,7 +2289,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2192,7 +2298,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2201,7 +2307,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2216,7 +2322,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -2228,7 +2334,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Profil user yang diperbarui. */
+            /** @description Updated user profile. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2237,7 +2343,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Profil diperbarui.",
+                     *       "message": "Profile updated.",
                      *       "data": {
                      *         "m_users_id": 1,
                      *         "name": "Super Admin",
@@ -2255,7 +2361,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2264,7 +2370,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2273,7 +2379,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2282,7 +2388,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2291,7 +2397,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2300,7 +2406,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2309,7 +2415,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2318,11 +2442,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2332,7 +2456,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2341,7 +2465,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2350,7 +2474,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2359,7 +2483,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2374,7 +2498,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -2386,14 +2510,14 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Password diubah; session lain dicabut dan session saat ini dirotasi dengan cookie refresh baru. */
+            /** @description Password updated; other sessions are revoked and the current session is rotated with a new refresh cookie. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2402,7 +2526,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2411,7 +2535,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2420,7 +2544,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2429,7 +2553,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2438,7 +2562,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2447,7 +2571,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2456,11 +2598,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2470,7 +2612,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2479,7 +2621,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2488,7 +2630,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2497,7 +2639,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2517,7 +2659,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Aplikasi dan database sehat. */
+            /** @description Application and database are healthy. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2535,7 +2677,7 @@ export interface operations {
                     "application/json": components["schemas"]["HealthStatusEnvelope"];
                 };
             };
-            /** @description Layanan tidak tersedia (maintenance atau dependency down). */
+            /** @description Service unavailable (maintenance or dependency down). */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -2544,7 +2686,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Layanan sedang tidak tersedia.",
+                     *       "message": "Service is currently unavailable.",
                      *       "code": "SERVICE_UNAVAILABLE",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2558,17 +2700,17 @@ export interface operations {
     "products.list": {
         parameters: {
             query?: {
-                /** @description Nomor halaman (mulai dari 1). */
+                /** @description Page number (starting at 1). */
                 page?: number;
-                /** @description Jumlah baris per halaman. */
+                /** @description Number of rows per page. */
                 per_page?: 10 | 20 | 50 | 100;
-                /** @description Kata kunci pencarian teks bebas pada kolom searchable. */
+                /** @description Free-text search keyword across searchable columns. */
                 search?: string;
-                /** @description Nama kolom pengurutan (harus ada di allowlist resource). */
+                /** @description Sort column name (must be in the resource allowlist). */
                 sort?: string;
-                /** @description Arah pengurutan. */
+                /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array filter kolom: [{"id":"field","value":...}] (maksimal 8 KB). */
+                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -2577,7 +2719,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar produk terpaginasikan. */
+            /** @description Paginated list of products. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2586,16 +2728,16 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_products_id": 1,
                      *           "code": "SKU-001",
                      *           "name": "Indomie Goreng",
                      *           "brand": "Indofood",
-                     *           "category": "Makanan Instan",
+                     *           "category": "Instant Food",
                      *           "unit": "pcs",
-                     *           "description": "Produk contoh SKU-001",
+                     *           "description": "Sample product SKU-001",
                      *           "price": 3500,
                      *           "stock": 100,
                      *           "is_active": true,
@@ -2614,7 +2756,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2623,7 +2765,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2632,7 +2774,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2641,7 +2783,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2650,7 +2792,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2659,7 +2801,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2668,7 +2810,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2677,11 +2837,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2691,7 +2851,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2700,7 +2860,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2709,7 +2869,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2718,7 +2878,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2733,7 +2893,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -2745,7 +2905,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Produk dibuat. */
+            /** @description Product created. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -2754,15 +2914,15 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil dibuat.",
+                     *       "message": "Created successfully.",
                      *       "data": {
                      *         "m_products_id": 1,
                      *         "code": "SKU-001",
                      *         "name": "Indomie Goreng",
                      *         "brand": "Indofood",
-                     *         "category": "Makanan Instan",
+                     *         "category": "Instant Food",
                      *         "unit": "pcs",
-                     *         "description": "Produk contoh SKU-001",
+                     *         "description": "Sample product SKU-001",
                      *         "price": 3500,
                      *         "stock": 100,
                      *         "is_active": true,
@@ -2774,7 +2934,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2783,7 +2943,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2792,7 +2952,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2801,7 +2961,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2810,7 +2970,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2819,7 +2979,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2828,7 +2988,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -2837,7 +2997,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2846,7 +3006,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -2855,11 +3033,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -2869,7 +3047,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -2878,7 +3056,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2887,7 +3065,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -2896,7 +3074,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2918,7 +3096,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Detail produk. */
+            /** @description Product details. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -2933,9 +3111,9 @@ export interface operations {
                      *         "code": "SKU-001",
                      *         "name": "Indomie Goreng",
                      *         "brand": "Indofood",
-                     *         "category": "Makanan Instan",
+                     *         "category": "Instant Food",
                      *         "unit": "pcs",
-                     *         "description": "Produk contoh SKU-001",
+                     *         "description": "Sample product SKU-001",
                      *         "price": 3500,
                      *         "stock": 100,
                      *         "is_active": true,
@@ -2947,7 +3125,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -2956,7 +3134,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2965,7 +3143,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -2974,7 +3152,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -2983,7 +3161,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -2992,7 +3170,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3001,7 +3179,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -3010,7 +3188,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3019,7 +3197,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3028,11 +3224,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3042,7 +3238,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3051,7 +3247,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3060,7 +3256,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3069,7 +3265,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3084,7 +3280,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -3094,14 +3290,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Produk dihapus permanen. */
+            /** @description Permanently deletes the product. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3110,7 +3306,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3119,7 +3315,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3128,7 +3324,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3137,7 +3333,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3146,7 +3342,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3155,7 +3351,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -3164,7 +3360,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3173,7 +3369,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3182,11 +3396,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3196,7 +3410,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3205,7 +3419,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3214,7 +3428,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3223,7 +3437,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3238,7 +3452,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -3252,7 +3466,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Produk diperbarui. */
+            /** @description Product updated. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -3267,9 +3481,9 @@ export interface operations {
                      *         "code": "SKU-001",
                      *         "name": "Indomie Goreng",
                      *         "brand": "Indofood",
-                     *         "category": "Makanan Instan",
+                     *         "category": "Instant Food",
                      *         "unit": "pcs",
-                     *         "description": "Produk contoh SKU-001",
+                     *         "description": "Sample product SKU-001",
                      *         "price": 3500,
                      *         "stock": 100,
                      *         "is_active": true,
@@ -3281,7 +3495,7 @@ export interface operations {
                     "application/json": components["schemas"]["ProductEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3290,7 +3504,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3299,7 +3513,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3308,7 +3522,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3317,7 +3531,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3326,7 +3540,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3335,7 +3549,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -3344,7 +3558,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3353,7 +3567,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -3362,7 +3576,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3371,7 +3585,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3380,11 +3612,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3394,7 +3626,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3403,7 +3635,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3412,7 +3644,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3421,7 +3653,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3436,7 +3668,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -3448,7 +3680,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Produk dihapus permanen; data.deleted berisi jumlah yang benar-benar dihapus. */
+            /** @description Permanently deletes products; data.deleted contains the number of rows deleted. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -3457,7 +3689,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Produk berhasil dihapus.",
+                     *       "message": "Products deleted successfully.",
                      *       "data": {
                      *         "deleted": 3
                      *       }
@@ -3466,7 +3698,7 @@ export interface operations {
                     "application/json": components["schemas"]["BulkDeleteEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3475,7 +3707,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3484,7 +3716,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3493,7 +3725,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3502,7 +3734,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3511,7 +3743,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3520,7 +3752,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3529,11 +3779,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3543,7 +3793,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3552,7 +3802,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3561,7 +3811,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3570,7 +3820,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3584,17 +3834,17 @@ export interface operations {
     "users.list": {
         parameters: {
             query?: {
-                /** @description Nomor halaman (mulai dari 1). */
+                /** @description Page number (starting at 1). */
                 page?: number;
-                /** @description Jumlah baris per halaman. */
+                /** @description Number of rows per page. */
                 per_page?: 10 | 20 | 50 | 100;
-                /** @description Kata kunci pencarian teks bebas pada kolom searchable. */
+                /** @description Free-text search keyword across searchable columns. */
                 search?: string;
-                /** @description Nama kolom pengurutan (harus ada di allowlist resource). */
+                /** @description Sort column name (must be in the resource allowlist). */
                 sort?: string;
-                /** @description Arah pengurutan. */
+                /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array filter kolom: [{"id":"field","value":...}] (maksimal 8 KB). */
+                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -3603,7 +3853,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar user terpaginasikan. */
+            /** @description Paginated list of users. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -3612,7 +3862,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_users_id": 1,
@@ -3638,7 +3888,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3647,7 +3897,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3656,7 +3906,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3665,7 +3915,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3674,7 +3924,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3683,7 +3933,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3692,7 +3942,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3701,11 +3969,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3715,7 +3983,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3724,7 +3992,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3733,7 +4001,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3742,7 +4010,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3757,7 +4025,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -3769,7 +4037,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description User dibuat. */
+            /** @description User created. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -3778,7 +4046,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil dibuat.",
+                     *       "message": "Created successfully.",
                      *       "data": {
                      *         "m_users_id": 1,
                      *         "name": "Super Admin",
@@ -3801,7 +4069,7 @@ export interface operations {
                      *           {
                      *             "m_permissions_id": 1,
                      *             "code": "dashboard.view",
-                     *             "name": "Melihat dashboard"
+                     *             "name": "View dashboard"
                      *           }
                      *         ],
                      *         "effective_permissions": [
@@ -3814,7 +4082,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserDetailEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -3823,7 +4091,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3832,7 +4100,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -3841,7 +4109,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3850,7 +4118,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -3859,7 +4127,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3868,7 +4136,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -3877,7 +4145,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3886,7 +4154,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3895,11 +4181,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -3909,7 +4195,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -3918,7 +4204,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3927,7 +4213,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -3936,7 +4222,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -3958,7 +4244,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Detail user beserta role dan permission. */
+            /** @description User details including roles and permissions. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -3990,7 +4276,7 @@ export interface operations {
                      *           {
                      *             "m_permissions_id": 1,
                      *             "code": "dashboard.view",
-                     *             "name": "Melihat dashboard"
+                     *             "name": "View dashboard"
                      *           }
                      *         ],
                      *         "effective_permissions": [
@@ -4003,7 +4289,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserDetailEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4012,7 +4298,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4021,7 +4307,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4030,7 +4316,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4039,7 +4325,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4048,7 +4334,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4057,7 +4343,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -4066,7 +4352,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4075,7 +4361,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4084,11 +4388,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4098,7 +4402,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -4107,7 +4411,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4116,7 +4420,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -4125,7 +4429,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4140,7 +4444,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -4150,14 +4454,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description User dihapus permanen; session dan assignment ikut dicabut. */
+            /** @description Permanently deletes the user and revokes sessions and assignments. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4166,7 +4470,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4175,7 +4479,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4184,7 +4488,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4193,7 +4497,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4202,7 +4506,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4211,7 +4515,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -4220,7 +4524,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4229,7 +4533,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -4238,7 +4542,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4247,7 +4551,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4256,11 +4578,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4270,7 +4592,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -4279,7 +4601,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4288,7 +4610,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -4297,7 +4619,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4312,7 +4634,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -4326,7 +4648,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description User diperbarui. */
+            /** @description User updated. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -4358,7 +4680,7 @@ export interface operations {
                      *           {
                      *             "m_permissions_id": 1,
                      *             "code": "dashboard.view",
-                     *             "name": "Melihat dashboard"
+                     *             "name": "View dashboard"
                      *           }
                      *         ],
                      *         "effective_permissions": [
@@ -4371,7 +4693,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserDetailEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4380,7 +4702,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4389,7 +4711,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4398,7 +4720,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4407,7 +4729,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4416,7 +4738,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4425,7 +4747,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -4434,7 +4756,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4443,7 +4765,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -4452,7 +4774,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4461,7 +4783,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4470,11 +4810,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4484,7 +4824,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -4493,7 +4833,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4502,7 +4842,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -4511,7 +4851,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4526,7 +4866,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -4538,7 +4878,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description User dihapus permanen; data.deleted berisi jumlah yang benar-benar dihapus. */
+            /** @description Permanently deletes users; data.deleted contains the number of rows deleted. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -4547,7 +4887,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "User berhasil dihapus.",
+                     *       "message": "Users deleted successfully.",
                      *       "data": {
                      *         "deleted": 3
                      *       }
@@ -4556,7 +4896,7 @@ export interface operations {
                     "application/json": components["schemas"]["BulkDeleteEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4565,7 +4905,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4574,7 +4914,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4583,7 +4923,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4592,7 +4932,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4601,7 +4941,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4610,7 +4950,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -4619,7 +4959,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4628,7 +4968,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4637,11 +4995,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4651,7 +5009,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -4660,7 +5018,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4669,7 +5027,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -4678,7 +5036,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4692,17 +5050,17 @@ export interface operations {
     "roles.list": {
         parameters: {
             query?: {
-                /** @description Nomor halaman (mulai dari 1). */
+                /** @description Page number (starting at 1). */
                 page?: number;
-                /** @description Jumlah baris per halaman. */
+                /** @description Number of rows per page. */
                 per_page?: 10 | 20 | 50 | 100;
-                /** @description Kata kunci pencarian teks bebas pada kolom searchable. */
+                /** @description Free-text search keyword across searchable columns. */
                 search?: string;
-                /** @description Nama kolom pengurutan (harus ada di allowlist resource). */
+                /** @description Sort column name (must be in the resource allowlist). */
                 sort?: string;
-                /** @description Arah pengurutan. */
+                /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array filter kolom: [{"id":"field","value":...}] (maksimal 8 KB). */
+                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -4711,7 +5069,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar role terpaginasikan. */
+            /** @description Paginated list of roles. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -4720,13 +5078,13 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_roles_id": 2,
                      *           "code": "admin",
                      *           "name": "Admin",
-                     *           "description": "Administrator operasional",
+                     *           "description": "Operations administrator",
                      *           "is_active": true,
                      *           "is_super_admin": false,
                      *           "permissions_count": 10,
@@ -4746,7 +5104,7 @@ export interface operations {
                     "application/json": components["schemas"]["RoleListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4755,7 +5113,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4764,7 +5122,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4773,7 +5131,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4782,7 +5140,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4791,7 +5149,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4800,7 +5158,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4809,11 +5185,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4823,7 +5199,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -4832,7 +5208,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4841,7 +5217,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -4850,7 +5226,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4865,7 +5241,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -4877,7 +5253,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Role dibuat. */
+            /** @description Role created. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -4886,12 +5262,12 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil dibuat.",
+                     *       "message": "Created successfully.",
                      *       "data": {
                      *         "m_roles_id": 2,
                      *         "code": "admin",
                      *         "name": "Admin",
-                     *         "description": "Administrator operasional",
+                     *         "description": "Operations administrator",
                      *         "is_active": true,
                      *         "is_super_admin": false,
                      *         "permissions_count": 10,
@@ -4904,7 +5280,7 @@ export interface operations {
                     "application/json": components["schemas"]["RoleEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4913,7 +5289,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4922,7 +5298,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -4931,7 +5307,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4940,7 +5316,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -4949,7 +5325,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4958,7 +5334,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -4967,7 +5343,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -4976,7 +5352,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4985,11 +5379,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -4999,7 +5393,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5008,7 +5402,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5017,7 +5411,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5026,7 +5420,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5048,7 +5442,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Detail role beserta permission. */
+            /** @description Role details including assigned permissions. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -5062,7 +5456,7 @@ export interface operations {
                      *         "m_roles_id": 2,
                      *         "code": "admin",
                      *         "name": "Admin",
-                     *         "description": "Administrator operasional",
+                     *         "description": "Operations administrator",
                      *         "is_active": true,
                      *         "is_super_admin": false,
                      *         "permissions_count": 10,
@@ -5073,7 +5467,7 @@ export interface operations {
                      *           {
                      *             "m_permissions_id": 1,
                      *             "code": "dashboard.view",
-                     *             "name": "Melihat dashboard"
+                     *             "name": "View dashboard"
                      *           }
                      *         ]
                      *       }
@@ -5082,7 +5476,7 @@ export interface operations {
                     "application/json": components["schemas"]["RoleDetailEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5091,7 +5485,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5100,7 +5494,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5109,7 +5503,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5118,7 +5512,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -5127,7 +5521,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5136,7 +5530,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -5145,7 +5539,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5154,7 +5548,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -5163,11 +5575,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -5177,7 +5589,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5186,7 +5598,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5195,7 +5607,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5204,7 +5616,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5219,7 +5631,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -5229,14 +5641,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Role dihapus permanen. */
+            /** @description Permanently deletes the role. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5245,7 +5657,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5254,7 +5666,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5263,7 +5675,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5272,7 +5684,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -5281,7 +5693,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5290,7 +5702,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -5299,7 +5711,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5308,7 +5720,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -5317,7 +5729,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5326,7 +5738,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -5335,11 +5765,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -5349,7 +5779,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5358,7 +5788,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5367,7 +5797,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5376,7 +5806,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5391,7 +5821,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -5405,7 +5835,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Role diperbarui. */
+            /** @description Role updated. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -5419,7 +5849,7 @@ export interface operations {
                      *         "m_roles_id": 2,
                      *         "code": "admin",
                      *         "name": "Admin",
-                     *         "description": "Administrator operasional",
+                     *         "description": "Operations administrator",
                      *         "is_active": true,
                      *         "is_super_admin": false,
                      *         "permissions_count": 10,
@@ -5432,7 +5862,7 @@ export interface operations {
                     "application/json": components["schemas"]["RoleEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5441,7 +5871,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5450,7 +5880,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5459,7 +5889,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5468,7 +5898,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -5477,7 +5907,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5486,7 +5916,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -5495,7 +5925,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5504,7 +5934,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -5513,7 +5943,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5522,7 +5952,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -5531,11 +5979,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -5545,7 +5993,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5554,7 +6002,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5563,7 +6011,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5572,7 +6020,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5587,7 +6035,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -5599,7 +6047,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Role dihapus permanen; data.deleted berisi jumlah yang benar-benar dihapus. */
+            /** @description Permanently deletes roles; data.deleted contains the number of rows deleted. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -5608,7 +6056,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Role berhasil dihapus.",
+                     *       "message": "Roles deleted successfully.",
                      *       "data": {
                      *         "deleted": 3
                      *       }
@@ -5617,7 +6065,7 @@ export interface operations {
                     "application/json": components["schemas"]["BulkDeleteEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5626,7 +6074,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5635,7 +6083,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5644,7 +6092,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5653,7 +6101,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -5662,7 +6110,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5671,7 +6119,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -5680,7 +6128,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5689,7 +6137,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -5698,11 +6164,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -5712,7 +6178,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5721,7 +6187,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5730,7 +6196,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5739,7 +6205,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5753,17 +6219,17 @@ export interface operations {
     "permissions.list": {
         parameters: {
             query?: {
-                /** @description Nomor halaman (mulai dari 1). */
+                /** @description Page number (starting at 1). */
                 page?: number;
-                /** @description Jumlah baris per halaman. */
+                /** @description Number of rows per page. */
                 per_page?: 10 | 20 | 50 | 100;
-                /** @description Kata kunci pencarian teks bebas pada kolom searchable. */
+                /** @description Free-text search keyword across searchable columns. */
                 search?: string;
-                /** @description Nama kolom pengurutan (harus ada di allowlist resource). */
+                /** @description Sort column name (must be in the resource allowlist). */
                 sort?: string;
-                /** @description Arah pengurutan. */
+                /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array filter kolom: [{"id":"field","value":...}] (maksimal 8 KB). */
+                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -5772,7 +6238,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar permission terpaginasikan. */
+            /** @description Paginated list of permissions. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -5781,14 +6247,14 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_permissions_id": 1,
                      *           "code": "dashboard.view",
-                     *           "name": "Melihat dashboard",
+                     *           "name": "View dashboard",
                      *           "group_name": "dashboard",
-                     *           "description": "Akses halaman dashboard",
+                     *           "description": "Access the dashboard page",
                      *           "is_active": true,
                      *           "roles_count": 3,
                      *           "users_count": 0,
@@ -5807,7 +6273,7 @@ export interface operations {
                     "application/json": components["schemas"]["PermissionListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5816,7 +6282,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5825,7 +6291,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5834,7 +6300,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5843,7 +6309,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -5852,7 +6318,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5861,7 +6327,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -5870,11 +6354,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -5884,7 +6368,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -5893,7 +6377,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5902,7 +6386,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -5911,7 +6395,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5926,7 +6410,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -5938,7 +6422,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Permission dibuat. */
+            /** @description Permission created. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -5947,13 +6431,13 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil dibuat.",
+                     *       "message": "Created successfully.",
                      *       "data": {
                      *         "m_permissions_id": 1,
                      *         "code": "dashboard.view",
-                     *         "name": "Melihat dashboard",
+                     *         "name": "View dashboard",
                      *         "group_name": "dashboard",
-                     *         "description": "Akses halaman dashboard",
+                     *         "description": "Access the dashboard page",
                      *         "is_active": true,
                      *         "roles_count": 3,
                      *         "users_count": 0,
@@ -5965,7 +6449,7 @@ export interface operations {
                     "application/json": components["schemas"]["PermissionEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -5974,7 +6458,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -5983,7 +6467,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -5992,7 +6476,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6001,7 +6485,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6010,7 +6494,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6019,7 +6503,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -6028,7 +6512,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6037,7 +6521,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6046,11 +6548,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6060,7 +6562,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6069,7 +6571,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6078,7 +6580,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6087,7 +6589,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6102,7 +6604,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -6112,14 +6614,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Permission dihapus permanen. */
+            /** @description Permanently deletes the permission. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6128,7 +6630,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6137,7 +6639,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6146,7 +6648,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6155,7 +6657,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6164,7 +6666,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6173,7 +6675,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -6182,7 +6684,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6191,7 +6693,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -6200,7 +6702,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6209,7 +6711,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6218,11 +6738,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6232,7 +6752,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6241,7 +6761,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6250,7 +6770,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6259,7 +6779,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6274,7 +6794,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -6288,7 +6808,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Permission diperbarui. */
+            /** @description Permission updated. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -6301,9 +6821,9 @@ export interface operations {
                      *       "data": {
                      *         "m_permissions_id": 1,
                      *         "code": "dashboard.view",
-                     *         "name": "Melihat dashboard",
+                     *         "name": "View dashboard",
                      *         "group_name": "dashboard",
-                     *         "description": "Akses halaman dashboard",
+                     *         "description": "Access the dashboard page",
                      *         "is_active": true,
                      *         "roles_count": 3,
                      *         "users_count": 0,
@@ -6315,7 +6835,7 @@ export interface operations {
                     "application/json": components["schemas"]["PermissionEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6324,7 +6844,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6333,7 +6853,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6342,7 +6862,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6351,7 +6871,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6360,7 +6880,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6369,7 +6889,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -6378,7 +6898,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6387,7 +6907,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -6396,7 +6916,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6405,7 +6925,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6414,11 +6952,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6428,7 +6966,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6437,7 +6975,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6446,7 +6984,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6455,7 +6993,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6470,7 +7008,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -6482,7 +7020,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Permission dihapus permanen; data.deleted berisi jumlah yang benar-benar dihapus. */
+            /** @description Permanently deletes permissions; data.deleted contains the number of rows deleted. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -6491,7 +7029,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Permission berhasil dihapus.",
+                     *       "message": "Permissions deleted successfully.",
                      *       "data": {
                      *         "deleted": 3
                      *       }
@@ -6500,7 +7038,7 @@ export interface operations {
                     "application/json": components["schemas"]["BulkDeleteEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6509,7 +7047,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6518,7 +7056,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6527,7 +7065,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6536,7 +7074,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6545,7 +7083,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6554,7 +7092,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -6563,7 +7101,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6572,7 +7110,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6581,11 +7137,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6595,7 +7151,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6604,7 +7160,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6613,7 +7169,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6622,7 +7178,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6642,7 +7198,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar role beserta permission ID tanpa pagination. */
+            /** @description List of roles with their permission IDs without pagination. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -6651,7 +7207,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_roles_id": 2,
@@ -6672,7 +7228,7 @@ export interface operations {
                     "application/json": components["schemas"]["RolePermissionListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6681,7 +7237,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6690,7 +7246,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6699,7 +7255,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6708,7 +7264,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6717,7 +7273,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6726,7 +7282,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6735,11 +7309,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6749,7 +7323,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6758,7 +7332,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6767,7 +7341,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6776,7 +7350,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6791,7 +7365,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -6805,7 +7379,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Permission role diganti secara penuh. */
+            /** @description Replaces all permissions assigned to the role. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -6814,7 +7388,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Permission role diperbarui.",
+                     *       "message": "Role permissions updated.",
                      *       "data": {
                      *         "m_roles_id": 2,
                      *         "code": "admin",
@@ -6827,7 +7401,7 @@ export interface operations {
                      *         ],
                      *         "permissions_count": 2,
                      *         "users_count": 1,
-                     *         "description": "Administrator operasional",
+                     *         "description": "Operations administrator",
                      *         "created_at": "2026-01-01T00:00:00.000Z",
                      *         "updated_at": null
                      *       }
@@ -6836,7 +7410,7 @@ export interface operations {
                     "application/json": components["schemas"]["RolePermissionDetailEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -6845,7 +7419,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6854,7 +7428,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -6863,7 +7437,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6872,7 +7446,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -6881,7 +7455,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6890,7 +7464,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -6899,7 +7473,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6908,7 +7482,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -6917,7 +7491,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6926,7 +7500,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -6935,11 +7527,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -6949,7 +7541,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -6958,7 +7550,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6967,7 +7559,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -6976,7 +7568,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -6990,17 +7582,17 @@ export interface operations {
     "userAccess.list": {
         parameters: {
             query?: {
-                /** @description Nomor halaman (mulai dari 1). */
+                /** @description Page number (starting at 1). */
                 page?: number;
-                /** @description Jumlah baris per halaman. */
+                /** @description Number of rows per page. */
                 per_page?: 10 | 20 | 50 | 100;
-                /** @description Kata kunci pencarian teks bebas pada kolom searchable. */
+                /** @description Free-text search keyword across searchable columns. */
                 search?: string;
-                /** @description Nama kolom pengurutan (harus ada di allowlist resource). */
+                /** @description Sort column name (must be in the resource allowlist). */
                 sort?: string;
-                /** @description Arah pengurutan. */
+                /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array filter kolom: [{"id":"field","value":...}] (maksimal 8 KB). */
+                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -7009,7 +7601,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Daftar user access terpaginasikan. */
+            /** @description Paginated list of user access assignments. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7018,7 +7610,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_users_id": 2,
@@ -7050,7 +7642,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserAccessListEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7059,7 +7651,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7068,7 +7660,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7077,7 +7669,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7086,7 +7678,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7095,7 +7687,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7104,7 +7696,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7113,11 +7723,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7127,7 +7737,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -7136,7 +7746,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7145,7 +7755,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -7154,7 +7764,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7169,7 +7779,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -7183,7 +7793,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Role dan direct permission user diganti secara penuh. */
+            /** @description Replaces all roles and direct permissions assigned to the user. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7192,7 +7802,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Akses user diperbarui.",
+                     *       "message": "User access updated.",
                      *       "data": {
                      *         "m_users_id": 2,
                      *         "name": "Admin",
@@ -7216,7 +7826,7 @@ export interface operations {
                     "application/json": components["schemas"]["UserAccessEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7225,7 +7835,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7234,7 +7844,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7243,7 +7853,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7252,7 +7862,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7261,7 +7871,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7270,7 +7880,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -7279,7 +7889,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7288,7 +7898,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -7297,7 +7907,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7306,7 +7916,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7315,11 +7943,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7329,7 +7957,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -7338,7 +7966,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7347,7 +7975,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -7356,7 +7984,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7370,7 +7998,7 @@ export interface operations {
     "menus.tree": {
         parameters: {
             query?: {
-                /** @description Sertakan menu non-aktif. */
+                /** @description Include inactive menus. */
                 include_inactive?: boolean;
             };
             header?: never;
@@ -7379,7 +8007,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Tree menu terurut. */
+            /** @description Ordered menu tree. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7388,7 +8016,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil diambil.",
+                     *       "message": "Fetched successfully.",
                      *       "data": [
                      *         {
                      *           "m_menus_id": 1,
@@ -7409,7 +8037,7 @@ export interface operations {
                     "application/json": components["schemas"]["MenuTreeEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7418,7 +8046,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7427,7 +8055,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7436,7 +8064,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7445,7 +8073,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7454,7 +8082,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7463,7 +8091,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7472,11 +8118,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7486,7 +8132,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -7495,7 +8141,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7504,7 +8150,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -7513,7 +8159,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7528,7 +8174,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -7540,7 +8186,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Menu dibuat. */
+            /** @description Menu created. */
             201: {
                 headers: {
                     [name: string]: unknown;
@@ -7549,7 +8195,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Data berhasil dibuat.",
+                     *       "message": "Created successfully.",
                      *       "data": {
                      *         "m_menus_id": 1,
                      *         "code": "dashboard",
@@ -7568,7 +8214,7 @@ export interface operations {
                     "application/json": components["schemas"]["MenuNodeEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7577,7 +8223,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7586,7 +8232,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7595,7 +8241,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7604,7 +8250,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7613,7 +8259,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7622,7 +8268,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Duplikat atau konflik state. */
+            /** @description Duplicate resource or conflicting state. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -7631,7 +8277,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Data sudah ada atau terjadi konflik state.",
+                     *       "message": "Resource already exists or conflicts with current state.",
                      *       "code": "CONFLICT",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7640,7 +8286,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7649,11 +8313,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7663,7 +8327,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -7672,7 +8336,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7681,7 +8345,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -7690,7 +8354,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7705,7 +8369,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -7715,14 +8379,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Menu dan seluruh descendant-nya dihapus permanen. */
+            /** @description Permanently deletes the menu and all its descendants. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7731,7 +8395,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7740,7 +8404,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7749,7 +8413,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7758,7 +8422,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7767,7 +8431,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7776,7 +8440,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -7785,7 +8449,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7794,7 +8458,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7803,11 +8485,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7817,7 +8499,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -7826,7 +8508,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7835,7 +8517,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -7844,7 +8526,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7859,7 +8541,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path: {
@@ -7873,7 +8555,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Menu diperbarui. */
+            /** @description Menu updated. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7901,7 +8583,7 @@ export interface operations {
                     "application/json": components["schemas"]["MenuNodeEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -7910,7 +8592,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7919,7 +8601,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -7928,7 +8610,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7937,7 +8619,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -7946,7 +8628,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7955,7 +8637,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -7964,7 +8646,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -7973,7 +8655,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -7982,11 +8682,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -7996,7 +8696,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -8005,7 +8705,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8014,7 +8714,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -8023,7 +8723,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8038,7 +8738,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -8050,7 +8750,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Menu dan subtree-nya dihapus permanen; data.deleted berisi jumlah baris yang terhapus. */
+            /** @description Permanently deletes menus and their subtrees; data.deleted contains the total number of deleted rows. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -8059,7 +8759,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Menu berhasil dihapus.",
+                     *       "message": "Menus deleted successfully.",
                      *       "data": {
                      *         "deleted": 3
                      *       }
@@ -8068,7 +8768,7 @@ export interface operations {
                     "application/json": components["schemas"]["BulkDeleteEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -8077,7 +8777,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8086,7 +8786,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -8095,7 +8795,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8104,7 +8804,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -8113,7 +8813,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8122,7 +8822,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -8131,11 +8849,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -8145,7 +8863,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -8154,7 +8872,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8163,7 +8881,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -8172,7 +8890,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8187,7 +8905,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                /** @description Wajib bernilai XMLHttpRequest pada semua mutasi. */
+                /** @description Must be XMLHttpRequest on all mutating requests. */
                 "X-Requested-With": "XMLHttpRequest";
             };
             path?: never;
@@ -8199,14 +8917,14 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Urutan sibling diperbarui. */
+            /** @description Updates sibling menu sort order. */
             204: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content?: never;
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -8215,7 +8933,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8224,7 +8942,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -8233,7 +8951,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8242,7 +8960,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -8251,7 +8969,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8260,7 +8978,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Resource tidak ditemukan. */
+            /** @description Resource not found. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -8269,7 +8987,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Resource tidak ditemukan.",
+                     *       "message": "Resource not found.",
                      *       "code": "NOT_FOUND",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8278,7 +8996,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -8287,11 +9023,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -8301,7 +9037,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -8310,7 +9046,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8319,7 +9055,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -8328,7 +9064,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8348,7 +9084,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Ringkasan jumlah data dashboard. */
+            /** @description Summary counts for the dashboard. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -8357,7 +9093,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": true,
-                     *       "message": "Ringkasan dashboard.",
+                     *       "message": "Dashboard summary.",
                      *       "data": {
                      *         "products": {
                      *           "total": 100,
@@ -8382,7 +9118,7 @@ export interface operations {
                     "application/json": components["schemas"]["DashboardSummaryEnvelope"];
                 };
             };
-            /** @description Request malformed (JSON tidak valid). */
+            /** @description Malformed request (invalid JSON). */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -8391,7 +9127,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Format JSON tidak valid.",
+                     *       "message": "Invalid request format.",
                      *       "code": "VALIDATION_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8400,7 +9136,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Belum terautentikasi atau sesi/token tidak valid. */
+            /** @description Unauthenticated or invalid session/token. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -8409,7 +9145,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Belum terautentikasi.",
+                     *       "message": "Unauthenticated.",
                      *       "code": "UNAUTHENTICATED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8418,7 +9154,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Tidak punya permission, CSRF tidak valid, atau aturan bisnis menolak. */
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -8427,7 +9163,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Anda tidak memiliki izin untuk aksi ini.",
+                     *       "message": "You do not have permission to perform this action.",
                      *       "code": "FORBIDDEN",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8436,7 +9172,25 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Validasi request gagal. */
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -8445,11 +9199,11 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Validasi gagal.",
+                     *       "message": "Validation failed.",
                      *       "code": "VALIDATION_ERROR",
                      *       "errors": {
                      *         "name": [
-                     *           "name harus berupa string"
+                     *           "name must be a string"
                      *         ]
                      *       },
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
@@ -8459,7 +9213,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Rate limit terlampaui. */
+            /** @description Rate limit exceeded. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -8468,7 +9222,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+                     *       "message": "Too many requests. Please try again later.",
                      *       "code": "RATE_LIMITED",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"
@@ -8477,7 +9231,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Kesalahan internal server (pesan generik, tanpa stack trace). */
+            /** @description Internal server error (generic message, no stack trace). */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -8486,7 +9240,7 @@ export interface operations {
                     /**
                      * @example {
                      *       "success": false,
-                     *       "message": "Terjadi kesalahan internal pada server.",
+                     *       "message": "An internal server error occurred.",
                      *       "code": "INTERNAL_ERROR",
                      *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
                      *       "timestamp": "2026-01-01T00:00:00.000Z"

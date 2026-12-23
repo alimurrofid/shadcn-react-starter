@@ -88,7 +88,7 @@ Update `.env` to point to your backend:
 
 ```env
 VITE_SERVER_API_URL=http://localhost:3000
-VITE_SERVER_API_PREFIX=/api/v1
+VITE_SERVER_API_PREFIX=/api
 VITE_SERVER_API_TIMEOUT=5000
 VITE_USE_MOCK=false
 ```

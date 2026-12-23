@@ -31,7 +31,7 @@ import {
   users,
 } from './data'
 
-const apiPrefix = (env.VITE_SERVER_API_PREFIX || '/api/v1').replace(/\/+$/, '')
+const apiPrefix = (env.VITE_SERVER_API_PREFIX || '/api').replace(/\/+$/, '')
 const API = `*${apiPrefix}`
 
 function envelope<T>(data: T) {
@@ -419,7 +419,7 @@ export const handlers = [
       (item) => item.m_users_id === authState.currentUserId
     )
     if (!user) {
-      return errorResponse(401, 'UNAUTHENTICATED', 'Sesi tidak valid.')
+      return errorResponse(401, 'UNAUTHENTICATED', 'Invalid session.')
     }
 
     Object.assign(user, body)
@@ -472,7 +472,7 @@ export const handlers = [
     }
     products.push(product)
     return HttpResponse.json(
-      { success: true, message: 'Data berhasil dibuat.', data: product },
+      { success: true, message: 'Product created.', data: product },
       { status: 201 }
     )
   }),
@@ -483,7 +483,7 @@ export const handlers = [
     )
     return product
       ? envelope(product)
-      : errorResponse(404, 'NOT_FOUND', 'Produk tidak ditemukan.')
+      : errorResponse(404, 'NOT_FOUND', 'Product not found.')
   }),
 
   http.patch(`${API}/products/:id`, async ({ params, request }) => {
@@ -491,7 +491,7 @@ export const handlers = [
       (item) => item.m_products_id === Number(params.id)
     )
     if (!product) {
-      return errorResponse(404, 'NOT_FOUND', 'Produk tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Product not found.')
     }
     Object.assign(product, (await request.json()) as Partial<Product>, {
       updated_at: new Date().toISOString(),
@@ -504,7 +504,7 @@ export const handlers = [
       (item) => item.m_products_id === Number(params.id)
     )
     if (index < 0) {
-      return errorResponse(404, 'NOT_FOUND', 'Produk tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Product not found.')
     }
     products.splice(index, 1)
     return new HttpResponse(null, { status: 204 })
@@ -550,7 +550,7 @@ export const handlers = [
     userDirectPermissions[user.m_users_id] = []
     refreshCounts()
     return HttpResponse.json(
-      { success: true, message: 'User dibuat.', data: userDetail(user) },
+      { success: true, message: 'User created.', data: userDetail(user) },
       { status: 201 }
     )
   }),
@@ -559,13 +559,13 @@ export const handlers = [
     const user = users.find((item) => item.m_users_id === Number(params.id))
     return user
       ? envelope(userDetail(user))
-      : errorResponse(404, 'NOT_FOUND', 'User tidak ditemukan.')
+      : errorResponse(404, 'NOT_FOUND', 'User not found.')
   }),
 
   http.patch(`${API}/users/:id`, async ({ params, request }) => {
     const user = users.find((item) => item.m_users_id === Number(params.id))
     if (!user) {
-      return errorResponse(404, 'NOT_FOUND', 'User tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'User not found.')
     }
     const body = (await request.json()) as Partial<User> & { roles?: number[] }
     if (body.roles) {
@@ -582,11 +582,7 @@ export const handlers = [
   http.delete(`${API}/users/:id`, ({ params }) => {
     const id = Number(params.id)
     if (id === authState.currentUserId) {
-      return errorResponse(
-        409,
-        'CONFLICT',
-        'Tidak dapat menghapus diri sendiri.'
-      )
+      return errorResponse(409, 'CONFLICT', 'Cannot delete your own account.')
     }
     deleteUserData(id)
     refreshCounts()
@@ -596,11 +592,7 @@ export const handlers = [
   http.post(`${API}/users/bulk-delete`, async ({ request }) => {
     const body = (await request.json()) as { ids: number[] }
     if (body.ids.includes(authState.currentUserId)) {
-      return errorResponse(
-        409,
-        'CONFLICT',
-        'Tidak dapat menghapus diri sendiri.'
-      )
+      return errorResponse(409, 'CONFLICT', 'Cannot delete your own account.')
     }
     let deleted = 0
     for (const id of body.ids) {
@@ -636,7 +628,7 @@ export const handlers = [
     rolePermissions[role.m_roles_id] = []
     refreshCounts()
     return HttpResponse.json(
-      { success: true, message: 'Role dibuat.', data: role },
+      { success: true, message: 'Role created.', data: role },
       { status: 201 }
     )
   }),
@@ -644,7 +636,7 @@ export const handlers = [
   http.get(`${API}/roles/:id`, ({ params }) => {
     const role = roles.find((item) => item.m_roles_id === Number(params.id))
     if (!role) {
-      return errorResponse(404, 'NOT_FOUND', 'Role tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Role not found.')
     }
     return envelope({
       ...role,
@@ -666,9 +658,9 @@ export const handlers = [
   http.patch(`${API}/roles/:id`, async ({ params, request }) => {
     const role = roles.find((item) => item.m_roles_id === Number(params.id))
     if (!role) {
-      return errorResponse(404, 'NOT_FOUND', 'Role tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Role not found.')
     }
-    const body = (await request.json()) as Partial<Role>
+    const { code: _code, ...body } = (await request.json()) as Partial<Role>
     Object.assign(role, body, { updated_at: new Date().toISOString() })
     return envelope(role)
   }),
@@ -676,13 +668,13 @@ export const handlers = [
   http.delete(`${API}/roles/:id`, ({ params }) => {
     const role = roles.find((item) => item.m_roles_id === Number(params.id))
     if (!role) {
-      return errorResponse(404, 'NOT_FOUND', 'Role tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Role not found.')
     }
     if (role.is_super_admin || role.users_count > 0) {
       return errorResponse(
         409,
         'CONFLICT',
-        'Role masih dipakai atau tidak dapat dihapus.'
+        'Role is still in use or cannot be deleted.'
       )
     }
     deleteRoleData(role.m_roles_id)
@@ -702,7 +694,7 @@ export const handlers = [
       return errorResponse(
         409,
         'CONFLICT',
-        'Ada role yang tidak dapat dihapus.'
+        'One or more roles cannot be deleted.'
       )
     }
     let deleted = 0
@@ -742,7 +734,7 @@ export const handlers = [
     permissions.push(permission)
     refreshCounts()
     return HttpResponse.json(
-      { success: true, message: 'Permission dibuat.', data: permission },
+      { success: true, message: 'Permission created.', data: permission },
       { status: 201 }
     )
   }),
@@ -752,9 +744,11 @@ export const handlers = [
       (item) => item.m_permissions_id === Number(params.id)
     )
     if (!permission) {
-      return errorResponse(404, 'NOT_FOUND', 'Permission tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Permission not found.')
     }
-    Object.assign(permission, (await request.json()) as Partial<Permission>, {
+    const { code: _code, ...body } =
+      (await request.json()) as Partial<Permission>
+    Object.assign(permission, body, {
       updated_at: new Date().toISOString(),
     })
     return envelope(permission)
@@ -765,10 +759,10 @@ export const handlers = [
       (item) => item.m_permissions_id === Number(params.id)
     )
     if (!permission) {
-      return errorResponse(404, 'NOT_FOUND', 'Permission tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Permission not found.')
     }
     if (permission.roles_count > 0 || permission.users_count > 0) {
-      return errorResponse(409, 'CONFLICT', 'Permission masih dipakai.')
+      return errorResponse(409, 'CONFLICT', 'Permission is still in use.')
     }
     deletePermissionData(permission.m_permissions_id)
     refreshCounts()
@@ -791,7 +785,7 @@ export const handlers = [
       return errorResponse(
         409,
         'CONFLICT',
-        'Ada permission yang masih dipakai.'
+        'One or more permissions are still in use.'
       )
     }
 
@@ -815,13 +809,13 @@ export const handlers = [
   http.put(`${API}/role-permissions/:roleId`, async ({ params, request }) => {
     const role = roles.find((item) => item.m_roles_id === Number(params.roleId))
     if (!role) {
-      return errorResponse(404, 'NOT_FOUND', 'Role tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Role not found.')
     }
     if (role.is_super_admin) {
       return errorResponse(
         409,
         'CONFLICT',
-        'Permission super-admin tidak dapat diubah.'
+        'Super-admin permissions cannot be modified.'
       )
     }
     const body = (await request.json()) as { permissions: number[] }
@@ -873,7 +867,7 @@ export const handlers = [
   http.put(`${API}/user-access/:userId`, async ({ params, request }) => {
     const user = users.find((item) => item.m_users_id === Number(params.userId))
     if (!user) {
-      return errorResponse(404, 'NOT_FOUND', 'User tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'User not found.')
     }
     const body = (await request.json()) as {
       roles: number[]
@@ -887,7 +881,7 @@ export const handlers = [
       return errorResponse(
         409,
         'CONFLICT',
-        'Tidak dapat menghapus role super-admin milik sendiri.'
+        'Cannot remove your own super-admin role.'
       )
     }
 
@@ -919,7 +913,7 @@ export const handlers = [
     appendMenu(node)
     sortMenuTree(menus)
     return HttpResponse.json(
-      { success: true, message: 'Menu dibuat.', data: node },
+      { success: true, message: 'Menu created.', data: node },
       { status: 201 }
     )
   }),
@@ -928,7 +922,7 @@ export const handlers = [
     const id = Number(params.id)
     const node = findMenu(menus, id)
     if (!node) {
-      return errorResponse(404, 'NOT_FOUND', 'Menu tidak ditemukan.')
+      return errorResponse(404, 'NOT_FOUND', 'Menu not found.')
     }
     const body = (await request.json()) as Partial<MenuNode>
     const previousParentId = node.parent_id ?? null
@@ -938,7 +932,7 @@ export const handlers = [
       return errorResponse(
         422,
         'VALIDATION_ERROR',
-        'Menu tidak dapat menjadi parent dirinya sendiri.'
+        'A menu cannot be its own parent.'
       )
     }
 
@@ -966,7 +960,7 @@ export const handlers = [
     const removed = removeMenu(menus, Number(params.id))
     return removed > 0
       ? new HttpResponse(null, { status: 204 })
-      : errorResponse(404, 'NOT_FOUND', 'Menu tidak ditemukan.')
+      : errorResponse(404, 'NOT_FOUND', 'Menu not found.')
   }),
 
   http.post(`${API}/menus/bulk-delete`, async ({ request }) => {

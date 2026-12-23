@@ -54,6 +54,7 @@
     "forbidden": "Anda tidak memiliki hak akses untuk tindakan ini.",
     "notFound": "Data yang diminta tidak ditemukan.",
     "conflict": "Terjadi konflik data atau sumber daya masih digunakan.",
+    "payloadTooLarge": "Ukuran payload permintaan terlalu besar.",
     "rateLimited": "Terlalu banyak permintaan. Silakan tunggu beberapa saat.",
     "validationFailed": "Validasi data gagal. Periksa kembali input Anda.",
     "internalError": "Terjadi kesalahan internal pada server.",

@@ -169,7 +169,7 @@ export function RoleFormDialog({
                 <FormControl>
                   <Input
                     placeholder={t('roles.form.codePlaceholder')}
-                    disabled={disabled}
+                    disabled={disabled || mode === 'edit'}
                     {...field}
                   />
                 </FormControl>

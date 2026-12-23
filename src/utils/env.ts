@@ -7,7 +7,7 @@ import { type Env, EnvSchema } from '@/validators/env.validator'
  */
 const FALLBACK_ENV: Env = {
   VITE_SERVER_API_URL: '',
-  VITE_SERVER_API_PREFIX: '/api/v1',
+  VITE_SERVER_API_PREFIX: '/api',
   VITE_SERVER_API_TIMEOUT: 5000,
   VITE_USE_MOCK: false,
 }

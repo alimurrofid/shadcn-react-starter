@@ -54,6 +54,7 @@
     "forbidden": "You do not have permission to perform this action.",
     "notFound": "The requested record could not be found.",
     "conflict": "Data conflict or resource is still in use.",
+    "payloadTooLarge": "Request payload is too large.",
     "rateLimited": "Too many requests. Please try again shortly.",
     "validationFailed": "Validation failed. Please review your input.",
     "internalError": "An internal server error occurred.",

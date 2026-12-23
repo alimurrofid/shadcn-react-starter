@@ -67,6 +67,23 @@ function createPermissionPayloadSchema(t: Translate) {
   })
 }
 
+function createUpdatePermissionPayloadSchema(t: Translate) {
+  return z.object({
+    name: requiredText(t, t('settings:permissions.form.nameLabel'), 150),
+    group_name: requiredText(
+      t,
+      t('settings:permissions.form.groupNameLabel'),
+      100
+    ),
+    description: optionalText(
+      t,
+      t('settings:permissions.form.descriptionLabel'),
+      2000
+    ),
+    is_active: z.boolean(),
+  })
+}
+
 export function toPermissionFormValues(
   permission?: Permission | null
 ): PermissionFormValues {
@@ -91,6 +108,6 @@ export function toUpdatePermissionPayload(
   values: PermissionFormValues,
   t: Translate
 ): UpdatePermissionRequest {
-  const payload = createPermissionPayloadSchema(t).parse(values)
+  const payload = createUpdatePermissionPayloadSchema(t).parse(values)
   return payload satisfies UpdatePermissionRequest
 }

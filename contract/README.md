@@ -8,7 +8,7 @@ only bridge between the frontend and the backend; no backend source code or type
 | Source                       | `../nestjs-starter/contract/openapi.json`  |
 | OpenAPI version              | `3.1.0`                                    |
 | API version (`info.version`) | `1.0.0`                                    |
-| API base path                | `/api/v1`                                  |
+| API base path                | `/api`                                     |
 
 ## Regenerating types
 
