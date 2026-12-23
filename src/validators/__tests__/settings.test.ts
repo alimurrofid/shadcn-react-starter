@@ -10,13 +10,18 @@ import {
 import {
   createPermissionFormSchema,
   toCreatePermissionPayload,
+  toUpdatePermissionPayload,
 } from '../permission'
 import {
   createPasswordSchema,
   createProfileFormSchema,
   toProfilePayload,
 } from '../profile'
-import { createRoleFormSchema, toCreateRolePayload } from '../role'
+import {
+  createRoleFormSchema,
+  toCreateRolePayload,
+  toUpdateRolePayload,
+} from '../role'
 import {
   createUserFormSchema,
   toCreateUserPayload,
@@ -154,6 +159,22 @@ describe('settings validators', () => {
       is_active: true,
     })
 
+    const updateRolePayload = toUpdateRolePayload(
+      {
+        code: 'OPERATOR',
+        name: 'Operator',
+        description: '',
+        is_active: false,
+      },
+      i18n.t
+    )
+    expect(updateRolePayload).toEqual({
+      name: 'Operator',
+      description: null,
+      is_active: false,
+    })
+    expect('code' in updateRolePayload).toBe(false)
+
     expect(
       createPermissionFormSchema(i18n.t).safeParse({
         code: 'products.export',
@@ -188,6 +209,24 @@ describe('settings validators', () => {
       group_name: 'products',
       description: null,
     })
+
+    const updatePermissionPayload = toUpdatePermissionPayload(
+      {
+        code: 'PRODUCTS.EXPORT',
+        name: 'Export Products',
+        group_name: 'products',
+        description: '',
+        is_active: false,
+      },
+      i18n.t
+    )
+    expect(updatePermissionPayload).toEqual({
+      name: 'Export Products',
+      group_name: 'products',
+      description: null,
+      is_active: false,
+    })
+    expect('code' in updatePermissionPayload).toBe(false)
 
     expect(
       createMenuFormSchema(i18n.t).safeParse({

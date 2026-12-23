@@ -54,4 +54,23 @@ describe('handleServerError', () => {
       'An internal server error occurred.'
     )
   })
+
+  it('maps HTTP 413 to PAYLOAD_TOO_LARGE with localized message in en and id', () => {
+    const error = new ApiError({
+      status: 413,
+      message: '',
+    })
+
+    expect(error.code).toBe('PAYLOAD_TOO_LARGE')
+
+    setAppLocale('en')
+    handleServerError(error)
+    expect(toastError).toHaveBeenLastCalledWith('Request payload is too large.')
+
+    setAppLocale('id')
+    handleServerError(error)
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Ukuran payload permintaan terlalu besar.'
+    )
+  })
 })
