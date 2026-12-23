@@ -34,7 +34,7 @@ describe('SignIn page layout', () => {
     useThemeStore.getState().resetTheme()
   })
 
-  it('renders Vue-aligned card layout with top-right ThemeSwitch instead of LanguageChange', async () => {
+  it('renders card layout with top-right ThemeSwitch instead of LanguageChange', async () => {
     await render(
       <I18nextProvider i18n={i18n}>
         <SignIn />
