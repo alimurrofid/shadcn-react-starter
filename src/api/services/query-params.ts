@@ -45,5 +45,12 @@ export async function fetchAllPages<T>(
     page += 1
   } while (page <= lastPage && page <= maxPages)
 
+  if (lastPage > maxPages) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[fetchAllPages] Result truncated at ${maxPages} pages (${items.length} items loaded; ${lastPage} pages available).`
+    )
+  }
+
   return items
 }

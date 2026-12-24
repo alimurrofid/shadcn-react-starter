@@ -24,7 +24,13 @@ const STATUS_CODE_FALLBACK: Record<number, string> = {
   503: 'SERVICE_UNAVAILABLE',
 }
 
-const FALLBACK_MESSAGE = 'Request failed'
+export const FALLBACK_API_ERROR_MESSAGE = 'Request failed'
+
+const SESSION_INVALID_CODES = new Set([
+  'UNAUTHENTICATED',
+  'TOKEN_EXPIRED',
+  'TOKEN_REVOKED',
+])
 
 export class ApiError extends Error {
   readonly status: number
@@ -83,7 +89,7 @@ function createApiError(payload: unknown, response: Response): ApiError {
   const message =
     typeof body?.message === 'string' && body.message.trim()
       ? body.message
-      : FALLBACK_MESSAGE
+      : FALLBACK_API_ERROR_MESSAGE
 
   return new ApiError({
     status: response.status,
@@ -137,4 +143,15 @@ export function unwrapVoid(result: FetchResult<unknown>): void {
 
 export function isUnauthenticatedError(error: unknown): boolean {
   return isApiError(error) && error.status === 401
+}
+
+/**
+ * Distinguishes auth-invalid refresh failures (401, revoked/expired tokens, or non-CSRF 403)
+ * from transient network, timeout, rate-limit, or 5xx errors that must not clear the session.
+ */
+export function isSessionInvalidError(error: unknown): boolean {
+  if (!isApiError(error)) return false
+  if (error.status === 401) return true
+  if (SESSION_INVALID_CODES.has(error.code)) return true
+  return error.status === 403 && error.code !== 'CSRF_INVALID'
 }

@@ -27,6 +27,7 @@ describe('route-guards', () => {
       isBootstrapped: false,
       isBootstrapping: false,
       networkFailure: false,
+      authErrorStatus: null,
     })
   })
 
@@ -57,6 +58,21 @@ describe('route-guards', () => {
     }
 
     expect(thrown?.options?.to).toBe('/500')
+  })
+
+  it('redirects to /403 when session bootstrap receives forbidden status', async () => {
+    useAuthStore.setState({
+      bootstrap: vi.fn().mockResolvedValue(false),
+      isAuthenticated: false,
+      networkFailure: false,
+      authErrorStatus: 403,
+    })
+
+    const thrown = (await captureRedirect(() => requireAuth('/products'))) as {
+      options?: { to?: string }
+    }
+
+    expect(thrown?.options?.to).toBe('/403')
   })
 
   it('allows authenticated users and blocks external open redirects', async () => {

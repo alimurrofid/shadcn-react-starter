@@ -16,9 +16,14 @@ function throwRedirectTarget(target: string): never {
  */
 export async function requireAuth(locationHref: string): Promise<void> {
   const ok = await useAuthStore.getState().bootstrap()
-  const { isAuthenticated, networkFailure } = useAuthStore.getState()
+  const { isAuthenticated, networkFailure, authErrorStatus } =
+    useAuthStore.getState()
 
   if (ok && isAuthenticated) return
+
+  if (authErrorStatus === 403) {
+    throw redirect({ to: FORBIDDEN_PATH, replace: true })
+  }
 
   if (networkFailure) {
     throw redirect({ to: '/500', replace: true })

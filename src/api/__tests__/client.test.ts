@@ -492,4 +492,208 @@ describe('api client', () => {
       requestId: 'req-42',
     })
   })
+
+  it.each([
+    { label: 'network error', error: new TypeError('Failed to fetch') },
+    {
+      label: 'timeout error',
+      error: new DOMException('Timed out', 'TimeoutError'),
+    },
+    {
+      label: '429 rate limited',
+      response: jsonResponse(
+        {
+          success: false,
+          message: 'Too many requests',
+          code: 'RATE_LIMITED',
+          request_id: 'r-429',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        429
+      ),
+    },
+    {
+      label: '500 server error',
+      response: jsonResponse(
+        {
+          success: false,
+          message: 'Server down',
+          code: 'INTERNAL_ERROR',
+          request_id: 'r-500',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        500
+      ),
+    },
+  ])(
+    'rethrows transient refresh failure ($label) without expiring session',
+    async ({ error, response }) => {
+      setCookie('csrf_token', 'cookie-token')
+      const onSessionExpired = vi.fn()
+      const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
+        if (requestPath(request).endsWith('/auth/refresh')) {
+          if (error) throw error
+          return response
+        }
+        return jsonResponse(
+          {
+            success: false,
+            message: 'Token expired',
+            code: 'TOKEN_EXPIRED',
+            request_id: 'r1',
+            timestamp: '2026-11-20T00:00:00Z',
+          },
+          401
+        )
+      })
+
+      const client = createApiClient({
+        baseUrl: BASE_URL,
+        fetchImpl: fetchMock as unknown as typeof fetch,
+        onSessionExpired,
+      })
+
+      await expect(client.GET('/dashboard/summary')).rejects.toBeDefined()
+      expect(onSessionExpired).not.toHaveBeenCalled()
+    }
+  )
+
+  it('expires session when refresh returns non-CSRF 403', async () => {
+    setCookie('csrf_token', 'cookie-token')
+    const onSessionExpired = vi.fn()
+    const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
+      if (requestPath(request).endsWith('/auth/refresh')) {
+        return jsonResponse(
+          {
+            success: false,
+            message: 'Account disabled',
+            code: 'FORBIDDEN',
+            request_id: 'r-403',
+            timestamp: '2026-11-20T00:00:00Z',
+          },
+          403
+        )
+      }
+      return jsonResponse(
+        {
+          success: false,
+          message: 'Unauthenticated',
+          code: 'UNAUTHENTICATED',
+          request_id: 'r1',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        401
+      )
+    })
+
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      onSessionExpired,
+    })
+
+    const result = await client.GET('/dashboard/summary')
+    expect(result.response.status).toBe(401)
+    expect(onSessionExpired).toHaveBeenCalledTimes(1)
+  })
+
+  it('skips onAuthContext and request retry when sessionEpoch changes during refresh', async () => {
+    setCookie('csrf_token', 'cookie-token')
+    let epoch = 1
+    const onAuthContext = vi.fn()
+    let summaryCalls = 0
+    const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
+      if (requestPath(request).endsWith('/auth/refresh')) {
+        epoch += 1
+        return authEnvelope()
+      }
+      summaryCalls += 1
+      return jsonResponse(
+        {
+          success: false,
+          message: 'Expired',
+          code: 'TOKEN_EXPIRED',
+          request_id: 'r1',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        401
+      )
+    })
+
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      getSessionEpoch: () => epoch,
+      onAuthContext,
+    })
+
+    const result = await client.GET('/dashboard/summary')
+    expect(result.response.status).toBe(401)
+    expect(summaryCalls).toBe(1)
+    expect(onAuthContext).not.toHaveBeenCalled()
+  })
+
+  it('rejects malformed auth context payload from /auth/refresh without expiring session', async () => {
+    setCookie('csrf_token', 'cookie-token')
+    const onAuthContext = vi.fn()
+    const onSessionExpired = vi.fn()
+    const fetchMock = vi.fn().mockImplementation(async (request: Request) => {
+      if (requestPath(request).endsWith('/auth/refresh')) {
+        return jsonResponse({ success: true, message: 'OK', data: null })
+      }
+      return jsonResponse(
+        {
+          success: false,
+          message: 'Expired',
+          code: 'TOKEN_EXPIRED',
+          request_id: 'r1',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        401
+      )
+    })
+
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      onAuthContext,
+      onSessionExpired,
+    })
+
+    await expect(client.GET('/dashboard/summary')).rejects.toThrow(
+      'Invalid auth context'
+    )
+    expect(onAuthContext).not.toHaveBeenCalled()
+    expect(onSessionExpired).not.toHaveBeenCalled()
+  })
+
+  it('forwards instance getLocale option and excludes /auth/logout-all from refresh', async () => {
+    setCookie('csrf_token', 'cookie-token')
+    const fetchMock = vi.fn().mockResolvedValue(
+      jsonResponse(
+        {
+          success: false,
+          message: 'Unauthorized',
+          code: 'UNAUTHENTICATED',
+          request_id: 'r1',
+          timestamp: '2026-11-20T00:00:00Z',
+        },
+        401
+      )
+    )
+    const client = createApiClient({
+      baseUrl: BASE_URL,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      getLocale: () => 'id',
+    })
+
+    const result = await client.POST('/auth/logout-all', {
+      params: mutationHeaderParams(),
+    })
+
+    expect(result.response.status).toBe(401)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const req = fetchMock.mock.calls[0]?.[0] as Request
+    expect(req.headers.get('Accept-Language')).toBe('id')
+  })
 })

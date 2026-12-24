@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthContext } from '@/types/api'
 import { ApiError } from '@/api/errors'
 import * as authService from '@/api/services/auth'
-import { registerSessionClearedHandler, useAuthStore } from './auth-store'
+import {
+  getSessionEpoch,
+  registerSessionClearedHandler,
+  useAuthStore,
+} from './auth-store'
 
 vi.mock('@/api/services/auth', () => ({
   getMe: vi.fn(),
@@ -54,6 +58,7 @@ describe('useAuthStore', () => {
       isBootstrapped: false,
       isBootstrapping: false,
       networkFailure: false,
+      authErrorStatus: null,
     })
   })
 
@@ -134,12 +139,96 @@ describe('useAuthStore', () => {
       remember: false,
     })
     expect(useAuthStore.getState().isAuthenticated).toBe(true)
+    expect(onCleared).toHaveBeenCalledTimes(1)
 
     await useAuthStore.getState().logout()
 
     expect(authService.logout).toHaveBeenCalledOnce()
     expect(useAuthStore.getState().isAuthenticated).toBe(false)
     expect(useAuthStore.getState().user).toBeNull()
+    expect(onCleared).toHaveBeenCalledTimes(2)
+  })
+
+  it('increments sessionEpoch, clears cache on login, and prevents stale bootstrap overwrite', async () => {
+    const onCleared = vi.fn()
+    registerSessionClearedHandler(onCleared)
+    const epochBefore = getSessionEpoch()
+
+    let resolveBootstrap!: (value: AuthContext) => void
+    vi.mocked(authService.getMe).mockReturnValueOnce(
+      new Promise<AuthContext>((resolve) => {
+        resolveBootstrap = resolve
+      })
+    )
+    const newUserContext: AuthContext = {
+      ...sampleContext,
+      user: { ...sampleContext.user, m_users_id: 2, username: 'freshuser' },
+    }
+    vi.mocked(authService.login).mockResolvedValue(newUserContext)
+
+    const bootstrapPromise = useAuthStore.getState().bootstrap()
+    await useAuthStore.getState().login({
+      username: 'freshuser',
+      password: 'password',
+      remember: false,
+    })
+
+    expect(getSessionEpoch()).toBe(epochBefore + 1)
     expect(onCleared).toHaveBeenCalledOnce()
+    expect(useAuthStore.getState().user?.username).toBe('freshuser')
+
+    resolveBootstrap(sampleContext)
+    await expect(bootstrapPromise).resolves.toBe(false)
+    expect(useAuthStore.getState().user?.username).toBe('freshuser')
+  })
+
+  it('prevents stale bootstrap from overwriting refreshMe and ignores refreshMe after reset', async () => {
+    let resolveBootstrap!: (value: AuthContext) => void
+    let resolveRefresh!: (value: AuthContext) => void
+
+    vi.mocked(authService.getMe)
+      .mockReturnValueOnce(
+        new Promise<AuthContext>((resolve) => {
+          resolveBootstrap = resolve
+        })
+      )
+      .mockResolvedValueOnce({
+        ...sampleContext,
+        user: { ...sampleContext.user, username: 'refreshed' },
+      })
+      .mockReturnValueOnce(
+        new Promise<AuthContext>((resolve) => {
+          resolveRefresh = resolve
+        })
+      )
+
+    const bootstrapPromise = useAuthStore.getState().bootstrap()
+    await useAuthStore.getState().refreshMe()
+
+    resolveBootstrap(sampleContext)
+    await expect(bootstrapPromise).resolves.toBe(false)
+    expect(useAuthStore.getState().user?.username).toBe('refreshed')
+
+    const pendingRefresh = useAuthStore.getState().refreshMe()
+    useAuthStore.getState().reset()
+    resolveRefresh(sampleContext)
+    await pendingRefresh
+    expect(useAuthStore.getState().isAuthenticated).toBe(false)
+    expect(useAuthStore.getState().user).toBeNull()
+  })
+
+  it('records authErrorStatus 403 on non-CSRF forbidden bootstrap response', async () => {
+    vi.mocked(authService.getMe).mockRejectedValue(
+      new ApiError({
+        status: 403,
+        code: 'FORBIDDEN',
+        message: 'Account disabled',
+      })
+    )
+
+    await expect(useAuthStore.getState().bootstrap()).resolves.toBe(false)
+    expect(useAuthStore.getState().authErrorStatus).toBe(403)
+    expect(useAuthStore.getState().networkFailure).toBe(false)
+    expect(useAuthStore.getState().isBootstrapped).toBe(true)
   })
 })

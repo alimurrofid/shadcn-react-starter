@@ -73,4 +73,61 @@ describe('handleServerError', () => {
       'Ukuran payload permintaan terlalu besar.'
     )
   })
+
+  it('uses dedicated localized message for CSRF_INVALID in en and id', () => {
+    const error = new ApiError({
+      status: 403,
+      code: 'CSRF_INVALID',
+      message: 'Invalid CSRF token.',
+    })
+
+    setAppLocale('en')
+    handleServerError(error)
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Your security token is invalid or has expired. Please refresh the page and try again.'
+    )
+
+    setAppLocale('id')
+    handleServerError(error)
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Token keamanan tidak valid atau telah kedaluwarsa. Silakan muat ulang halaman dan coba lagi.'
+    )
+  })
+
+  it('preserves backend message for CONFLICT and non-CSRF FORBIDDEN and falls back when empty', () => {
+    setAppLocale('en')
+
+    handleServerError(
+      new ApiError({
+        status: 409,
+        code: 'CONFLICT',
+        message: 'Role is still assigned to active users.',
+      })
+    )
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Role is still assigned to active users.'
+    )
+
+    handleServerError(
+      new ApiError({
+        status: 403,
+        code: 'FORBIDDEN',
+        message: 'Cannot remove the last super-admin.',
+      })
+    )
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Cannot remove the last super-admin.'
+    )
+
+    handleServerError(
+      new ApiError({
+        status: 409,
+        code: 'CONFLICT',
+        message: '   ',
+      })
+    )
+    expect(toastError).toHaveBeenLastCalledWith(
+      'Data conflict or resource is still in use.'
+    )
+  })
 })

@@ -1,11 +1,37 @@
 import { create } from 'zustand'
 import type { AuthContext, LoginRequest, MenuNode, User } from '@/types/api'
-import { isUnauthenticatedError } from '@/api/errors'
+import { isApiError, isUnauthenticatedError } from '@/api/errors'
 import * as authService from '@/api/services/auth'
 
 let inFlightBootstrap: Promise<boolean> | null = null
 let bootstrapSeq = 0
+let sessionEpoch = 0
 let sessionClearedHandler: (() => void) | null = null
+
+/**
+ * Returns the monotonically increasing session epoch used to ignore stale in-flight auth responses.
+ */
+export function getSessionEpoch(): number {
+  return sessionEpoch
+}
+
+/**
+ * Refreshes the auth context without rejecting the caller's mutation, logging a warning on failure.
+ */
+export async function refreshAuthContextSafely(
+  refreshMe: () => Promise<unknown>,
+  source: string
+): Promise<void> {
+  try {
+    await refreshMe()
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[auth] Failed to refresh auth context (${source}):`,
+      error instanceof Error ? error.message : String(error)
+    )
+  }
+}
 
 /**
  * Registers a cleanup callback (such as clearing TanStack Query cache) invoked whenever the auth session is reset.
@@ -23,6 +49,7 @@ interface AuthStoreState {
   isBootstrapped: boolean
   isBootstrapping: boolean
   networkFailure: boolean
+  authErrorStatus: number | null
   isAuthenticated: boolean
   setAuthContext: (context: AuthContext) => void
   clearSession: () => void
@@ -53,6 +80,7 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
   isBootstrapped: false,
   isBootstrapping: false,
   networkFailure: false,
+  authErrorStatus: null,
 
   setAuthContext: (context) => {
     set({
@@ -62,6 +90,7 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
       isAuthenticated: true,
       isBootstrapped: true,
       networkFailure: false,
+      authErrorStatus: null,
     })
   },
 
@@ -71,10 +100,12 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
       isBootstrapped: true,
       isBootstrapping: false,
       networkFailure: false,
+      authErrorStatus: null,
     })
   },
 
   reset: () => {
+    sessionEpoch += 1
     bootstrapSeq += 1
     inFlightBootstrap = null
     get().clearSession()
@@ -91,19 +122,34 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
       return inFlightBootstrap
     }
 
-    set({ isBootstrapping: true, networkFailure: false })
+    set({ isBootstrapping: true, networkFailure: false, authErrorStatus: null })
     const seq = ++bootstrapSeq
+    const epoch = sessionEpoch
 
     const run = (async () => {
       try {
         const context = await authService.getMe()
-        if (bootstrapSeq !== seq) return false
+        if (sessionEpoch !== epoch || bootstrapSeq !== seq) return false
         get().setAuthContext(context)
         return true
       } catch (error) {
-        if (bootstrapSeq !== seq) return false
+        if (sessionEpoch !== epoch || bootstrapSeq !== seq) return false
         if (isUnauthenticatedError(error)) {
           get().clearSession()
+          return false
+        }
+
+        if (
+          isApiError(error) &&
+          error.status === 403 &&
+          error.code !== 'CSRF_INVALID'
+        ) {
+          set({
+            ...INITIAL_SESSION_STATE,
+            isBootstrapped: true,
+            networkFailure: false,
+            authErrorStatus: 403,
+          })
           return false
         }
 
@@ -111,10 +157,11 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
           ...INITIAL_SESSION_STATE,
           isBootstrapped: false,
           networkFailure: true,
+          authErrorStatus: null,
         })
         return false
       } finally {
-        if (bootstrapSeq === seq) {
+        if (sessionEpoch === epoch && bootstrapSeq === seq) {
           inFlightBootstrap = null
           set({ isBootstrapping: false })
         }
@@ -126,13 +173,24 @@ export const useAuthStore = create<AuthStoreState>()((set, get) => ({
   },
 
   refreshMe: async () => {
+    const seq = ++bootstrapSeq
+    const epoch = sessionEpoch
+    inFlightBootstrap = null
+    set({ isBootstrapping: false })
     const context = await authService.getMe()
-    get().setAuthContext(context)
+    if (sessionEpoch === epoch && bootstrapSeq === seq) {
+      get().setAuthContext(context)
+    }
     return context
   },
 
   login: async (payload) => {
     const context = await authService.login(payload)
+    sessionEpoch += 1
+    bootstrapSeq += 1
+    inFlightBootstrap = null
+    set({ isBootstrapping: false })
+    sessionClearedHandler?.()
     get().setAuthContext(context)
     return context
   },

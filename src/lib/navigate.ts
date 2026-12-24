@@ -1,4 +1,5 @@
 import type { useNavigate } from '@tanstack/react-router'
+import { isSafeInternalPath } from './redirect'
 
 type NavigateFn = ReturnType<typeof useNavigate>
 
@@ -16,6 +17,10 @@ export function navigateToInternalUrl(
   url: string,
   options: NavigateToInternalUrlOptions = {}
 ): Promise<void> {
+  if (!isSafeInternalPath(url)) {
+    return Promise.resolve()
+  }
+
   if (url.includes('?') || url.includes('#')) {
     return navigate({ href: url, ...options }) as Promise<void>
   }

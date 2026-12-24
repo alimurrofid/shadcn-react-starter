@@ -1,7 +1,7 @@
 import createClient, { type Middleware } from 'openapi-fetch'
 import type { AuthContext } from '@/types/api'
 import { API_BASE_URL, API_TIMEOUT } from '@/constants/app-config'
-import { createApiErrorFromResponse } from './errors'
+import { createApiErrorFromResponse, isSessionInvalidError } from './errors'
 import type { paths } from './schema'
 
 const CSRF_COOKIE_NAME = 'csrf_token'
@@ -13,6 +13,7 @@ const REFRESH_EXCLUDED_PATHS = [
   '/auth/login',
   '/auth/refresh',
   '/auth/logout',
+  '/auth/logout-all',
   '/auth/csrf',
 ]
 
@@ -20,6 +21,7 @@ interface ApiClientHandlers {
   onAuthContext?: (context: AuthContext) => void | Promise<void>
   onSessionExpired?: () => void | Promise<void>
   getLocale?: () => string
+  getSessionEpoch?: () => number
 }
 
 interface ApiClientOptions extends ApiClientHandlers {
@@ -68,11 +70,24 @@ function isMutation(method: string): boolean {
 
 function isRefreshExcluded(url: string): boolean {
   try {
-    const pathname = new URL(url).pathname
+    const pathname = new URL(url).pathname.replace(/\/+$/, '') || '/'
     return REFRESH_EXCLUDED_PATHS.some((path) => pathname.endsWith(path))
   } catch {
-    return REFRESH_EXCLUDED_PATHS.some((path) => url.includes(path))
+    const normalized =
+      url.split('?')[0]?.split('#')[0]?.replace(/\/+$/, '') ?? url
+    return REFRESH_EXCLUDED_PATHS.some((path) => normalized.endsWith(path))
   }
+}
+
+function isValidAuthContext(value: unknown): value is AuthContext {
+  if (typeof value !== 'object' || value === null) return false
+  const record = value as Record<string, unknown>
+  return (
+    typeof record.user === 'object' &&
+    record.user !== null &&
+    Array.isArray(record.permissions) &&
+    Array.isArray(record.menus)
+  )
 }
 
 function joinUrl(baseUrl: string, path: string): string {
@@ -114,6 +129,11 @@ export function createApiClient(options: ApiClientOptions = {}) {
     ((context: AuthContext) => registeredHandlers.onAuthContext?.(context))
   const onSessionExpired =
     options.onSessionExpired ?? (() => registeredHandlers.onSessionExpired?.())
+  const getLocale =
+    options.getLocale ?? (() => registeredHandlers.getLocale?.())
+  const getSessionEpoch =
+    options.getSessionEpoch ??
+    (() => registeredHandlers.getSessionEpoch?.() ?? 0)
 
   let csrfRequest: Promise<string> | null = null
   let refreshRequest: Promise<void> | null = null
@@ -177,6 +197,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
   }
 
   async function performRefresh(): Promise<void> {
+    const startEpoch = getSessionEpoch()
     const csrfToken = await ensureCsrfToken()
     const refreshRequestInit: RequestInit = {
       method: 'POST',
@@ -194,7 +215,15 @@ export function createApiClient(options: ApiClientOptions = {}) {
 
     if (!response.ok) throw await createApiErrorFromResponse(response)
 
-    const payload = (await response.json()) as { data: AuthContext }
+    if (getSessionEpoch() !== startEpoch) return
+
+    const payload = (await response.json()) as { data?: unknown }
+    if (getSessionEpoch() !== startEpoch) return
+
+    if (!isValidAuthContext(payload?.data)) {
+      throw new Error('Invalid auth context received from token refresh.')
+    }
+
     await onAuthContext(payload.data)
   }
 
@@ -228,12 +257,18 @@ export function createApiClient(options: ApiClientOptions = {}) {
 
     if (response.status !== 401 || !retryBase) return response
 
+    const startEpoch = getSessionEpoch()
     try {
       await refreshSession()
-    } catch {
-      await notifySessionExpired()
-      return response
+    } catch (error) {
+      if (isSessionInvalidError(error)) {
+        await notifySessionExpired()
+        return response
+      }
+      throw error
     }
+
+    if (getSessionEpoch() !== startEpoch) return response
 
     // Retry the original request exactly once with a fresh timeout and latest CSRF token.
     if (isMutation(retryBase.method)) {
@@ -249,7 +284,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
       request.headers.set(REQUESTED_WITH_HEADER, 'XMLHttpRequest')
       request.headers.set('Accept', 'application/json')
 
-      const locale = registeredHandlers.getLocale?.()
+      const locale = getLocale()
       if (locale) request.headers.set('Accept-Language', locale)
 
       if (isMutation(request.method)) {
