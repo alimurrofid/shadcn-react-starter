@@ -41,12 +41,17 @@
     "postinstall": "simple-git-hooks",
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:verify": "pnpm build && pnpm verify:prod",
+    "verify:prod": "node scripts/verify-no-msw-in-dist.mjs",
+    "verify:prod:env": "node scripts/verify-prod-env.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "knip": "knip",
+    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test:unit",
+    "verify": "pnpm lint && pnpm format:check && pnpm knip && pnpm api:check && pnpm test && pnpm build:verify",
     "test": "vitest run --browser.headless",
     "test:unit": "vitest run --project unit",
     "test:browser:run": "vitest run --project browser --browser.headless",
@@ -137,7 +142,7 @@
   },
   "simple-git-hooks": {
     "pre-commit": "./node_modules/.bin/nano-staged",
-    "pre-push": "pnpm build"
+    "pre-push": "pnpm verify"
   },
   "nano-staged": {
     "*.{ts,tsx,js,jsx,mjs,cjs}": [
