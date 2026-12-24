@@ -29,6 +29,27 @@ describe('mock handlers', () => {
     expect(body.data.menus.length).toBeGreaterThan(0)
   })
 
+  it('rejects invalid login credentials with the backend contract message', async () => {
+    for (const body of [
+      { username: 'superadmin', password: 'wrong' },
+      { username: 'missing-user', password: 'password' },
+    ]) {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+      const payload = (await response.json()) as {
+        code: string
+        message: string
+      }
+
+      expect(response.status).toBe(401)
+      expect(payload.code).toBe('UNAUTHENTICATED')
+      expect(payload.message).toBe('Invalid username or password.')
+    }
+  })
+
   it('serves paginated products and the menu tree', async () => {
     const productsResponse = await fetch(
       'http://localhost:3000/api/products?page=1&per_page=10&sort=name&dir=asc'
@@ -49,6 +70,40 @@ describe('mock handlers', () => {
     }
     expect(menusResponse.status).toBe(200)
     expect(menusBody.data.map((menu) => menu.code)).toContain('dashboard')
+  })
+
+  it('filters mock rows with canonical from/to between filters', async () => {
+    const allResponse = await fetch(
+      'http://localhost:3000/api/products?page=1&per_page=100'
+    )
+    const allBody = (await allResponse.json()) as {
+      meta: { total: number }
+    }
+
+    const filters = encodeURIComponent(
+      JSON.stringify([
+        {
+          id: 'price',
+          value: { operator: 'between', from: 2000, to: 5000 },
+        },
+      ])
+    )
+    const filteredResponse = await fetch(
+      `http://localhost:3000/api/products?page=1&per_page=100&filters=${filters}`
+    )
+    const filteredBody = (await filteredResponse.json()) as {
+      data: Array<{ price: number }>
+      meta: { total: number }
+    }
+
+    expect(filteredResponse.status).toBe(200)
+    expect(filteredBody.meta.total).toBeGreaterThan(0)
+    expect(filteredBody.meta.total).toBeLessThan(allBody.meta.total)
+    expect(
+      filteredBody.data.every(
+        (product) => product.price >= 2000 && product.price <= 5000
+      )
+    ).toBe(true)
   })
 
   it('grants admin products.view, sorts user-access by roles, and persists menu reorder', async () => {

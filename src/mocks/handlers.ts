@@ -1,7 +1,6 @@
 import { HttpResponse, http } from 'msw'
 import type {
   ApiErrorCode,
-  FilterOperator,
   MenuNode,
   PaginationMeta,
   Permission,
@@ -10,6 +9,7 @@ import type {
   TableFilter,
   User,
 } from '@/types/api'
+import { operatorFilterFn } from '@/lib/table-filters'
 import { env } from '@/utils/env'
 import {
   authContext,
@@ -64,89 +64,8 @@ function errorResponse(status: number, code: ApiErrorCode, message: string) {
   )
 }
 
-function isBlankValue(value: unknown): boolean {
-  return value === null || value === undefined || String(value).trim() === ''
-}
-
-function extractFilterSpec(raw: unknown): {
-  operator: FilterOperator
-  value: unknown
-} {
-  if (typeof raw === 'object' && raw !== null && 'operator' in raw) {
-    const record = raw as { operator?: string; value?: unknown }
-    const operator = (
-      record.operator === 'notEqual'
-        ? 'notEquals'
-        : (record.operator ?? 'contains')
-    ) as FilterOperator
-    return { operator, value: record.value }
-  }
-  if (Array.isArray(raw)) {
-    return { operator: 'in', value: raw }
-  }
-  if (typeof raw === 'boolean' || typeof raw === 'number') {
-    return { operator: 'equals', value: raw }
-  }
-  return { operator: 'contains', value: raw }
-}
-
 function matchesFilter(rawValue: unknown, filter: TableFilter): boolean {
-  const { value, operator } = extractFilterSpec(filter.value)
-  if (operator === 'blank') return isBlankValue(rawValue)
-  if (operator === 'notBlank') return !isBlankValue(rawValue)
-
-  const text =
-    rawValue === null || rawValue === undefined ? '' : String(rawValue)
-  const lowerText = text.toLowerCase()
-
-  if (operator === 'in' || operator === 'notIn') {
-    const candidates = Array.isArray(value)
-      ? value.map((item) => String(item).toLowerCase())
-      : String(value)
-          .split(',')
-          .map((item) => item.trim().toLowerCase())
-          .filter(Boolean)
-    const matched = candidates.includes(lowerText)
-    return operator === 'in' ? matched : !matched
-  }
-
-  if (operator === 'between') {
-    const pair = Array.isArray(value) ? value : String(value).split(',')
-    if (pair.length < 2) return true
-    const min = Number(pair[0])
-    const max = Number(pair[1])
-    const numeric = Number(rawValue)
-    if (!Number.isNaN(min) && !Number.isNaN(max) && !Number.isNaN(numeric)) {
-      return numeric >= min && numeric <= max
-    }
-    return text >= String(pair[0]) && text <= String(pair[1])
-  }
-
-  const target = Array.isArray(value) ? String(value[0] ?? '') : String(value)
-  const lowerTarget = target.toLowerCase()
-
-  switch (operator) {
-    case 'contains':
-      return lowerText.includes(lowerTarget)
-    case 'startsWith':
-      return lowerText.startsWith(lowerTarget)
-    case 'endsWith':
-      return lowerText.endsWith(lowerTarget)
-    case 'equals':
-      return lowerText === lowerTarget
-    case 'notEquals':
-      return lowerText !== lowerTarget
-    case 'gt':
-      return Number(rawValue) > Number(target)
-    case 'gte':
-      return Number(rawValue) >= Number(target)
-    case 'lt':
-      return Number(rawValue) < Number(target)
-    case 'lte':
-      return Number(rawValue) <= Number(target)
-    default:
-      return true
-  }
+  return operatorFilterFn({ getValue: () => rawValue }, filter.id, filter.value)
 }
 
 function compareValues(left: unknown, right: unknown): number {
@@ -382,7 +301,7 @@ export const handlers = [
       return errorResponse(
         401,
         'UNAUTHENTICATED',
-        'Username atau password salah.'
+        'Invalid username or password.'
       )
     }
 
@@ -393,7 +312,7 @@ export const handlers = [
       return errorResponse(
         401,
         'UNAUTHENTICATED',
-        'Username atau password salah.'
+        'Invalid username or password.'
       )
     }
 
