@@ -73,6 +73,10 @@ export function createProductFormSchema(t: Translate) {
       .refine(
         (value) => Number(value) >= 0,
         t('common:validation.minZero', { field: stock })
+      )
+      .refine(
+        (value) => Number(value) <= 2147483647,
+        t('common:validation.maxNumber', { field: stock })
       ),
     is_active: z.boolean(),
   })
@@ -121,6 +125,7 @@ export function createProductSchema(t: Translate) {
           .number()
           .int(t('common:validation.integerInvalid', { field: stock }))
           .min(0, t('common:validation.minZero', { field: stock }))
+          .max(2147483647, t('common:validation.maxNumber', { field: stock }))
       ),
     is_active: z.boolean(),
   })

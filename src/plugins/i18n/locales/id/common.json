@@ -54,6 +54,7 @@
     "userAccess": "Akses Pengguna",
     "menus": "Manajemen Menu",
     "home": "Beranda",
+    "breadcrumb": "Breadcrumb",
     "skipToContent": "Lewati ke Konten Utama",
     "openMenu": "Buka menu",
     "collapseSidebar": "Tutup sidebar",
@@ -103,7 +104,13 @@
     "collapsible": "Lipat",
     "stacked": "Bertingkat",
     "reset": "Reset Pengaturan",
-    "resetDesc": "Kembalikan tampilan dan warna ke setelan bawaan"
+    "resetDesc": "Kembalikan tampilan dan warna ke setelan bawaan",
+    "selectOption": "Pilih {{label}}",
+    "resetSection": "Reset {{title}}"
+  },
+  "password": {
+    "show": "Tampilkan password",
+    "hide": "Sembunyikan password"
   },
   "dialogs": {
     "deleteTitle": "Hapus Data",
@@ -152,6 +159,6 @@
     "minZero": "{{field}} tidak boleh negatif.",
     "maxNumber": "{{field}} melebihi batas maksimum.",
     "maxItems": "{{field}} maksimal {{max}} item.",
-    "urlInvalid": "URL harus diawali dengan /."
+    "urlInvalid": "URL harus berupa path internal yang aman dan diawali dengan /."
   }
 }

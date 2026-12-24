@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
 import { i18n, setAppLocale } from '@/plugins/i18n/setup'
 import { createRolePermissionsSchema, createUserAccessSchema } from '../access'
+import { createSignInSchema } from '../auth'
 import {
   createMenuFormSchema,
   toCreateMenuPayload,
@@ -302,5 +303,51 @@ describe('settings validators', () => {
         direct_permissions: [2, 3],
       }).success
     ).toBe(true)
+  })
+
+  it('rejects unsafe menu URLs and int32 overflow sort_order, and allows min(1) login password', () => {
+    const menuSchema = createMenuFormSchema(i18n.t)
+    const baseMenu = {
+      code: 'safe',
+      name: 'Safe',
+      icon: '',
+      parent_id: 'root',
+      permission_id: '1',
+      sort_order: '1',
+      is_active: true,
+    }
+
+    expect(
+      menuSchema.safeParse({ ...baseMenu, url: '//evil.example' }).success
+    ).toBe(false)
+    expect(
+      menuSchema.safeParse({ ...baseMenu, url: '/\\evil.example' }).success
+    ).toBe(false)
+    expect(
+      menuSchema.safeParse({ ...baseMenu, url: '/safe/path' }).success
+    ).toBe(true)
+    expect(
+      menuSchema.safeParse({
+        ...baseMenu,
+        url: '/safe',
+        sort_order: '2147483648',
+      }).success
+    ).toBe(false)
+
+    const signInSchema = createSignInSchema(i18n.getFixedT(null, 'auth'))
+    expect(
+      signInSchema.safeParse({
+        username: 'admin',
+        password: 'x',
+        remember: false,
+      }).success
+    ).toBe(true)
+    expect(
+      signInSchema.safeParse({
+        username: 'admin',
+        password: '',
+        remember: false,
+      }).success
+    ).toBe(false)
   })
 })

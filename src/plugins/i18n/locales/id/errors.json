@@ -14,6 +14,8 @@
       "subtitle": "Izin Tidak Mencukupi",
       "description": "Anda tidak memiliki izin yang diperlukan untuk melihat atau mengelola sumber daya ini.",
       "primaryAction": "Kembali ke Beranda",
+      "openProfile": "Buka Profil",
+      "openAllowed": "Buka Halaman Diizinkan",
       "secondaryAction": "Kembali"
     },
     "404": {
@@ -52,6 +54,7 @@
   "api": {
     "unauthenticated": "Sesi tidak valid atau telah berakhir.",
     "forbidden": "Anda tidak memiliki hak akses untuk tindakan ini.",
+    "csrfInvalid": "Token keamanan tidak valid atau telah kedaluwarsa. Silakan muat ulang halaman dan coba lagi.",
     "notFound": "Data yang diminta tidak ditemukan.",
     "conflict": "Terjadi konflik data atau sumber daya masih digunakan.",
     "payloadTooLarge": "Ukuran payload permintaan terlalu besar.",

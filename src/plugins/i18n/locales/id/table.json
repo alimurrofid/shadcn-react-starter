@@ -9,7 +9,7 @@
   "column": {
     "asc": "Urut Naik",
     "desc": "Urut Turun",
-    "clearSort": "Hapus Urutan",
+    "clearSort": "Reset Urutan",
     "hide": "Sembunyikan",
     "pinLeft": "Sematkan di Kiri",
     "pinRight": "Sematkan di Kanan",
@@ -36,7 +36,14 @@
     "valuePlaceholder": "Filter...",
     "minPlaceholder": "Min",
     "maxPlaceholder": "Maks",
+    "minAriaLabel": "Nilai minimum",
+    "maxAriaLabel": "Nilai maksimum",
+    "valueAriaLabel": "Nilai filter",
     "listPlaceholder": "Pisahkan dengan koma"
+  },
+  "bulkActions": {
+    "clearSelection": "Bersihkan pilihan",
+    "clearSelectionHint": "Bersihkan pilihan (Esc)"
   },
   "operators": {
     "contains": "Mengandung",

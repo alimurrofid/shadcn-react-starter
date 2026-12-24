@@ -8,10 +8,7 @@ export function createSignInSchema(t: TFunction<'auth'>) {
       .trim()
       .min(1, t('validation.usernameRequired'))
       .min(3, t('validation.usernameMin')),
-    password: z
-      .string()
-      .min(1, t('validation.passwordRequired'))
-      .min(6, t('validation.passwordMin')),
+    password: z.string().min(1, t('validation.passwordRequired')),
     remember: z.boolean(),
   })
 }

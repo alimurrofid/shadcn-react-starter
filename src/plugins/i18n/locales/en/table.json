@@ -9,7 +9,7 @@
   "column": {
     "asc": "Asc",
     "desc": "Desc",
-    "clearSort": "Clear Sorting",
+    "clearSort": "Reset Sort",
     "hide": "Hide",
     "pinLeft": "Pin Left",
     "pinRight": "Pin Right",
@@ -36,7 +36,14 @@
     "valuePlaceholder": "Filter...",
     "minPlaceholder": "Min",
     "maxPlaceholder": "Max",
+    "minAriaLabel": "Minimum value",
+    "maxAriaLabel": "Maximum value",
+    "valueAriaLabel": "Filter value",
     "listPlaceholder": "Comma-separated values"
+  },
+  "bulkActions": {
+    "clearSelection": "Clear selection",
+    "clearSelectionHint": "Clear selection (Esc)"
   },
   "operators": {
     "contains": "Contains",

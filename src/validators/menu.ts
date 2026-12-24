@@ -4,6 +4,7 @@ import type {
   MenuNode,
   UpdateMenuRequest,
 } from '@/types/api'
+import { isSafeInternalPath } from '@/lib/redirect'
 import {
   type Translate,
   normalizedCodeInputSchema,
@@ -12,6 +13,8 @@ import {
   optionalText,
   requiredText,
 } from './common'
+
+const MAX_INT32 = 2147483647
 
 export interface MenuFormValues {
   code: string
@@ -42,7 +45,7 @@ export function createMenuFormSchema(t: Translate) {
       .trim()
       .max(255, t('common:validation.maxLength', { field: urlLabel, max: 255 }))
       .refine(
-        (value) => value === '' || value.startsWith('/'),
+        (value) => value === '' || isSafeInternalPath(value),
         t('common:validation.urlInvalid')
       ),
     icon: optionalInputText(t, t('settings:menus.form.iconLabel'), 50),
@@ -73,6 +76,10 @@ export function createMenuFormSchema(t: Translate) {
       .refine(
         (value) => Number(value) >= 0,
         t('common:validation.minZero', { field: sortLabel })
+      )
+      .refine(
+        (value) => Number(value) <= MAX_INT32,
+        t('common:validation.maxNumber', { field: sortLabel })
       ),
     is_active: z.boolean(),
   })
@@ -91,7 +98,7 @@ function createMenuPayloadSchema(t: Translate) {
       .trim()
       .min(1, t('common:validation.minLength', { field: urlLabel, min: 1 }))
       .max(255, t('common:validation.maxLength', { field: urlLabel, max: 255 }))
-      .regex(/^\//, t('common:validation.urlInvalid'))
+      .refine(isSafeInternalPath, t('common:validation.urlInvalid'))
       .nullable()
       .transform((value) => value || null)
   )
@@ -131,6 +138,7 @@ function createMenuPayloadSchema(t: Translate) {
         .number()
         .int(t('common:validation.integerInvalid', { field: sortLabel }))
         .min(0, t('common:validation.minZero', { field: sortLabel }))
+        .max(MAX_INT32, t('common:validation.maxNumber', { field: sortLabel }))
     )
 
   return z.object({

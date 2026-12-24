@@ -80,4 +80,19 @@ describe('product validator', () => {
       is_active: true,
     })
   })
+
+  it('rejects stock values exceeding int32 max', () => {
+    const result = createProductSchema(i18n.t).safeParse({
+      code: 'SKU-1',
+      name: 'Item',
+      brand: 'Brand',
+      category: 'Cat',
+      unit: 'pcs',
+      description: '',
+      price: '100',
+      stock: '2147483648',
+      is_active: true,
+    })
+    expect(result.success).toBe(false)
+  })
 })

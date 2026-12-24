@@ -14,6 +14,8 @@
       "subtitle": "Insufficient Permissions",
       "description": "You do not have the required permissions to view or manage this resource.",
       "primaryAction": "Back to Home",
+      "openProfile": "Open Profile",
+      "openAllowed": "Go to Allowed Page",
       "secondaryAction": "Go Back"
     },
     "404": {
@@ -52,6 +54,7 @@
   "api": {
     "unauthenticated": "Your session is invalid or has expired.",
     "forbidden": "You do not have permission to perform this action.",
+    "csrfInvalid": "Your security token is invalid or has expired. Please refresh the page and try again.",
     "notFound": "The requested record could not be found.",
     "conflict": "Data conflict or resource is still in use.",
     "payloadTooLarge": "Request payload is too large.",

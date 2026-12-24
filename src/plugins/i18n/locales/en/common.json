@@ -54,6 +54,7 @@
     "userAccess": "User Access",
     "menus": "Menu Management",
     "home": "Home",
+    "breadcrumb": "Breadcrumb",
     "skipToContent": "Skip to Main Content",
     "openMenu": "Open menu",
     "collapseSidebar": "Collapse sidebar",
@@ -103,7 +104,13 @@
     "collapsible": "Collapsible",
     "stacked": "Stacked",
     "reset": "Reset Preferences",
-    "resetDesc": "Restore default theme and layout preferences"
+    "resetDesc": "Restore default theme and layout preferences",
+    "selectOption": "Select {{label}}",
+    "resetSection": "Reset {{title}}"
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
   },
   "dialogs": {
     "deleteTitle": "Delete Record",
@@ -152,6 +159,6 @@
     "minZero": "{{field}} must not be negative.",
     "maxNumber": "{{field}} exceeds the maximum allowed value.",
     "maxItems": "{{field}} may have at most {{max}} items.",
-    "urlInvalid": "URL must start with /."
+    "urlInvalid": "URL must be a safe internal path starting with /."
   }
 }
