@@ -101,32 +101,33 @@ VITE_USE_MOCK=true
 
 ## Development
 
-| Command                 | Description                                               |
-| ----------------------- | --------------------------------------------------------- |
-| `pnpm dev`              | Start development server                                  |
-| `pnpm build`            | Type-check (`tsc -b`) and build for production            |
-| `pnpm preview`          | Preview production build                                  |
-| `pnpm lint`             | Run ESLint                                                |
-| `pnpm lint:fix`         | Fix ESLint issues                                         |
-| `pnpm format`           | Format all project files with Prettier                    |
-| `pnpm format:check`     | Verify Prettier formatting                                |
-| `pnpm knip`             | Check for unused files, exports, and dependencies         |
-| `pnpm test`             | Run unit and headless Chromium browser tests once         |
-| `pnpm test:unit`        | Run unit tests (`happy-dom`)                              |
-| `pnpm test:browser:run` | Run headless Chromium browser tests                       |
-| `pnpm test:watch`       | Run tests in watch mode                                   |
-| `pnpm test:coverage`    | Run tests with V8 coverage                                |
-| `pnpm api:generate`     | Generate API types from `contract/openapi.json`           |
-| `pnpm api:check`        | Check generated API types against `contract/openapi.json` |
+| Command                 | Description                                                              |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `pnpm dev`              | Start development server                                                 |
+| `pnpm build`            | Type-check (`tsc -b`) and build for production                           |
+| `pnpm build:verify`     | Build production bundle and verify `dist/` has zero MSW references       |
+| `pnpm verify:prod`      | Verify `dist/` has zero MSW references                                   |
+| `pnpm verify:prod:env`  | Verify `dist/` has no `localhost` or mock API config (production builds) |
+| `pnpm preview`          | Preview production build                                                 |
+| `pnpm lint`             | Run ESLint                                                               |
+| `pnpm lint:fix`         | Fix ESLint issues                                                        |
+| `pnpm format`           | Format all project files with Prettier                                   |
+| `pnpm format:check`     | Verify Prettier formatting                                               |
+| `pnpm knip`             | Check for unused files, exports, and dependencies                        |
+| `pnpm test`             | Run unit and headless Chromium browser tests once                        |
+| `pnpm test:unit`        | Run unit tests (`happy-dom`)                                             |
+| `pnpm test:browser:run` | Run headless Chromium browser tests                                      |
+| `pnpm test:watch`       | Run tests in watch mode                                                  |
+| `pnpm test:coverage`    | Run tests with V8 coverage                                               |
+| `pnpm api:generate`     | Generate API types from `contract/openapi.json`                          |
+| `pnpm api:check`        | Check generated API types against `contract/openapi.json`                |
+| `pnpm check`            | Fast gate: lint, format check, knip, API check, and unit tests           |
+| `pnpm verify`           | Full gate (`pre-push`): lint, format check, knip, API check, test, build |
 
 Before submitting changes, run:
 
 ```bash
-pnpm lint
-pnpm format:check
-pnpm knip
-pnpm test
-pnpm build
+pnpm verify
 ```
 
 ## Project structure

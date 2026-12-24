@@ -10,6 +10,9 @@ Use `pnpm` exclusively.
 | ----------------------------------- | ------------------------------------------------------------------------ |
 | `pnpm dev`                          | Start Vite dev server                                                    |
 | `pnpm build`                        | Type-check (`tsc -b`) and build production bundle                        |
+| `pnpm build:verify`                 | Build production bundle and verify `dist/` has zero MSW references       |
+| `pnpm verify:prod`                  | Verify `dist/` has zero MSW references                                   |
+| `pnpm verify:prod:env`              | Verify `dist/` has no `localhost` or mock API config (production builds) |
 | `pnpm lint`                         | Run ESLint across the repository                                         |
 | `pnpm format` / `pnpm format:check` | Format or verify Prettier formatting (LF line endings)                   |
 | `pnpm knip`                         | Detect unused files, dependencies, and exports                           |
@@ -19,6 +22,8 @@ Use `pnpm` exclusively.
 | `pnpm test:unit`                    | Run unit suite only                                                      |
 | `pnpm test:browser:run`             | Run browser suite headless                                               |
 | `pnpm test:coverage`                | Run Vitest with V8 coverage                                              |
+| `pnpm check`                        | Fast gate: lint, format check, knip, API contract check, and unit tests  |
+| `pnpm verify`                       | Full gate (`pre-push`): `check` + all tests + `build:verify`             |
 
 Note: If you add, rename, move, or remove route files in `src/routes/**`, run `pnpm exec vite build` (or `pnpm build`) before running standalone `tsc -b` so `@tanstack/router-plugin` regenerates `src/routeTree.gen.ts`.
 

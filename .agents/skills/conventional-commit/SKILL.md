@@ -127,6 +127,6 @@ Examples:
 - Never commit `.env`, `node_modules`, `dist`, `coverage`, `.vitest-attachments`, or local logs.
 - Keep `contract/openapi.json` and `src/api/schema.d.ts` in the same commit when contract changes; verify with `pnpm api:check`.
 - Regenerate `src/routeTree.gen.ts` with `pnpm exec vite build` (or `pnpm build`) whenever files under `src/routes/**` change.
-- Run `pnpm lint`, `pnpm format:check`, `pnpm knip`, `pnpm test`, and `pnpm build` before proposing non-trivial commits.
+- Run `pnpm verify` before proposing non-trivial commits.
 - Preserve user changes. If unrelated modified files exist, exclude them from the commit plan.
 - Do not claim generated screenshots/assets are authored by the project owner unless true.
