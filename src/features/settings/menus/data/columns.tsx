@@ -167,6 +167,7 @@ export function createMenuColumns({
       id: 'is_active',
       accessorKey: 'is_active',
       meta: { filterType: 'boolean' },
+      enableGlobalFilter: true,
       header: ({ column }) => (
         <DataTableColumnHeader
           column={column}

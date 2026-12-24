@@ -78,7 +78,7 @@ export function createRoleColumns({
     {
       id: 'is_active',
       meta: { filterType: 'boolean' },
-      accessorFn: (row) => (row.is_active ? 'true' : 'false'),
+      accessorKey: 'is_active',
       header: ({ column }) => (
         <DataTableColumnHeader
           column={column}
