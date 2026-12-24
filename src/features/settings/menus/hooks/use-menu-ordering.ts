@@ -31,6 +31,66 @@ function buildFlatMenus(
   ])
 }
 
+function countSubtreeLength(
+  list: readonly FlatMenuItem[],
+  startIndex: number
+): number {
+  const baseLevel = list[startIndex]?.level
+  if (baseLevel === undefined) return 0
+  let count = 1
+  for (let index = startIndex + 1; index < list.length; index += 1) {
+    if ((list[index]?.level ?? -1) > baseLevel) {
+      count += 1
+    } else {
+      break
+    }
+  }
+  return count
+}
+
+/**
+ * Moves a sibling menu item together with its entire subtree (at any nesting depth).
+ */
+export function reorderFlatMenus(
+  rows: readonly FlatMenuItem[],
+  draggedItem: FlatMenuItem,
+  targetItem: FlatMenuItem
+): FlatMenuItem[] | null {
+  const sourceParent = draggedItem.parent_id ?? null
+  const targetParent = targetItem.parent_id ?? null
+
+  if (
+    sourceParent !== targetParent ||
+    draggedItem.m_menus_id === targetItem.m_menus_id
+  ) {
+    return null
+  }
+
+  const list = [...rows]
+  const fromIndex = list.findIndex(
+    (item) => item.m_menus_id === draggedItem.m_menus_id
+  )
+  const originalTargetIndex = list.findIndex(
+    (item) => item.m_menus_id === targetItem.m_menus_id
+  )
+  if (fromIndex === -1 || originalTargetIndex === -1) return null
+
+  const movedLength = countSubtreeLength(list, fromIndex)
+  const movedBlock = list.splice(fromIndex, movedLength)
+
+  let toIndex = list.findIndex(
+    (item) => item.m_menus_id === targetItem.m_menus_id
+  )
+  if (toIndex === -1) return null
+
+  if (fromIndex < originalTargetIndex) {
+    toIndex += countSubtreeLength(list, toIndex)
+  }
+
+  list.splice(toIndex, 0, ...movedBlock)
+  return list
+}
+
 export function isOrderingDisabled(
   table: DataTableInstance<FlatMenuItem>
 ): boolean {
@@ -103,68 +163,10 @@ export function useMenuOrdering(
     (targetItem: FlatMenuItem) => {
       if (!draggedItem) return
 
-      const sourceParent = draggedItem.parent_id ?? null
-      const targetParent = targetItem.parent_id ?? null
-
-      if (
-        sourceParent !== targetParent ||
-        draggedItem.m_menus_id === targetItem.m_menus_id
-      ) {
+      const list = reorderFlatMenus(localRows, draggedItem, targetItem)
+      if (!list) {
         handleDragEnd()
         return
-      }
-
-      const list = [...localRows]
-      if (draggedItem.level === 0) {
-        const fromIndex = list.findIndex(
-          (item) => item.m_menus_id === draggedItem.m_menus_id
-        )
-        if (fromIndex === -1) {
-          handleDragEnd()
-          return
-        }
-
-        let childCount = 0
-        for (let index = fromIndex + 1; index < list.length; index += 1) {
-          if (list[index]?.parent_id === draggedItem.m_menus_id) {
-            childCount += 1
-          } else {
-            break
-          }
-        }
-
-        const movedBlock = list.splice(fromIndex, 1 + childCount)
-        let toIndex = list.findIndex(
-          (item) => item.m_menus_id === targetItem.m_menus_id
-        )
-        if (toIndex === -1) {
-          toIndex = list.length
-        } else if (fromIndex < toIndex) {
-          let targetChildCount = 0
-          for (let index = toIndex + 1; index < list.length; index += 1) {
-            if (list[index]?.parent_id === targetItem.m_menus_id) {
-              targetChildCount += 1
-            } else {
-              break
-            }
-          }
-          toIndex += 1 + targetChildCount
-        }
-
-        list.splice(toIndex, 0, ...movedBlock)
-      } else {
-        const fromIndex = list.findIndex(
-          (item) => item.m_menus_id === draggedItem.m_menus_id
-        )
-        const toIndex = list.findIndex(
-          (item) => item.m_menus_id === targetItem.m_menus_id
-        )
-        if (fromIndex === -1 || toIndex === -1) {
-          handleDragEnd()
-          return
-        }
-        const [moved] = list.splice(fromIndex, 1)
-        if (moved) list.splice(toIndex, 0, moved)
       }
 
       const hasChanges =

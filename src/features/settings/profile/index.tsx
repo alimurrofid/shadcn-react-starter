@@ -70,7 +70,10 @@ export function SettingsProfile() {
     void profileForm.handleSubmit(
       async (values) => {
         try {
-          await mutations.updateProfile.mutateAsync(toProfilePayload(values, t))
+          const updated = await mutations.updateProfile.mutateAsync(
+            toProfilePayload(values, t)
+          )
+          profileForm.reset(toProfileFormValues(updated))
         } catch (err) {
           const mapped = applyFormApiError(err, profileForm)
           if (mapped) {

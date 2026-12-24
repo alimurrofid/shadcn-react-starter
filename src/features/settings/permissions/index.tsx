@@ -92,10 +92,15 @@ export function PermissionsPage() {
   const permissions = data?.data ?? []
   const total = data?.meta.total ?? 0
   const hasData = Boolean(data)
-  const isLastPageRow = permissions.length === 1 && state.page > 1
 
-  const clampPageAfterDelete = () => {
-    if (isLastPageRow) setPage(state.page - 1)
+  const clampPageAfterDelete = (deletedCount: number) => {
+    if (
+      permissions.length > 0 &&
+      deletedCount >= permissions.length &&
+      state.page > 1
+    ) {
+      setPage(state.page - 1)
+    }
   }
 
   const deleteState = useDeleteResource<Permission, number>({

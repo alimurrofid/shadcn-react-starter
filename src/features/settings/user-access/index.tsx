@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { UserCog } from 'lucide-react'
+import { AlertTriangle, RefreshCw, UserCog } from 'lucide-react'
 import type { UserAccess } from '@/types/api'
 import { queryKeys } from '@/api/query-keys'
 import { listUserAccess } from '@/api/services/access'
@@ -13,6 +13,8 @@ import {
   createServerPagination,
   useServerDataTable,
 } from '@/hooks/use-server-data-table'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
 import {
   Empty,
   EmptyDescription,
@@ -42,6 +44,12 @@ export function UserAccessPage() {
   const canUpdate = useAuthStore((state) =>
     state.hasPermission('settings.user-access.update')
   )
+  const canViewRoles = useAuthStore((state) =>
+    state.hasPermission('settings.roles.view')
+  )
+  const canViewPermissions = useAuthStore((state) =>
+    state.hasPermission('settings.permissions.view')
+  )
 
   const {
     state,
@@ -67,16 +75,26 @@ export function UserAccessPage() {
     placeholderData: keepPreviousData,
   })
 
-  const { data: rolesData } = useQuery({
+  const {
+    data: rolesData,
+    isError: isRolesError,
+    isFetching: isRolesFetching,
+    refetch: refetchRoles,
+  } = useQuery({
     queryKey: queryKeys.roles.options,
     queryFn: ({ signal }) => listAllRoles(5, signal),
-    enabled: canView,
+    enabled: canView && canViewRoles,
   })
 
-  const { data: permissionsData } = useQuery({
+  const {
+    data: permissionsData,
+    isError: isPermissionsError,
+    isFetching: isPermissionsFetching,
+    refetch: refetchPermissions,
+  } = useQuery({
     queryKey: queryKeys.permissions.options,
     queryFn: ({ signal }) => listAllPermissions(5, signal),
-    enabled: canView,
+    enabled: canView && canViewPermissions,
   })
 
   const [roleDialogOpen, setRoleDialogOpen] = useState(false)
@@ -143,6 +161,66 @@ export function UserAccessPage() {
         </>
       }
     >
+      {(!canViewRoles || isRolesError) && (
+        <Alert
+          variant={isRolesError ? 'destructive' : 'default'}
+          className='mb-4'
+        >
+          <AlertTriangle className='size-4' />
+          <AlertDescription className='flex flex-wrap items-center justify-between gap-3'>
+            <span>
+              {!canViewRoles
+                ? t('userAccess.rolesNoPermission')
+                : t('userAccess.rolesLoadError')}
+            </span>
+            {canViewRoles && isRolesError && (
+              <Button
+                type='button'
+                variant='outline'
+                size='sm'
+                disabled={isRolesFetching}
+                onClick={() => void refetchRoles()}
+              >
+                <RefreshCw
+                  className={`mr-2 size-3.5 ${isRolesFetching ? 'animate-spin' : ''}`}
+                />
+                {t('common:actions.retry')}
+              </Button>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {(!canViewPermissions || isPermissionsError) && (
+        <Alert
+          variant={isPermissionsError ? 'destructive' : 'default'}
+          className='mb-4'
+        >
+          <AlertTriangle className='size-4' />
+          <AlertDescription className='flex flex-wrap items-center justify-between gap-3'>
+            <span>
+              {!canViewPermissions
+                ? t('userAccess.permissionsNoPermission')
+                : t('userAccess.permissionsLoadError')}
+            </span>
+            {canViewPermissions && isPermissionsError && (
+              <Button
+                type='button'
+                variant='outline'
+                size='sm'
+                disabled={isPermissionsFetching}
+                onClick={() => void refetchPermissions()}
+              >
+                <RefreshCw
+                  className={`mr-2 size-3.5 ${isPermissionsFetching ? 'animate-spin' : ''}`}
+                />
+                {t('common:actions.retry')}
+              </Button>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
       <DataTable
         columns={columns}
         data={users}

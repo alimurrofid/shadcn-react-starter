@@ -14,7 +14,7 @@ import {
   reorderMenus,
   updateMenu,
 } from '@/api/services/menus'
-import { useAuthStore } from '@/stores/auth-store'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 import { handleServerError } from '@/lib/handle-server-error'
 import { useResourceMutations } from '@/hooks/use-resource-mutations'
 
@@ -34,9 +34,7 @@ export function useMenuMutations() {
       deleted: t('menus.toast.deleted'),
       bulkDeleted: (count) => t('menus.toast.bulkDeleted', { count }),
     },
-    afterInvalidate: async () => {
-      await refreshMe().catch(() => {})
-    },
+    afterInvalidate: () => refreshAuthContextSafely(refreshMe, 'menus'),
   })
 }
 
@@ -58,7 +56,7 @@ export function useReorderMenus() {
     onSuccess: async () => {
       toast.success(t('menus.toast.reordered'))
       await queryClient.invalidateQueries({ queryKey: queryKeys.menus.all })
-      await refreshMe().catch(() => {})
+      await refreshAuthContextSafely(refreshMe, 'menus-reorder')
     },
     onError: (error) => {
       handleServerError(error)

@@ -91,15 +91,17 @@ export function createMenuColumns({
       ),
       cell: ({ row }) => {
         const Icon = getNavigationIcon(row.original.icon)
-        const isChild = row.original.level > 0
+        const level = row.original.level
+        const isChild = level > 0
         return (
           <div
             className={cn(
               'flex items-center gap-2 text-sm',
               isChild
-                ? 'ml-6 border-l-2 border-muted pl-3 text-muted-foreground'
+                ? 'border-l-2 border-muted pl-3 text-muted-foreground'
                 : 'font-medium text-foreground'
             )}
+            style={isChild ? { marginLeft: `${level * 1.5}rem` } : undefined}
           >
             <Icon className='size-4 shrink-0 text-muted-foreground' />
             <span>{row.original.name || '-'}</span>

@@ -7,10 +7,12 @@ import {
   deleteRole,
   updateRole,
 } from '@/api/services/roles'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 import { useResourceMutations } from '@/hooks/use-resource-mutations'
 
 export function useRoleMutations() {
   const { t } = useTranslation('settings')
+  const refreshMe = useAuthStore((state) => state.refreshMe)
 
   return useResourceMutations<Role, CreateRoleRequest, UpdateRoleRequest>({
     create: createRole,
@@ -21,6 +23,8 @@ export function useRoleMutations() {
       queryKeys.roles.all,
       queryKeys.rolePermissions.all,
       queryKeys.userAccess.all,
+      queryKeys.users.all,
+      queryKeys.menus.all,
       queryKeys.dashboard.summary,
     ],
     messages: {
@@ -29,5 +33,6 @@ export function useRoleMutations() {
       deleted: t('roles.toast.deleted'),
       bulkDeleted: (count) => t('roles.toast.bulkDeleted', { count }),
     },
+    afterInvalidate: () => refreshAuthContextSafely(refreshMe, 'roles'),
   })
 }

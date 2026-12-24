@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import {
+  AlertTriangle,
   Loader2,
   Menu as MenuIcon,
   Plus,
+  RefreshCw,
   Save,
   Trash2,
   Undo2,
@@ -20,6 +22,7 @@ import {
   useBulkDeleteResource,
   useDeleteResource,
 } from '@/hooks/use-delete-resource'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
   Empty,
@@ -58,6 +61,9 @@ export function MenusPage() {
   const canDelete = useAuthStore((state) =>
     state.hasPermission('settings.menus.delete')
   )
+  const canViewPermissions = useAuthStore((state) =>
+    state.hasPermission('settings.permissions.view')
+  )
 
   const { data, error, isError, isFetching, isPending, refetch } = useQuery({
     queryKey: queryKeys.menus.tree,
@@ -65,10 +71,15 @@ export function MenusPage() {
     enabled: canView,
   })
 
-  const { data: permissionsData } = useQuery({
+  const {
+    data: permissionsData,
+    isError: isPermissionsError,
+    isFetching: isPermissionsFetching,
+    refetch: refetchPermissions,
+  } = useQuery({
     queryKey: queryKeys.permissions.options,
     queryFn: ({ signal }) => listAllPermissions(5, signal),
-    enabled: canView,
+    enabled: canView && canViewPermissions,
   })
 
   const menus = data ?? []
@@ -235,6 +246,34 @@ export function MenusPage() {
         </>
       }
     >
+      {!canViewPermissions ? (
+        <Alert className='mb-4'>
+          <AlertTriangle className='size-4' />
+          <AlertDescription>
+            {t('settings:menus.permissionsNoPermission')}
+          </AlertDescription>
+        </Alert>
+      ) : isPermissionsError ? (
+        <Alert variant='destructive' className='mb-4'>
+          <AlertTriangle className='size-4' />
+          <AlertDescription className='flex flex-wrap items-center justify-between gap-3'>
+            <span>{t('settings:menus.permissionsLoadError')}</span>
+            <Button
+              type='button'
+              variant='outline'
+              size='sm'
+              disabled={isPermissionsFetching}
+              onClick={() => void refetchPermissions()}
+            >
+              <RefreshCw
+                className={`mr-2 size-3.5 ${isPermissionsFetching ? 'animate-spin' : ''}`}
+              />
+              {t('common:actions.retry')}
+            </Button>
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
       <DataTable
         columns={columns}
         data={ordering.rows}

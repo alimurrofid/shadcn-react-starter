@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 import type { SetUserAccessRequest } from '@/types/api'
 import { queryKeys } from '@/api/query-keys'
 import { setUserAccess } from '@/api/services/access'
-import { useAuthStore } from '@/stores/auth-store'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 
 interface SetUserAccessVariables {
   userId: number
@@ -24,9 +24,12 @@ export function useSetUserAccessMutation() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.userAccess.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.roles.all }),
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.users.detail(variables.userId),
+        }),
       ])
       if (variables.userId === currentUserId) {
-        await refreshMe().catch(() => {})
+        await refreshAuthContextSafely(refreshMe, 'user-access')
       }
     },
   })

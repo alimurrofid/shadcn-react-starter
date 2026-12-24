@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Save } from 'lucide-react'
-import { toast } from 'sonner'
 import type {
   CreateUserRequest,
   UpdateUserRequest,
@@ -89,7 +88,6 @@ export function UserForm({
             const created = await mutations.create.mutateAsync(
               toCreateUserPayload(values, t)
             )
-            toast.success(t('settings:users.toast.created'))
             await onSaved(created.m_users_id)
           } else {
             if (!user) {
@@ -103,7 +101,6 @@ export function UserForm({
               id: user.m_users_id,
               payload: toUpdateUserPayload(values, t),
             })
-            toast.success(t('settings:users.toast.updated'))
             await onSaved(updated.m_users_id)
           }
         } catch (err) {
@@ -302,7 +299,7 @@ export function UserForm({
             {t('common:actions.cancel')}
           </Button>
           <Button type='submit' disabled={isSubmitting || isMutating}>
-            {isSubmitting ? (
+            {isSubmitting || isMutating ? (
               <Spinner className='mr-2' />
             ) : (
               <Save className='mr-2 size-4' />

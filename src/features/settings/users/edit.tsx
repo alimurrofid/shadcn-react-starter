@@ -4,7 +4,7 @@ import { useParams, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { queryKeys } from '@/api/query-keys'
 import { getUser } from '@/api/services/users'
-import { useAuthStore } from '@/stores/auth-store'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 import { getErrorMessage } from '@/lib/error-message'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { Main } from '@/components/layout/main'
@@ -55,7 +55,7 @@ function UserEditPage({ rawId }: { rawId: string }) {
 
   const handleSaved = async (savedUserId: number) => {
     if (savedUserId === currentUserId) {
-      await refreshMe().catch(() => {})
+      await refreshAuthContextSafely(refreshMe, 'users-edit')
     }
     goBack()
   }

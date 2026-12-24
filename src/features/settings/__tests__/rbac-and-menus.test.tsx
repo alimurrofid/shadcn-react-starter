@@ -122,6 +122,8 @@ describe('RBAC and Menu Management pages', () => {
         'settings.role-permissions.update',
         'settings.user-access.view',
         'settings.user-access.update',
+        'settings.roles.view',
+        'settings.permissions.view',
         'settings.menus.view',
         'settings.menus.create',
         'settings.menus.update',
@@ -451,5 +453,129 @@ describe('RBAC and Menu Management pages', () => {
         is_active: true,
       })
     )
+  })
+
+  it('gates option queries by permission and surfaces inline warnings on missing permission or error', async () => {
+    useAuthStore.setState({
+      permissions: ['settings.user-access.view', 'settings.user-access.update'],
+    })
+    vi.mocked(accessService.listUserAccess).mockResolvedValue({
+      data: [],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 0 },
+    })
+
+    const unpermitted = await renderWithProviders(<UserAccessPage />)
+    await expect
+      .element(
+        page.getByText(/You do not have permission to view role options/i)
+      )
+      .toBeInTheDocument()
+    await expect
+      .element(
+        page.getByText(/You do not have permission to view permission options/i)
+      )
+      .toBeInTheDocument()
+    expect(rolesService.listAllRoles).not.toHaveBeenCalled()
+    expect(permissionsService.listAllPermissions).not.toHaveBeenCalled()
+    await unpermitted.unmount()
+
+    useAuthStore.setState({
+      permissions: ['settings.menus.view', 'settings.permissions.view'],
+    })
+    vi.mocked(menusService.getMenuTree).mockResolvedValue([])
+    vi.mocked(permissionsService.listAllPermissions).mockRejectedValueOnce(
+      new Error('Server failed')
+    )
+
+    await renderWithProviders(<MenusPage />)
+    await expect
+      .element(page.getByText(/Failed to load permission options/i))
+      .toBeInTheDocument()
+    await expect
+      .element(page.getByRole('button', { name: 'Retry' }))
+      .toBeInTheDocument()
+  })
+
+  it('keeps inactive assigned roles tagged and shows selfSuperAdminNote only for super-admin self', async () => {
+    vi.mocked(accessService.listUserAccess).mockResolvedValue({
+      data: [
+        {
+          m_users_id: 1,
+          name: 'Main Admin',
+          username: 'admin',
+          email: 'admin@example.com',
+          is_active: true,
+          roles: [{ m_roles_id: 9, code: 'legacy', name: 'Legacy Role' }],
+          direct_permission_ids: [],
+          effective_permissions: [],
+        },
+      ],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+    vi.mocked(rolesService.listAllRoles).mockResolvedValue([
+      {
+        m_roles_id: 9,
+        code: 'legacy',
+        name: 'Legacy Role',
+        description: null,
+        is_active: false,
+        is_super_admin: false,
+        permissions_count: 0,
+        users_count: 1,
+        created_at: '2026-01-01T00:00:00.000Z',
+        updated_at: null,
+      },
+    ])
+    vi.mocked(permissionsService.listAllPermissions).mockResolvedValue([])
+
+    const view = await renderWithProviders(<UserAccessPage />)
+    await expect.element(page.getByText('Main Admin')).toBeInTheDocument()
+    await userEvent.click(page.getByRole('button', { name: 'Manage Roles' }))
+
+    await expect
+      .element(page.getByText('Legacy Role (Inactive)'))
+      .toBeInTheDocument()
+    await expect
+      .element(page.getByText(/You cannot remove your own Super Admin role/i))
+      .not.toBeInTheDocument()
+    await view.unmount()
+
+    vi.mocked(accessService.listUserAccess).mockResolvedValue({
+      data: [
+        {
+          m_users_id: 1,
+          name: 'Main Admin',
+          username: 'admin',
+          email: 'admin@example.com',
+          is_active: true,
+          roles: [{ m_roles_id: 1, code: 'super-admin', name: 'Super Admin' }],
+          direct_permission_ids: [],
+          effective_permissions: [],
+        },
+      ],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+    vi.mocked(rolesService.listAllRoles).mockResolvedValue([
+      {
+        m_roles_id: 1,
+        code: 'super-admin',
+        name: 'Super Admin',
+        description: null,
+        is_active: true,
+        is_super_admin: true,
+        permissions_count: 10,
+        users_count: 1,
+        created_at: '2026-01-01T00:00:00.000Z',
+        updated_at: null,
+      },
+    ])
+
+    await renderWithProviders(<UserAccessPage />)
+    await expect.element(page.getByText('Main Admin')).toBeInTheDocument()
+    await userEvent.click(page.getByRole('button', { name: 'Manage Roles' }))
+
+    await expect
+      .element(page.getByText(/You cannot remove your own Super Admin role/i))
+      .toBeInTheDocument()
   })
 })

@@ -116,6 +116,7 @@ export function RolePermissionsDialog({
       formId='role-permissions-form'
       submitLabel={t('rolePermissions.saveAction')}
       submitting={isSubmitting || setRolePermissionsMutation.isPending}
+      readOnly={isSuperAdmin}
       size='lg'
       scrollBody={false}
     >

@@ -114,6 +114,8 @@ export function createUserColumns({
     {
       id: 'last_login_at',
       accessorKey: 'last_login_at',
+      // Backend requires date filter operators for timestamp columns.
+      enableColumnFilter: false,
       header: ({ column }) => (
         <DataTableColumnHeader
           column={column}

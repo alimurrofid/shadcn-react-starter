@@ -11,10 +11,12 @@ import {
   deletePermission,
   updatePermission,
 } from '@/api/services/permissions'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 import { useResourceMutations } from '@/hooks/use-resource-mutations'
 
 export function usePermissionMutations() {
   const { t } = useTranslation('settings')
+  const refreshMe = useAuthStore((state) => state.refreshMe)
 
   return useResourceMutations<
     Permission,
@@ -29,6 +31,9 @@ export function usePermissionMutations() {
       queryKeys.permissions.all,
       queryKeys.roles.all,
       queryKeys.rolePermissions.all,
+      queryKeys.userAccess.all,
+      queryKeys.users.all,
+      queryKeys.menus.all,
       queryKeys.dashboard.summary,
     ],
     messages: {
@@ -37,5 +42,6 @@ export function usePermissionMutations() {
       deleted: t('permissions.toast.deleted'),
       bulkDeleted: (count) => t('permissions.toast.bulkDeleted', { count }),
     },
+    afterInvalidate: () => refreshAuthContextSafely(refreshMe, 'permissions'),
   })
 }

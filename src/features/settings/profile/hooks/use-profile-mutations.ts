@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import type { ChangePasswordRequest, UpdateProfileRequest } from '@/types/api'
 import { changePassword, updateProfile } from '@/api/services/auth'
-import { useAuthStore } from '@/stores/auth-store'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 
 export function useProfileMutations() {
   const { t } = useTranslation('settings')
@@ -12,7 +12,7 @@ export function useProfileMutations() {
   const updateProfileMutation = useMutation({
     mutationFn: (payload: UpdateProfileRequest) => updateProfile(payload),
     onSuccess: async () => {
-      await refreshMe().catch(() => {})
+      await refreshAuthContextSafely(refreshMe, 'profile')
       toast.success(t('profile.updateSuccess'))
     },
   })

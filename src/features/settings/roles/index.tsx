@@ -90,10 +90,11 @@ export function RolesPage() {
   const roles = data?.data ?? []
   const total = data?.meta.total ?? 0
   const hasData = Boolean(data)
-  const isLastPageRow = roles.length === 1 && state.page > 1
 
-  const clampPageAfterDelete = () => {
-    if (isLastPageRow) setPage(state.page - 1)
+  const clampPageAfterDelete = (deletedCount: number) => {
+    if (roles.length > 0 && deletedCount >= roles.length && state.page > 1) {
+      setPage(state.page - 1)
+    }
   }
 
   const deleteState = useDeleteResource<Role, number>({

@@ -2,7 +2,6 @@ import { type FormEvent, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
 import type { CreateRoleRequest, Role, UpdateRoleRequest } from '@/types/api'
 import type { FormDialogMode } from '@/types/ui'
 import {
@@ -91,7 +90,6 @@ export function RoleFormDialog({
         try {
           if (mode === 'create') {
             await mutations.create.mutateAsync(toCreateRolePayload(values, t))
-            toast.success(t('roles.toast.created'))
           } else {
             if (!role) {
               form.setError('root', {
@@ -104,7 +102,6 @@ export function RoleFormDialog({
               id: role.m_roles_id,
               payload: toUpdateRolePayload(values, t),
             })
-            toast.success(t('roles.toast.updated'))
           }
           onOpenChange(false)
         } catch (err) {

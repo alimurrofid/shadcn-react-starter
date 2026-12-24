@@ -1,13 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
-import { ShieldCheck } from 'lucide-react'
+import { AlertTriangle, RefreshCw, ShieldCheck } from 'lucide-react'
 import type { RolePermissionSummary } from '@/types/api'
 import { queryKeys } from '@/api/query-keys'
 import { listRolePermissions } from '@/api/services/access'
 import { listAllPermissions } from '@/api/services/permissions'
 import { useAuthStore } from '@/stores/auth-store'
 import { getErrorMessage } from '@/lib/error-message'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
 import {
   Empty,
   EmptyDescription,
@@ -29,6 +31,9 @@ export function RolePermissionsPage() {
   const canUpdate = useAuthStore((state) =>
     state.hasPermission('settings.role-permissions.update')
   )
+  const canViewPermissions = useAuthStore((state) =>
+    state.hasPermission('settings.permissions.view')
+  )
 
   const { data, error, isError, isFetching, isPending, refetch } = useQuery({
     queryKey: queryKeys.rolePermissions.all,
@@ -36,10 +41,15 @@ export function RolePermissionsPage() {
     enabled: canView,
   })
 
-  const { data: permissionsData } = useQuery({
+  const {
+    data: permissionsData,
+    isError: isPermissionsError,
+    isFetching: isPermissionsFetching,
+    refetch: refetchPermissions,
+  } = useQuery({
     queryKey: queryKeys.permissions.options,
     queryFn: ({ signal }) => listAllPermissions(5, signal),
-    enabled: canView,
+    enabled: canView && canViewPermissions,
   })
 
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -98,6 +108,34 @@ export function RolePermissionsPage() {
         </>
       }
     >
+      {!canViewPermissions ? (
+        <Alert className='mb-4'>
+          <AlertTriangle className='size-4' />
+          <AlertDescription>
+            {t('rolePermissions.permissionsNoPermission')}
+          </AlertDescription>
+        </Alert>
+      ) : isPermissionsError ? (
+        <Alert variant='destructive' className='mb-4'>
+          <AlertTriangle className='size-4' />
+          <AlertDescription className='flex flex-wrap items-center justify-between gap-3'>
+            <span>{t('rolePermissions.permissionsLoadError')}</span>
+            <Button
+              type='button'
+              variant='outline'
+              size='sm'
+              disabled={isPermissionsFetching}
+              onClick={() => void refetchPermissions()}
+            >
+              <RefreshCw
+                className={`mr-2 size-3.5 ${isPermissionsFetching ? 'animate-spin' : ''}`}
+              />
+              {t('common:actions.retry')}
+            </Button>
+          </AlertDescription>
+        </Alert>
+      ) : null}
+
       <DataTable
         columns={columns}
         data={roles}

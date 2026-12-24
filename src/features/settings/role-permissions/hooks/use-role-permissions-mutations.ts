@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { queryKeys } from '@/api/query-keys'
 import { setRolePermissions } from '@/api/services/access'
-import { useAuthStore } from '@/stores/auth-store'
+import { refreshAuthContextSafely, useAuthStore } from '@/stores/auth-store'
 
 interface SetRolePermissionsVariables {
   roleId: number
@@ -26,8 +26,9 @@ export function useSetRolePermissionsMutation() {
         }),
         queryClient.invalidateQueries({ queryKey: queryKeys.roles.all }),
         queryClient.invalidateQueries({ queryKey: queryKeys.userAccess.all }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.users.all }),
       ])
-      await refreshMe().catch(() => {})
+      await refreshAuthContextSafely(refreshMe, 'role-permissions')
     },
   })
 }

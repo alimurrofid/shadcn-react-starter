@@ -35,10 +35,42 @@ export function UserRoleDialog({
   const isSelf =
     currentUserId !== undefined && userAccess?.m_users_id === currentUserId
 
-  const availableRoles = useMemo(
-    () => roles.filter((role) => role.is_active),
-    [roles]
-  )
+  const availableRoles = useMemo(() => {
+    const assignedIds = new Set(
+      (userAccess?.roles ?? []).map((role) => role.m_roles_id)
+    )
+    const fromOptions = roles
+      .filter((role) => role.is_active || assignedIds.has(role.m_roles_id))
+      .map((role) => ({
+        m_roles_id: role.m_roles_id,
+        code: role.code,
+        name: role.name,
+        is_active: role.is_active,
+        is_super_admin: role.is_super_admin,
+      }))
+    const optionIds = new Set(fromOptions.map((role) => role.m_roles_id))
+    const missingAssigned = (userAccess?.roles ?? [])
+      .filter((role) => !optionIds.has(role.m_roles_id))
+      .map((role) => ({
+        m_roles_id: role.m_roles_id,
+        code: role.code,
+        name: role.name,
+        is_active: true,
+        is_super_admin: role.code === 'super-admin',
+      }))
+    return [...fromOptions, ...missingAssigned]
+  }, [roles, userAccess?.roles])
+
+  const showSelfSuperAdminNote = useMemo(() => {
+    if (!isSelf) return false
+    const roleMap = new Map(roles.map((role) => [role.m_roles_id, role]))
+    return (userAccess?.roles ?? []).some((assigned) => {
+      const fullRole = roleMap.get(assigned.m_roles_id)
+      return (
+        Boolean(fullRole?.is_super_admin) || assigned.code === 'super-admin'
+      )
+    })
+  }, [isSelf, roles, userAccess?.roles])
 
   const form = useForm<UserAccessFormValues>({
     resolver: zodResolver(createUserAccessSchema(t)),
@@ -130,7 +162,7 @@ export function UserRoleDialog({
           </div>
         )}
 
-        {isSelf && (
+        {showSelfSuperAdminNote && (
           <p className='shrink-0 text-sm text-muted-foreground'>
             {t('userAccess.selfSuperAdminNote')}
           </p>
@@ -165,7 +197,9 @@ export function UserRoleDialog({
                         />
                         <div className='grid'>
                           <span className='font-medium text-foreground'>
-                            {role.name}
+                            {role.is_active
+                              ? role.name
+                              : `${role.name} (${t('userAccess.inactiveTag')})`}
                           </span>
                           <span className='font-mono text-xs text-muted-foreground'>
                             {role.code}
