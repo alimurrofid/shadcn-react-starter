@@ -1,9 +1,38 @@
 {
   "name": "shadcn-react-starter",
-  "private": true,
-  "version": "2.2.1",
   "type": "module",
+  "version": "2.2.1",
+  "private": true,
   "packageManager": "pnpm@12.23.0",
+  "description": "React 19 admin starter built with shadcn/ui, Vite, TypeScript, and a contract-first API client.",
+  "author": {
+    "name": "alimurrofid",
+    "email": "alimurrofid77@gmail.com",
+    "url": "https://github.com/alimurrofid"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/alimurrofid/shadcn-react-starter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alimurrofid/shadcn-react-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alimurrofid/shadcn-react-starter/issues"
+  },
+  "keywords": [
+    "react",
+    "tanstack-router",
+    "vite",
+    "typescript",
+    "tailwindcss",
+    "shadcn/ui",
+    "tanstack/react-query",
+    "tanstack/react-table",
+    "zod",
+    "eslint",
+    "zustand",
+    "pnpm"
+  ],
   "engines": {
     "node": ">=26",
     "pnpm": ">=12"
