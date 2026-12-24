@@ -8655,6 +8655,24 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
+            /** @description Duplicate resource or conflicting state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Resource already exists or conflicts with current state.",
+                     *       "code": "CONFLICT",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
             /** @description Request payload exceeds the allowed limit. */
             413: {
                 headers: {

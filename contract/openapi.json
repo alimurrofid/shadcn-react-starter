@@ -724,7 +724,14 @@
         ],
         "security": [
           {
+            "access_token": [],
+            "csrf": []
+          },
+          {
             "refresh_token": [],
+            "csrf": []
+          },
+          {
             "csrf": []
           }
         ]
@@ -7864,6 +7871,23 @@
               }
             }
           },
+          "409": {
+            "description": "Duplicate resource or conflicting state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "Resource already exists or conflicts with current state.",
+                  "code": "CONFLICT",
+                  "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                  "timestamp": "2026-01-01T00:00:00.000Z"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request payload exceeds the allowed limit.",
             "content": {
@@ -10776,7 +10800,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 255,
-                "pattern": "^\\/"
+                "pattern": "^\\/(?:[^/\\\\].*)?$"
               },
               {
                 "type": "null"
@@ -10849,7 +10873,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 255,
-                "pattern": "^\\/"
+                "pattern": "^\\/(?:[^/\\\\].*)?$"
               },
               {
                 "type": "null"
