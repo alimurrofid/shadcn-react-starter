@@ -6,7 +6,7 @@ const DIST_DIR = path.resolve(process.cwd(), 'dist')
 const FORBIDDEN_PATTERNS = [
   /\bsetupWorker\b/i,
   /mockServiceWorker/i,
-  /msw\/browser/i,
+  /msw\/(?:browser|core|http)/i,
   /['"`]msw['"`]/i,
 ]
 // Match whole filenames (not hashes that happen to contain "msw", e.g. chunk-Bmsw9f7f.js).

@@ -12,13 +12,13 @@ import { registerApiClientHandlers } from '@/api/client'
 import { isApiError } from '@/api/errors'
 import { i18n } from '@/plugins/i18n/setup'
 import {
+  getSessionEpoch,
   registerSessionClearedHandler,
   useAuthStore,
 } from '@/stores/auth-store'
 import { hydrateThemeDocument } from '@/stores/theme-store'
 import { reportError } from '@/lib/error-reporting'
 import { sanitizeRedirect } from '@/lib/redirect'
-import { envError } from '@/utils/env'
 import { LOGIN_PATH } from '@/constants/app'
 import { USE_MOCK } from '@/constants/app-config'
 // Generated Routes
@@ -51,21 +51,8 @@ const queryClient = new QueryClient({
     onError: (error) => {
       if (!isApiError(error)) return
 
-      if (error.status === 401) {
-        const state = useAuthStore.getState()
-        const wasAuthenticated = state.isAuthenticated
-        state.reset()
-        if (wasAuthenticated) {
-          toast.error(i18n.t('auth:signIn.sessionExpired'))
-        }
-        if (!router.state.location.pathname.startsWith(LOGIN_PATH)) {
-          const redirect = sanitizeRedirect(router.history.location.href)
-          void router.navigate({
-            to: LOGIN_PATH,
-            search: { redirect },
-            replace: true,
-          })
-        }
+      if (error.status === 401 && useAuthStore.getState().isAuthenticated) {
+        handleSessionExpired()
       }
 
       if (error.status === 500) {
@@ -93,31 +80,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+function handleSessionExpired(): void {
+  const state = useAuthStore.getState()
+  const wasAuthenticated = state.isAuthenticated
+  state.reset()
+  if (wasAuthenticated) {
+    toast.error(i18n.t('auth:signIn.sessionExpired'))
+  }
+  if (!router.state.location.pathname.startsWith(LOGIN_PATH)) {
+    const redirect = sanitizeRedirect(router.history.location.href)
+    void router.navigate({
+      to: LOGIN_PATH,
+      search: { redirect },
+      replace: true,
+    })
+  }
+}
+
 registerSessionClearedHandler(() => {
   queryClient.clear()
 })
 
 registerApiClientHandlers({
   getLocale: () => i18n.language,
+  getSessionEpoch,
   onAuthContext: (context) => {
     useAuthStore.getState().setAuthContext(context)
   },
-  onSessionExpired: () => {
-    const state = useAuthStore.getState()
-    const wasAuthenticated = state.isAuthenticated
-    state.reset()
-    if (wasAuthenticated) {
-      toast.error(i18n.t('auth:signIn.sessionExpired'))
-    }
-    if (!router.state.location.pathname.startsWith(LOGIN_PATH)) {
-      const redirect = sanitizeRedirect(router.history.location.href)
-      void router.navigate({
-        to: LOGIN_PATH,
-        search: { redirect },
-        replace: true,
-      })
-    }
-  },
+  onSessionExpired: handleSessionExpired,
 })
 
 async function bootstrapApp() {
@@ -133,10 +123,6 @@ async function bootstrapApp() {
   if (import.meta.env.DEV && USE_MOCK) {
     const { worker } = await import('@/mocks/browser')
     await worker.start({ onUnhandledFrame: 'bypass' })
-  }
-
-  if (envError) {
-    toast.error(i18n.t('common:toast.invalidEnv'))
   }
 
   // Render the app
