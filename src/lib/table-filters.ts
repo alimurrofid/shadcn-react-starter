@@ -7,6 +7,8 @@ export interface ColumnFilterValue {
   operator: FilterOperator
   value?: unknown
   valueTo?: unknown
+  from?: unknown
+  to?: unknown
 }
 
 const VALID_OPERATORS = new Set<FilterOperator>([
@@ -113,26 +115,38 @@ export function columnFiltersToTableFilters(
       if (operator === 'between') {
         const min = raw.value
         const max = raw.valueTo
-        if (
-          min === undefined ||
-          min === null ||
-          min === '' ||
-          max === undefined ||
-          max === null ||
-          max === ''
-        ) {
-          continue
+        const hasMin =
+          min !== undefined && min !== null && String(min).trim() !== ''
+        const hasMax =
+          max !== undefined && max !== null && String(max).trim() !== ''
+        if (!hasMin && !hasMax) continue
+
+        if (hasMin && hasMax) {
+          result.push({
+            id: filter.id,
+            value: {
+              operator: 'between',
+              from: coerceScalarByType(min, colType),
+              to: coerceScalarByType(max, colType),
+            },
+          })
+        } else if (hasMin) {
+          result.push({
+            id: filter.id,
+            value: {
+              operator: 'gte',
+              value: coerceScalarByType(min, colType),
+            },
+          })
+        } else {
+          result.push({
+            id: filter.id,
+            value: {
+              operator: 'lte',
+              value: coerceScalarByType(max, colType),
+            },
+          })
         }
-        result.push({
-          id: filter.id,
-          value: {
-            operator: 'between',
-            value: [
-              coerceScalarByType(min, colType),
-              coerceScalarByType(max, colType),
-            ],
-          },
-        })
         continue
       }
 
@@ -199,14 +213,41 @@ export function tableFiltersToColumnFilters(
         colType === 'boolean' || colType === 'number' ? 'equals' : 'contains'
       const operator = normalizeOperator(raw.operator, defaultOp)
 
-      if (operator === 'between' && Array.isArray(raw.value)) {
+      if (operator === 'between') {
+        const between = raw as {
+          from?: unknown
+          to?: unknown
+          value?: unknown
+          valueTo?: unknown
+        }
+        const hasFromTo = 'from' in raw || 'to' in raw
+        const values = Array.isArray(between.value) ? between.value : []
+        const from = hasFromTo
+          ? between.from
+          : values.length > 0
+            ? values[0]
+            : between.value
+        const to = hasFromTo
+          ? between.to
+          : values.length > 0
+            ? values[1]
+            : between.valueTo
+
         result.push({
           id: filter.id,
           value: {
             operator: 'between',
-            value: raw.value[0] ?? '',
-            valueTo: raw.value[1] ?? '',
+            value: from ?? '',
+            valueTo: to ?? '',
           },
+        })
+        continue
+      }
+
+      if (operator === 'blank' || operator === 'notBlank') {
+        result.push({
+          id: filter.id,
+          value: { operator, value: raw.value ?? '' },
         })
         continue
       }
@@ -333,26 +374,34 @@ export function operatorFilterFn(
   }
 
   if (operator === 'between') {
-    const pair = Array.isArray(targetValue)
-      ? targetValue
-      : [targetValue, targetValueTo]
-    const hasMin = pair[0] !== undefined && pair[0] !== null && pair[0] !== ''
-    const hasMax = pair[1] !== undefined && pair[1] !== null && pair[1] !== ''
+    const filterObj = isColumnFilterObject(filterValue) ? filterValue : null
+    const hasFromTo =
+      filterObj !== null && ('from' in filterObj || 'to' in filterObj)
+    const pair = hasFromTo
+      ? [filterObj.from, filterObj.to]
+      : Array.isArray(targetValue)
+        ? targetValue
+        : [targetValue, targetValueTo]
+    const hasBound = (bound: unknown) =>
+      bound !== undefined && bound !== null && String(bound).trim() !== ''
+    const hasMin = hasBound(pair[0])
+    const hasMax = hasBound(pair[1])
     if (!hasMin && !hasMax) return true
     if (rawCell === null || rawCell === undefined) return false
+    const text = String(rawCell)
     const num = Number(rawCell)
     const min = Number(pair[0])
     const max = Number(pair[1])
+    const numericCell = text.trim() !== '' && Number.isFinite(num)
     if (
-      !Number.isNaN(num) &&
-      (!hasMin || !Number.isNaN(min)) &&
-      (!hasMax || !Number.isNaN(max))
+      numericCell &&
+      (!hasMin || Number.isFinite(min)) &&
+      (!hasMax || Number.isFinite(max))
     ) {
       if (hasMin && hasMax) return num >= min && num <= max
       if (hasMin) return num >= min
       return num <= max
     }
-    const text = String(rawCell)
     if (hasMin && hasMax) {
       return text >= String(pair[0]) && text <= String(pair[1])
     }
@@ -378,7 +427,7 @@ export function operatorFilterFn(
   const numCell = Number(rawCell)
   const numTarget = Number(targetText)
   const isBothNumeric =
-    !Number.isNaN(numCell) && !Number.isNaN(numTarget) && targetText !== ''
+    text.trim() !== '' && Number.isFinite(numCell) && Number.isFinite(numTarget)
 
   switch (operator) {
     case 'contains':

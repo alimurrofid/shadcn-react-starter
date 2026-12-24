@@ -82,6 +82,39 @@ describe('table-filters and data-table-query helpers', () => {
       })
     ).toBe(true)
     expect(
+      operatorFilterFn(row(500), 'price', {
+        operator: 'between',
+        from: 100,
+        to: 600,
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(500), 'price', {
+        operator: 'between',
+        value: [100, 600],
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row('2026-06-15'), 'created_at', {
+        operator: 'between',
+        from: '2026-01-01',
+        to: '2026-12-31',
+      })
+    ).toBe(true)
+    expect(
+      operatorFilterFn(row(''), 'price', {
+        operator: 'equals',
+        value: '0',
+      })
+    ).toBe(false)
+    expect(
+      operatorFilterFn(row('   '), 'price', {
+        operator: 'between',
+        from: 0,
+        to: 10,
+      })
+    ).toBe(false)
+    expect(
       operatorFilterFn(row(500), 'price', { operator: 'gt', value: '400' })
     ).toBe(true)
     expect(
@@ -145,7 +178,7 @@ describe('table-filters and data-table-query helpers', () => {
 
     expect(tableFilters).toEqual([
       { id: 'name', value: { operator: 'startsWith', value: 'Indo' } },
-      { id: 'price', value: { operator: 'between', value: [100, 500] } },
+      { id: 'price', value: { operator: 'between', from: 100, to: 500 } },
       { id: 'is_active', value: { operator: 'equals', value: true } },
     ])
 
@@ -156,6 +189,39 @@ describe('table-filters and data-table-query helpers', () => {
       { id: 'name', value: { operator: 'startsWith', value: 'Indo' } },
       { id: 'price', value: { operator: 'between', value: 100, valueTo: 500 } },
       { id: 'is_active', value: { operator: 'equals', value: true } },
+    ])
+
+    expect(
+      columnFiltersToTableFilters(
+        [
+          {
+            id: 'price',
+            value: { operator: 'between', value: '100', valueTo: '' },
+          },
+          {
+            id: 'price',
+            value: { operator: 'between', value: '', valueTo: '500' },
+          },
+        ],
+        { columnTypes }
+      )
+    ).toEqual([
+      { id: 'price', value: { operator: 'gte', value: 100 } },
+      { id: 'price', value: { operator: 'lte', value: 500 } },
+    ])
+
+    expect(
+      tableFiltersToColumnFilters(
+        [
+          {
+            id: 'price',
+            value: { operator: 'between', value: [100, 500] },
+          },
+        ],
+        { columnTypes }
+      )
+    ).toEqual([
+      { id: 'price', value: { operator: 'between', value: 100, valueTo: 500 } },
     ])
   })
 
