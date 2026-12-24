@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
 import { DEFAULT_LOCALE } from '@/plugins/i18n'
 import { i18n, setAppLocale } from '@/plugins/i18n/setup'
+import { useAuthStore } from '@/stores/auth-store'
 import { ForbiddenError } from '../forbidden'
 import { GeneralError } from '../general-error'
 import { MaintenanceError } from '../maintenance-error'
@@ -33,6 +34,11 @@ describe('Error pages', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     setAppLocale(DEFAULT_LOCALE)
+    useAuthStore.setState({
+      menus: [],
+      isAuthenticated: false,
+      logout: vi.fn().mockResolvedValue(undefined),
+    })
   })
 
   afterEach(() => {
@@ -51,8 +57,8 @@ describe('Error pages', () => {
       label: '403',
       Component: ForbiddenError,
       heading: '403',
-      expectedRoute: '/dashboard',
-      expectedPrimary: 'Back to Home',
+      expectedRoute: '/settings/profile',
+      expectedPrimary: 'Open Profile',
     },
     {
       label: '404',
@@ -111,5 +117,47 @@ describe('Error pages', () => {
     await expect
       .element(maintenanceScreen.getByText('Website Under Maintenance'))
       .toBeInTheDocument()
+  })
+
+  it('redirects 403 primary action to first allowed menu route and offers Sign Out', async () => {
+    const logoutMock = vi.fn().mockResolvedValue(undefined)
+    useAuthStore.setState({
+      isAuthenticated: true,
+      logout: logoutMock,
+      menus: [
+        {
+          m_menus_id: 2,
+          code: 'products',
+          name: 'Products',
+          url: '/products',
+          icon: 'Package',
+          parent_id: null,
+          sort_order: 1,
+          permission_id: 2,
+          permission_code: 'products.view',
+          is_active: true,
+          children: [],
+        },
+      ],
+    })
+
+    const screen = await render(
+      <I18nextProvider i18n={i18n}>
+        <ForbiddenError />
+      </I18nextProvider>
+    )
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Go to Allowed Page' })
+    )
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.objectContaining({ to: '/products', replace: true })
+    )
+
+    await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
+    await vi.waitFor(() => expect(logoutMock).toHaveBeenCalledOnce())
+    expect(mocks.navigate).toHaveBeenCalledWith(
+      expect.objectContaining({ to: '/auth/sign-in', replace: true })
+    )
   })
 })

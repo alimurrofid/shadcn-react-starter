@@ -46,6 +46,12 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
 
   const sortDir = column.getIsSorted()
   const isPinned = column.getIsPinned()
+  const defaultSort = dataTableContext?.defaultSorting?.[0]
+  const isDefaultSorted = Boolean(
+    defaultSort &&
+    defaultSort.id === column.id &&
+    (sortDir === 'desc') === defaultSort.desc
+  )
 
   return (
     <div className={cn('flex min-w-0 items-center gap-1.5 pr-2', className)}>
@@ -90,10 +96,12 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
                 <ArrowDown className='mr-2 size-4 text-muted-foreground/70' />
                 {t('column.desc')}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => column.clearSorting()}>
-                <ChevronsUpDown className='mr-2 size-4 text-muted-foreground/70' />
-                {t('column.clearSort')}
-              </DropdownMenuItem>
+              {sortDir && !isDefaultSorted && (
+                <DropdownMenuItem onClick={() => column.clearSorting()}>
+                  <ChevronsUpDown className='mr-2 size-4 text-muted-foreground/70' />
+                  {t('column.clearSort')}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuSeparator />
             </>
           )}

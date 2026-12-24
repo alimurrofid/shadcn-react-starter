@@ -414,6 +414,7 @@ export function DataTableFilterRow<TData extends RowData>({
                         <Input
                           type='number'
                           value={valueText}
+                          aria-label={t('table:filter.minAriaLabel')}
                           placeholder={t('table:filter.minPlaceholder')}
                           className='h-7 w-full [appearance:textfield] rounded-none border-muted-foreground/30 bg-background px-1.5 text-xs font-normal shadow-none focus-visible:border-primary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
                           onChange={(event) => {
@@ -442,6 +443,7 @@ export function DataTableFilterRow<TData extends RowData>({
                         <Input
                           type='number'
                           value={valueToText}
+                          aria-label={t('table:filter.maxAriaLabel')}
                           placeholder={t('table:filter.maxPlaceholder')}
                           className='h-7 w-full [appearance:textfield] rounded-l-none border-muted-foreground/30 bg-background px-1.5 pr-6 text-xs font-normal shadow-none focus-visible:border-primary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
                           onChange={(event) => {
@@ -469,6 +471,7 @@ export function DataTableFilterRow<TData extends RowData>({
                       <Input
                         type={colType === 'number' ? 'number' : 'text'}
                         value={valueText}
+                        aria-label={t('table:filter.valueAriaLabel')}
                         placeholder={
                           operator === 'in' || operator === 'notIn'
                             ? t('table:filter.listPlaceholder')

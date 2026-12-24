@@ -86,17 +86,14 @@ export function Dashboard() {
       {
         module: t('common:nav.roles'),
         total: summary.roles.total,
-        active: summary.roles.total,
       },
       {
         module: t('common:nav.permissions'),
         total: summary.permissions.total,
-        active: summary.permissions.total,
       },
       {
         module: t('common:nav.menus'),
         total: summary.menus.total,
-        active: summary.menus.total,
       },
     ]
   }, [summary, t])
@@ -323,7 +320,11 @@ export function Dashboard() {
                 <CardContent>
                   <div className='divide-y text-sm'>
                     {chartData.map((row) => {
-                      const ratio = row.total > 0 ? row.active / row.total : 0
+                      const hasActiveCount = row.active !== undefined
+                      const ratio =
+                        hasActiveCount && row.total > 0
+                          ? row.active / row.total
+                          : 0
                       return (
                         <div
                           key={row.module}
@@ -332,11 +333,12 @@ export function Dashboard() {
                           <span className='font-medium'>{row.module}</span>
                           <div className='flex items-center gap-4 text-muted-foreground tabular-nums'>
                             <span>
-                              {formatNumber(row.active)} /{' '}
-                              {formatNumber(row.total)}
+                              {hasActiveCount
+                                ? `${formatNumber(row.active)} / ${formatNumber(row.total)}`
+                                : formatNumber(row.total)}
                             </span>
                             <span className='w-12 text-right font-semibold text-foreground'>
-                              {formatPercent(ratio)}
+                              {hasActiveCount ? formatPercent(ratio) : '—'}
                             </span>
                           </div>
                         </div>

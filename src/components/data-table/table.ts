@@ -5,6 +5,7 @@ import {
   type Header,
   type Row,
   type RowData,
+  type SortingState,
   type Table,
   type Updater,
   columnFacetingFeature,
@@ -94,6 +95,7 @@ export function isReorderableTableColumn(columnId: string): boolean {
 export interface DataTableServerControl<TValue> {
   value: TValue
   onChange: (updater: Updater<TValue>) => void
+  defaultValue?: TValue
 }
 
 export interface DataTableServerPagination {
@@ -122,6 +124,7 @@ interface DataTableContextValue {
   resetColumnSizing: () => void
   resetColumnOrder: () => void
   resetColumnFilters: () => void
+  defaultSorting?: SortingState
 }
 
 export const DataTableContext = createContext<DataTableContextValue | null>(

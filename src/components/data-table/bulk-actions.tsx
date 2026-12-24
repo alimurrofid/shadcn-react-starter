@@ -60,14 +60,14 @@ export function DataTableBulkActions<TData extends RowData>({
               variant='outline'
               size='icon'
               className='size-6 rounded-full'
-              aria-label={t('filter.clear')}
+              aria-label={t('bulkActions.clearSelection')}
               onClick={() => table.resetRowSelection()}
             >
               <X className='size-3.5' />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            <p>{t('filter.clear')} (Esc)</p>
+            <p>{t('bulkActions.clearSelectionHint')}</p>
           </TooltipContent>
         </Tooltip>
 

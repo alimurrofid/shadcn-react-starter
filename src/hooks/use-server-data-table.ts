@@ -43,6 +43,7 @@ interface UseServerDataTableOptions extends DataTableQueryDefaults {
 interface ServerTableControl<TValue> {
   value: TValue
   onChange: (updater: Updater<TValue>) => void
+  defaultValue?: TValue
 }
 
 export function createServerPagination(
@@ -133,6 +134,12 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
     [defaultPageSize, updateState]
   )
 
+  const defaultSortingState = useMemo<SortingState>(
+    () =>
+      defaultSort ? [{ id: defaultSort, desc: defaultDir === 'desc' }] : [],
+    [defaultDir, defaultSort]
+  )
+
   const sortingState = useMemo<SortingState>(
     () => (state.sort ? [{ id: state.sort, desc: state.dir === 'desc' }] : []),
     [state.dir, state.sort]
@@ -141,6 +148,7 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
   const serverSorting = useMemo<ServerTableControl<SortingState>>(
     () => ({
       value: sortingState,
+      defaultValue: defaultSortingState,
       onChange: (updater) => {
         const next =
           typeof updater === 'function' ? updater(sortingState) : updater
@@ -152,7 +160,7 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
         })
       },
     }),
-    [sortingState, updateState]
+    [defaultSortingState, sortingState, updateState]
   )
 
   const filteringState = useMemo<ColumnFiltersState>(

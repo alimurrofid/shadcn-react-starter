@@ -6,6 +6,7 @@ import { useAuthStore } from '@/stores/auth-store'
 import { useThemeStore } from '@/stores/theme-store'
 import { flattenNavTree } from '@/lib/menu-tree'
 import { navigateToInternalUrl } from '@/lib/navigate'
+import { isSafeInternalPath } from '@/lib/redirect'
 import { useSearch } from '@/context/search-provider'
 import {
   CommandDialog,
@@ -24,7 +25,11 @@ export function CommandMenu() {
   const menus = useAuthStore((state) => state.menus)
   const setColorMode = useThemeStore((state) => state.setColorMode)
 
-  const navItems = useMemo(() => flattenNavTree(menus, t), [menus, t])
+  const navItems = useMemo(
+    () =>
+      flattenNavTree(menus, t).filter((item) => isSafeInternalPath(item.url)),
+    [menus, t]
+  )
 
   const runCommand = useCallback(
     (command: () => unknown) => {
@@ -48,6 +53,7 @@ export function CommandMenu() {
                   key={item.id}
                   value={`${item.parents.join(' ')} ${item.title} ${item.url}`}
                   onSelect={() => {
+                    if (!isSafeInternalPath(item.url)) return
                     runCommand(
                       () => void navigateToInternalUrl(navigate, item.url)
                     )

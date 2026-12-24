@@ -9,7 +9,7 @@ import {
 interface DashboardChartRow {
   module: string
   total: number
-  active: number
+  active?: number
 }
 
 interface DashboardChartProps {

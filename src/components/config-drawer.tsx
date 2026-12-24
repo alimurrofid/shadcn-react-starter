@@ -70,7 +70,6 @@ export function ConfigDrawer() {
           size='icon'
           variant='ghost'
           aria-label={t('theme.settings')}
-          aria-describedby='config-drawer-description'
           className='rounded-full'
         >
           <Settings aria-hidden='true' />
@@ -79,9 +78,7 @@ export function ConfigDrawer() {
       <SheetContent className='flex w-full flex-col gap-0 p-0 sm:max-w-md'>
         <SheetHeader className='border-b px-5 py-4 text-left'>
           <SheetTitle>{t('theme.settings')}</SheetTitle>
-          <SheetDescription id='config-drawer-description'>
-            {t('theme.resetDesc')}
-          </SheetDescription>
+          <SheetDescription>{t('theme.resetDesc')}</SheetDescription>
         </SheetHeader>
         <div className='flex-1 space-y-6 overflow-y-auto px-5 py-5'>
           <section className='space-y-4'>
@@ -162,6 +159,7 @@ function SectionTitle({
   onReset?: () => void
   className?: string
 }) {
+  const { t } = useTranslation('common')
   return (
     <div
       className={cn(
@@ -175,6 +173,7 @@ function SectionTitle({
           size='icon'
           variant='secondary'
           className='size-4 rounded-full'
+          aria-label={t('theme.resetSection', { title })}
           onClick={onReset}
         >
           <RotateCcw className='size-3' />
@@ -195,12 +194,12 @@ function RadioGroupItem({
   }
   isTheme?: boolean
 }) {
+  const { t } = useTranslation('common')
   return (
     <Item
       value={item.value}
       className={cn('group outline-none', 'transition duration-200 ease-in')}
-      aria-label={`Select ${item.label.toLowerCase()}`}
-      aria-describedby={`${item.value}-description`}
+      aria-label={t('theme.selectOption', { label: item.label.toLowerCase() })}
     >
       <div
         className={cn(

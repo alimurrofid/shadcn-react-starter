@@ -76,5 +76,7 @@ describe('Dashboard page', () => {
       .element(page.getByText('25 active products'))
       .toBeInTheDocument()
     await expect.element(page.getByText('3 active users')).toBeInTheDocument()
+    await expect.element(page.getByText('25 / 25')).not.toBeInTheDocument()
+    await expect.element(page.getByText('9 / 9')).not.toBeInTheDocument()
   })
 })

@@ -14,6 +14,9 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
@@ -45,6 +48,128 @@ function hasActiveDescendant(
   if (isRouteActive(node.url)) return true
   return node.children.some((child) =>
     hasActiveDescendant(child, isRouteActive)
+  )
+}
+
+function DropdownSubMenuItems({
+  items,
+  isRouteActive,
+}: {
+  items: SidebarNavNode[]
+  isRouteActive: (url?: string | null) => boolean
+}) {
+  return (
+    <>
+      {items.map((child) => {
+        const ChildIcon = child.icon
+        const hasChildren = child.children.length > 0
+
+        if (hasChildren) {
+          const active = hasActiveDescendant(child, isRouteActive)
+          return (
+            <DropdownMenuSub key={child.id}>
+              <DropdownMenuSubTrigger
+                className={cn(
+                  active && 'bg-accent font-medium text-accent-foreground'
+                )}
+              >
+                <ChildIcon className='mr-2 size-4' />
+                <span className='max-w-52 text-wrap'>{child.title}</span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                <DropdownSubMenuItems
+                  items={child.children}
+                  isRouteActive={isRouteActive}
+                />
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          )
+        }
+
+        if (!child.url) return null
+
+        return (
+          <DropdownMenuItem key={child.id} asChild>
+            <DynamicLink
+              to={child.url}
+              className={cn(
+                'transition-colors [&>svg]:transition-colors hover:[&>svg]:text-primary',
+                isRouteActive(child.url) &&
+                  'bg-accent font-medium text-accent-foreground [&>svg]:text-primary'
+              )}
+            >
+              <ChildIcon className='size-4' />
+              <span className='max-w-52 text-wrap'>{child.title}</span>
+            </DynamicLink>
+          </DropdownMenuItem>
+        )
+      })}
+    </>
+  )
+}
+
+function SidebarSubMenuItems({
+  items,
+  isRouteActive,
+  onNavigate,
+}: {
+  items: SidebarNavNode[]
+  isRouteActive: (url?: string | null) => boolean
+  onNavigate: () => void
+}) {
+  return (
+    <>
+      {items.map((subItem) => {
+        const SubIcon = subItem.icon
+        const hasChildren = subItem.children.length > 0
+
+        if (hasChildren) {
+          const active = hasActiveDescendant(subItem, isRouteActive)
+          return (
+            <Collapsible
+              key={subItem.id}
+              asChild
+              defaultOpen={active}
+              className='group/sub-collapsible'
+            >
+              <SidebarMenuSubItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuSubButton asChild isActive={active}>
+                    <button type='button' className='w-full text-left'>
+                      <SubIcon />
+                      <span>{subItem.title}</span>
+                      <ChevronRight className='ml-auto size-4 transition-transform duration-200 group-data-[state=open]/sub-collapsible:rotate-90' />
+                    </button>
+                  </SidebarMenuSubButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent className='CollapsibleContent'>
+                  <SidebarMenuSub>
+                    <SidebarSubMenuItems
+                      items={subItem.children}
+                      isRouteActive={isRouteActive}
+                      onNavigate={onNavigate}
+                    />
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuSubItem>
+            </Collapsible>
+          )
+        }
+
+        if (!subItem.url) return null
+
+        return (
+          <SidebarMenuSubItem key={subItem.id}>
+            <SidebarMenuSubButton asChild isActive={isRouteActive(subItem.url)}>
+              <DynamicLink to={subItem.url} onClick={onNavigate}>
+                <SubIcon />
+                <span>{subItem.title}</span>
+              </DynamicLink>
+            </SidebarMenuSubButton>
+          </SidebarMenuSubItem>
+        )
+      })}
+    </>
   )
 }
 
@@ -134,27 +259,10 @@ export function NavGroup({
                   >
                     <DropdownMenuLabel>{item.title}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
-                    {item.children.map((child) => {
-                      const ChildIcon = child.icon
-                      if (!child.url) return null
-                      return (
-                        <DropdownMenuItem key={child.id} asChild>
-                          <DynamicLink
-                            to={child.url}
-                            className={cn(
-                              'transition-colors [&>svg]:transition-colors hover:[&>svg]:text-primary',
-                              isRouteActive(child.url) &&
-                                'bg-accent font-medium text-accent-foreground [&>svg]:text-primary'
-                            )}
-                          >
-                            <ChildIcon className='size-4' />
-                            <span className='max-w-52 text-wrap'>
-                              {child.title}
-                            </span>
-                          </DynamicLink>
-                        </DropdownMenuItem>
-                      )
-                    })}
+                    <DropdownSubMenuItems
+                      items={item.children}
+                      isRouteActive={isRouteActive}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </SidebarMenuItem>
@@ -178,23 +286,11 @@ export function NavGroup({
                 </CollapsibleTrigger>
                 <CollapsibleContent className='CollapsibleContent'>
                   <SidebarMenuSub>
-                    {item.children.map((subItem) => {
-                      const SubIcon = subItem.icon
-                      if (!subItem.url) return null
-                      return (
-                        <SidebarMenuSubItem key={subItem.id}>
-                          <SidebarMenuSubButton
-                            asChild
-                            isActive={isRouteActive(subItem.url)}
-                          >
-                            <DynamicLink to={subItem.url} onClick={closeMobile}>
-                              <SubIcon />
-                              <span>{subItem.title}</span>
-                            </DynamicLink>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      )
-                    })}
+                    <SidebarSubMenuItems
+                      items={item.children}
+                      isRouteActive={isRouteActive}
+                      onNavigate={closeMobile}
+                    />
                   </SidebarMenuSub>
                 </CollapsibleContent>
               </SidebarMenuItem>

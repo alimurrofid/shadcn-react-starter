@@ -208,6 +208,7 @@ export function DataTable<TData extends RowData>({
     resetColumnSizing,
   } = useColumnResize(table, tableContainerRef, isDraggingColumn)
 
+  const defaultSorting = serverSorting?.defaultValue
   const contextValue = useMemo(
     () => ({
       autosizeColumn,
@@ -215,8 +216,15 @@ export function DataTable<TData extends RowData>({
       resetColumnSizing,
       resetColumnOrder,
       resetColumnFilters: () => filterRowRef.current?.resetColumnFilters(),
+      defaultSorting,
     }),
-    [autosizeAllColumns, autosizeColumn, resetColumnOrder, resetColumnSizing]
+    [
+      autosizeAllColumns,
+      autosizeColumn,
+      defaultSorting,
+      resetColumnOrder,
+      resetColumnSizing,
+    ]
   )
 
   const getCommonPinningStyles = useCallback(

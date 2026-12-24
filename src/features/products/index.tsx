@@ -87,10 +87,15 @@ export function ProductsPage() {
   const products = data?.data ?? []
   const total = data?.meta.total ?? 0
   const hasData = Boolean(data)
-  const isLastPageRow = products.length === 1 && state.page > 1
 
-  const clampPageAfterDelete = () => {
-    if (isLastPageRow) setPage(state.page - 1)
+  const clampPageAfterDelete = (deletedCount: number) => {
+    if (
+      products.length > 0 &&
+      deletedCount >= products.length &&
+      state.page > 1
+    ) {
+      setPage(state.page - 1)
+    }
   }
 
   const deleteState = useDeleteResource<Product, number>({

@@ -11,7 +11,7 @@ interface SelectableTable {
 export interface UseDeleteResourceOptions<TItem, TId extends number> {
   mutation: UseMutationResult<void, unknown, TId>
   getTargetId: (item: TItem) => TId
-  onDeleted?: () => void | Promise<void>
+  onDeleted?: (deletedCount: number) => void | Promise<void>
 }
 
 /**
@@ -40,7 +40,7 @@ export function useDeleteResource<TItem, TId extends number>({
     try {
       await mutation.mutateAsync(getTargetId(target))
       setTarget(null)
-      await onDeleted?.()
+      await onDeleted?.(1)
     } catch (error) {
       handleServerError(error)
     }
@@ -58,7 +58,7 @@ export function useDeleteResource<TItem, TId extends number>({
 export interface UseBulkDeleteResourceOptions<TId extends number> {
   mutation: UseMutationResult<BulkDeleteResult, unknown, TId[]>
   validate?: (ids: TId[]) => string | null
-  onDeleted?: () => void | Promise<void>
+  onDeleted?: (deletedCount: number) => void | Promise<void>
 }
 
 /**
@@ -97,11 +97,12 @@ export function useBulkDeleteResource<TId extends number>({
     if (ids.length === 0) return
 
     try {
-      await mutation.mutateAsync(ids)
+      const result = await mutation.mutateAsync(ids)
+      const deletedCount = result?.deleted ?? ids.length
       setIds([])
       table?.resetRowSelection()
       setTable(null)
-      await onDeleted?.()
+      await onDeleted?.(deletedCount)
     } catch (error) {
       handleServerError(error)
     }

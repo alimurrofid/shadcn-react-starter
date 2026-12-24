@@ -350,4 +350,68 @@ describe('Shell navigation, breadcrumbs, and profile menu adjustments', () => {
     expect(checkbox?.className).toContain('rounded-[4px]')
     expect(checkbox?.className).not.toContain('rounded-lg')
   })
+
+  it('sets id="content" on Main and renders recursive depth-3 menu groups', async () => {
+    await page.viewport(1280, 720)
+    routerState.pathname = '/settings/nested/item'
+    useAuthStore.setState({
+      menus: [
+        {
+          m_menus_id: 1,
+          code: 'settings',
+          name: 'Settings',
+          url: null,
+          icon: 'Settings',
+          parent_id: null,
+          sort_order: 1,
+          permission_id: 1,
+          permission_code: 'settings.users.view',
+          is_active: true,
+          children: [
+            {
+              m_menus_id: 2,
+              code: 'nested.group',
+              name: 'Nested Group',
+              url: null,
+              icon: 'Folder',
+              parent_id: 1,
+              sort_order: 1,
+              permission_id: 1,
+              permission_code: 'settings.users.view',
+              is_active: true,
+              children: [
+                {
+                  m_menus_id: 3,
+                  code: 'nested.item',
+                  name: 'Nested Leaf',
+                  url: '/settings/nested/item',
+                  icon: 'File',
+                  parent_id: 2,
+                  sort_order: 1,
+                  permission_id: 1,
+                  permission_code: 'settings.users.view',
+                  is_active: true,
+                  children: [],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    })
+
+    await render(
+      <I18nextProvider i18n={i18n}>
+        <AuthenticatedLayout>
+          <Main>
+            <div>Body</div>
+          </Main>
+        </AuthenticatedLayout>
+      </I18nextProvider>
+    )
+
+    expect(document.querySelector('main#content')).not.toBeNull()
+    await expect.element(page.getByText('Nested Group')).toBeInTheDocument()
+    await expect.element(page.getByText('Nested Leaf')).toBeInTheDocument()
+  })
 })

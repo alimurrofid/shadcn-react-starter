@@ -46,13 +46,15 @@ export function useSidebarNavigation() {
     return null
   }, [menuTrail])
 
-  const [manualParentId, setManualParentId] = useState<number | null>(null)
-  const [hasManualSelection, setHasManualSelection] = useState(false)
+  const [manualSelection, setManualSelection] = useState<{
+    pathname: string
+    parentId: number | null
+  } | null>(null)
 
   const activeParentId =
     menuMode === 'stacked'
-      ? hasManualSelection
-        ? manualParentId
+      ? manualSelection && manualSelection.pathname === pathname
+        ? manualSelection.parentId
         : inferredParentId
       : null
 
@@ -68,22 +70,27 @@ export function useSidebarNavigation() {
     return navTree
   }, [activeParentNode, menuMode, navTree])
 
-  const enterSubmenu = useCallback((node: SidebarNavNode) => {
-    if (node.children.length === 0) return
-    setHasManualSelection(true)
-    setManualParentId(node.id)
-  }, [])
+  const enterSubmenu = useCallback(
+    (node: SidebarNavNode) => {
+      if (node.children.length === 0) return
+      setManualSelection({ pathname, parentId: node.id })
+    },
+    [pathname]
+  )
 
   const exitSubmenu = useCallback(() => {
-    setHasManualSelection(true)
-    setManualParentId(null)
-  }, [])
+    setManualSelection({ pathname, parentId: null })
+  }, [pathname])
 
   const isRouteActive = useCallback(
     (url?: string | null) => {
       if (!url) return false
-      if (pathname === url) return true
-      return url !== '/' && pathname.startsWith(`${url}/`)
+      const normalize = (value: string) =>
+        value.length > 1 ? value.replace(/\/+$/, '') : value
+      const current = normalize(pathname)
+      const target = normalize(url)
+      if (current === target) return true
+      return target !== '/' && current.startsWith(`${target}/`)
     },
     [pathname]
   )

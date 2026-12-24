@@ -1,4 +1,10 @@
-import { type DragEvent, type RefObject, useCallback, useState } from 'react'
+import {
+  type DragEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react'
 import type { RowData } from '@tanstack/react-table'
 import { createDragGhost } from '@/lib/drag-ghost'
 import { type DataTableInstance, isReorderableTableColumn } from './table'
@@ -12,6 +18,12 @@ export function useColumnReorder<TData extends RowData>(
   const [dragOverPosition, setDragOverPosition] = useState<
     'left' | 'right' | null
   >(null)
+
+  useEffect(() => {
+    return () => {
+      document.body.classList.remove('cursor-grabbing')
+    }
+  }, [])
 
   const getColumnLabel = useCallback(
     (colId: string): string => {

@@ -1,7 +1,9 @@
+import { I18nextProvider } from 'react-i18next'
 import { useForm } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { userEvent } from 'vitest/browser'
+import { i18n } from '@/plugins/i18n/setup'
 import {
   Form,
   FormControl,
@@ -11,9 +13,13 @@ import {
 } from '@/components/ui/form'
 import { PasswordInput } from './password-input'
 
+function renderPassword(ui: React.ReactNode) {
+  return render(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>)
+}
+
 describe('PasswordInput', () => {
   it('renders the password input correctly', async () => {
-    const { getByPlaceholder, getByRole } = await render(
+    const { getByPlaceholder, getByRole } = await renderPassword(
       <PasswordInput placeholder='password' />
     )
 
@@ -26,7 +32,7 @@ describe('PasswordInput', () => {
   })
 
   it('toggles the password visibility when the show password button is clicked', async () => {
-    const { getByPlaceholder, getByRole } = await render(
+    const { getByPlaceholder, getByRole } = await renderPassword(
       <PasswordInput placeholder='password' />
     )
 
@@ -51,7 +57,7 @@ describe('PasswordInput', () => {
   })
 
   it('disables the show password button when the password input is disabled', async () => {
-    const { getByPlaceholder, getByRole } = await render(
+    const { getByPlaceholder, getByRole } = await renderPassword(
       <PasswordInput placeholder='password' disabled />
     )
 
@@ -87,7 +93,7 @@ describe('PasswordInput', () => {
       )
     }
 
-    const { getByLabelText } = await render(<PasswordInLabeledForm />)
+    const { getByLabelText } = await renderPassword(<PasswordInLabeledForm />)
 
     const password = getByLabelText(/^Password$/i)
     await expect.element(password).toHaveAttribute('type', 'password')

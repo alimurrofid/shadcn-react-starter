@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { AlertTriangle, RefreshCw } from 'lucide-react'
 import { Main } from '@/components/layout/main'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -77,7 +78,30 @@ export function ResourceListPage({
             }
           />
         ) : (
-          children
+          <>
+            {isError && hasData && (
+              <Alert variant='destructive' className='mb-4'>
+                <AlertTriangle className='size-4' />
+                <AlertTitle>{errorTitle}</AlertTitle>
+                <AlertDescription className='flex flex-wrap items-center justify-between gap-3'>
+                  <span>{errorDescription}</span>
+                  <Button
+                    type='button'
+                    variant='outline'
+                    size='sm'
+                    disabled={isFetching}
+                    onClick={onRetry}
+                  >
+                    <RefreshCw
+                      className={`mr-2 size-3.5 ${isFetching ? 'animate-spin' : ''}`}
+                    />
+                    {retryLabel}
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            )}
+            {children}
+          </>
         )}
         {dialogs}
       </BasicPage>

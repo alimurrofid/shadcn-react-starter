@@ -45,7 +45,7 @@ export function Breadcrumbs({ current }: BreadcrumbsProps) {
 
   return (
     <nav
-      aria-label='Breadcrumb'
+      aria-label={t('nav.breadcrumb')}
       className='flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground'
     >
       {items.map((item, index) => {
