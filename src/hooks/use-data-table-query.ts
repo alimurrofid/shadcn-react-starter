@@ -102,7 +102,7 @@ export function serializeDataTableQuery(
 
   if (state.page > 1) query.page = state.page
   if (state.perPage !== defaultPageSize) query.per_page = state.perPage
-  if (state.search.trim()) query.search = state.search.trim()
+  if (state.search?.trim()) query.search = state.search.trim()
   if (state.sort && (state.sort !== defaultSort || state.dir !== defaultDir)) {
     query.sort = state.sort
     query.dir = state.dir

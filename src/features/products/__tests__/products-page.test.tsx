@@ -172,6 +172,64 @@ describe('ProductsPage', () => {
     )
   })
 
+  it('clears global search and filters on reset without crashing', async () => {
+    mockRouterSearch = {
+      search: 'Indo',
+      filters: JSON.stringify([
+        { id: 'name', value: { operator: 'contains', value: 'Indo' } },
+      ]),
+    }
+    vi.mocked(productsService.listProducts).mockResolvedValue({
+      data: [sampleProduct],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+
+    await renderProducts()
+    await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
+
+    await userEvent.click(page.getByRole('button', { name: 'Reset' }))
+
+    await vi.waitFor(() => {
+      expect(mockRouterSearch).toEqual({})
+    })
+    await vi.waitFor(() => {
+      const calls = vi.mocked(productsService.listProducts).mock.calls
+      const lastCall = calls[calls.length - 1]?.[0]
+      expect(lastCall?.search).toBeUndefined()
+      expect(lastCall?.filters).toBeUndefined()
+    })
+  })
+
+  it('keeps the selected filter operator when chosen before a value is typed', async () => {
+    vi.mocked(productsService.listProducts).mockResolvedValue({
+      data: [sampleProduct],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+
+    await renderProducts()
+    await expect.element(page.getByText('Indomie Goreng')).toBeInTheDocument()
+
+    await userEvent.click(
+      page.getByRole('button', { name: 'Filter operator' }).nth(1)
+    )
+    await userEvent.click(page.getByRole('menuitem', { name: /Equals/ }))
+    expect(mockRouterSearch).toEqual({})
+
+    await userEvent.fill(page.getByLabelText('Filter value').nth(1), 'Indo')
+
+    await vi.waitFor(() => {
+      const filters = JSON.parse(
+        String(mockRouterSearch.filters ?? '[]')
+      ) as Array<{ id: string; value: { operator: string; value: string } }>
+      expect(filters).toEqual([
+        {
+          id: 'name',
+          value: { operator: 'equals', value: 'Indo' },
+        },
+      ])
+    })
+  })
+
   it('hides updated_at column, renders visible actions header, and supports unit sorting', async () => {
     vi.mocked(productsService.listProducts).mockResolvedValue({
       data: [sampleProduct],

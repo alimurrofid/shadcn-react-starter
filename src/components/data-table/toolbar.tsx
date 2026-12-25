@@ -65,7 +65,7 @@ export function DataTableToolbar<TData extends RowData>({
 
   const applySearch = (nextValue: string) => {
     if (isGlobal) {
-      table.setGlobalFilter(nextValue || undefined)
+      table.setGlobalFilter(nextValue)
     } else if (targetColumn) {
       targetColumn.setFilterValue(nextValue || undefined)
     }
@@ -101,7 +101,7 @@ export function DataTableToolbar<TData extends RowData>({
     } else {
       table.setColumnFilters([])
     }
-    table.setGlobalFilter(undefined)
+    table.setGlobalFilter('')
   }
 
   const placeholder = searchPlaceholder ?? t('toolbar.searchPlaceholder')

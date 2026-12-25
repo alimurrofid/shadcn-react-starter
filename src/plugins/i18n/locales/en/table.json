@@ -9,7 +9,7 @@
   "column": {
     "asc": "Asc",
     "desc": "Desc",
-    "clearSort": "Reset Sort",
+    "clearSort": "Clear Sorting",
     "hide": "Hide",
     "pinLeft": "Pin Left",
     "pinRight": "Pin Right",

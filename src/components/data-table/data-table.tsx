@@ -175,9 +175,10 @@ export function DataTable<TData extends RowData>({
         serverGlobalFilter.onChange(updater)
         return
       }
-      setClientGlobalFilter((prev) =>
-        typeof updater === 'function' ? updater(prev) : updater
-      )
+      setClientGlobalFilter((prev) => {
+        const next = typeof updater === 'function' ? updater(prev) : updater
+        return typeof next === 'string' ? next : ''
+      })
     },
   })
 

@@ -9,7 +9,7 @@
   "column": {
     "asc": "Urut Naik",
     "desc": "Urut Turun",
-    "clearSort": "Reset Urutan",
+    "clearSort": "Hapus Urutan",
     "hide": "Sembunyikan",
     "pinLeft": "Sematkan di Kiri",
     "pinRight": "Sematkan di Kanan",

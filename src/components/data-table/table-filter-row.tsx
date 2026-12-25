@@ -80,6 +80,7 @@ const ALL_OPERATORS = [
 interface FilterDraft {
   value: string
   valueTo: string
+  operator?: FilterOperator
 }
 
 export interface DataTableFilterRowHandle {
@@ -221,6 +222,10 @@ export function DataTableFilterRow<TData extends RowData>({
     if (isColumnFilterObject(current) && current.operator) {
       return current.operator
     }
+    const draftOperator = drafts[column.id]?.operator
+    if (draftOperator) {
+      return draftOperator
+    }
     const type = getColumnType(column, table)
     return type === 'number' || type === 'boolean' ? 'equals' : 'contains'
   }
@@ -321,44 +326,72 @@ export function DataTableFilterRow<TData extends RowData>({
                               clearTimer(column.id)
                               if (colType === 'boolean') {
                                 if (boolState === 'all') {
-                                  column.setFilterValue(undefined)
-                                } else {
-                                  column.setFilterValue({
-                                    operator:
-                                      op.value === 'notEquals'
-                                        ? 'notEquals'
-                                        : 'equals',
-                                    value: boolState === 'true',
-                                  })
+                                  setDrafts((prev) => ({
+                                    ...prev,
+                                    [column.id]: {
+                                      value: valueText,
+                                      valueTo: valueToText,
+                                      operator: op.value,
+                                    },
+                                  }))
+                                  return
                                 }
+                                column.setFilterValue({
+                                  operator:
+                                    op.value === 'notEquals'
+                                      ? 'notEquals'
+                                      : 'equals',
+                                  value: boolState === 'true',
+                                })
+                                deleteDraft(column.id)
                                 return
                               }
                               if (
                                 op.value === 'blank' ||
                                 op.value === 'notBlank'
                               ) {
+                                deleteDraft(column.id)
                                 column.setFilterValue({
                                   operator: op.value,
                                   value: '',
                                 })
                               } else if (op.value === 'between') {
+                                const hasValue =
+                                  valueText.trim() !== '' ||
+                                  valueToText.trim() !== ''
+                                if (!hasValue) {
+                                  setDrafts((prev) => ({
+                                    ...prev,
+                                    [column.id]: {
+                                      value: valueText,
+                                      valueTo: valueToText,
+                                      operator: 'between',
+                                    },
+                                  }))
+                                  return
+                                }
                                 column.setFilterValue({
                                   operator: 'between',
                                   value: valueText,
                                   valueTo: valueToText,
                                 })
+                                deleteDraft(column.id)
                               } else if (valueText) {
                                 column.setFilterValue({
                                   operator: op.value,
                                   value: valueText,
                                 })
+                                deleteDraft(column.id)
                               } else {
-                                column.setFilterValue({
-                                  operator: op.value,
-                                  value: '',
-                                })
+                                setDrafts((prev) => ({
+                                  ...prev,
+                                  [column.id]: {
+                                    value: valueText,
+                                    valueTo: valueToText,
+                                    operator: op.value,
+                                  },
+                                }))
                               }
-                              deleteDraft(column.id)
                             }}
                           >
                             <span>{t(`table:operators.${op.value}`)}</span>
@@ -380,11 +413,15 @@ export function DataTableFilterRow<TData extends RowData>({
                             column.setFilterValue(undefined)
                             return
                           }
+                          const effectiveOperator = getCurrentOperator(column)
                           column.setFilterValue({
                             operator:
-                              operator === 'notEquals' ? 'notEquals' : 'equals',
+                              effectiveOperator === 'notEquals'
+                                ? 'notEquals'
+                                : 'equals',
                             value: nextValue === 'true',
                           })
+                          deleteDraft(column.id)
                         }}
                       >
                         <SelectTrigger className='h-7! w-full rounded-l-none border-muted-foreground/30 bg-background px-2 py-0 text-xs font-normal shadow-none'>
@@ -422,6 +459,7 @@ export function DataTableFilterRow<TData extends RowData>({
                             const nextDraft = {
                               value: nextText,
                               valueTo: valueToText,
+                              operator: 'between' as const,
                             }
                             setDrafts((prev) => ({
                               ...prev,
@@ -451,6 +489,7 @@ export function DataTableFilterRow<TData extends RowData>({
                             const nextDraft = {
                               value: valueText,
                               valueTo: nextText,
+                              operator: 'between' as const,
                             }
                             setDrafts((prev) => ({
                               ...prev,
@@ -484,7 +523,11 @@ export function DataTableFilterRow<TData extends RowData>({
                           const nextText = event.target.value
                           setDrafts((prev) => ({
                             ...prev,
-                            [column.id]: { value: nextText, valueTo: '' },
+                            [column.id]: {
+                              value: nextText,
+                              valueTo: '',
+                              operator,
+                            },
                           }))
                           scheduleApply(column.id, !nextText, () => {
                             if (!nextText) {

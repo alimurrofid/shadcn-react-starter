@@ -260,5 +260,12 @@ describe('table-filters and data-table-query helpers', () => {
       dir: 'asc',
       filters: JSON.stringify([{ id: 'name', value: 'coffee' }]),
     })
+
+    expect(() =>
+      serializeDataTableQuery(
+        { ...parsed, search: undefined as never },
+        defaults
+      )
+    ).not.toThrow()
   })
 })

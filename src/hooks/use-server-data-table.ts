@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import type {
   ColumnFiltersState,
@@ -88,11 +88,16 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
       void navigate({
         search: ((prev: Record<string, unknown>) => {
           const currentState = parseDataTableQuery(prev, queryDefaults)
+          const defs = queryDefaults
           const nextState: ParsedDataTableQueryState = {
             ...currentState,
             ...patch,
+            search:
+              patch.search === undefined
+                ? currentState.search
+                : (patch.search ?? '').trim(),
           }
-          const serialized = serializeDataTableQuery(nextState, queryDefaults)
+          const serialized = serializeDataTableQuery(nextState, defs)
           const preserved = { ...prev }
           for (const key of DATA_TABLE_SEARCH_KEYS) {
             delete preserved[key]
@@ -140,10 +145,15 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
     [defaultDir, defaultSort]
   )
 
-  const sortingState = useMemo<SortingState>(
-    () => (state.sort ? [{ id: state.sort, desc: state.dir === 'desc' }] : []),
-    [state.dir, state.sort]
-  )
+  // Distinguishes untouched default sorting (neutral header) from an explicit user click.
+  const [explicitDefaultSort, setExplicitDefaultSort] = useState(false)
+
+  const sortingState = useMemo<SortingState>(() => {
+    if (!state.sort) return []
+    const isDefault = state.sort === defaultSort && state.dir === defaultDir
+    if (defaultSort && isDefault && !explicitDefaultSort) return []
+    return [{ id: state.sort, desc: state.dir === 'desc' }]
+  }, [defaultDir, defaultSort, explicitDefaultSort, state.dir, state.sort])
 
   const serverSorting = useMemo<ServerTableControl<SortingState>>(
     () => ({
@@ -153,14 +163,27 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
         const next =
           typeof updater === 'function' ? updater(sortingState) : updater
         const first = next[0]
+        if (!first) {
+          setExplicitDefaultSort(false)
+          updateState({
+            page: 1,
+            sort: defaultSort,
+            dir: defaultDir,
+          })
+          return
+        }
+        const nextDir = first.desc ? 'desc' : 'asc'
+        setExplicitDefaultSort(
+          first.id === defaultSort && nextDir === defaultDir
+        )
         updateState({
           page: 1,
-          sort: first?.id ?? '',
-          dir: first?.desc ? 'desc' : 'asc',
+          sort: first.id,
+          dir: nextDir,
         })
       },
     }),
-    [defaultSortingState, sortingState, updateState]
+    [defaultDir, defaultSort, defaultSortingState, sortingState, updateState]
   )
 
   const filteringState = useMemo<ColumnFiltersState>(
@@ -189,7 +212,10 @@ export function useServerDataTable(options: UseServerDataTableOptions = {}) {
       onChange: (updater) => {
         const next =
           typeof updater === 'function' ? updater(state.search) : updater
-        updateState({ page: 1, search: next })
+        updateState({
+          page: 1,
+          search: typeof next === 'string' ? next : '',
+        })
       },
     }),
     [state.search, updateState]
