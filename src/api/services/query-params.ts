@@ -46,9 +46,8 @@ export async function fetchAllPages<T>(
   } while (page <= lastPage && page <= maxPages)
 
   if (lastPage > maxPages) {
-    // eslint-disable-next-line no-console
-    console.warn(
-      `[fetchAllPages] Result truncated at ${maxPages} pages (${items.length} items loaded; ${lastPage} pages available).`
+    throw new Error(
+      `Result set exceeds the ${maxPages}-page safety limit (${lastPage} pages, ${items.length} items loaded before stopping). Narrow the query or raise maxPages.`
     )
   }
 
