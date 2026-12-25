@@ -42,7 +42,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:verify": "pnpm build && pnpm verify:prod",
-    "verify:prod": "node scripts/verify-no-msw-in-dist.mjs",
+    "verify:prod": "node scripts/verify-no-msw-in-dist.mjs && node scripts/verify-prod-env.mjs",
     "verify:prod:env": "node scripts/verify-prod-env.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
