@@ -1,8 +1,10 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import { HOME_PATH } from '@/constants/app'
+import { useAuthStore } from '@/stores/auth-store'
+import { resolveHomePath } from '@/lib/home-path'
 
 export const Route = createFileRoute('/_authenticated/')({
   beforeLoad: () => {
-    throw redirect({ to: HOME_PATH, replace: true })
+    const target = resolveHomePath(useAuthStore.getState())
+    throw redirect({ to: target as never, replace: true })
   },
 })

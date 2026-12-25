@@ -36,6 +36,7 @@ describe('Error pages', () => {
     setAppLocale(DEFAULT_LOCALE)
     useAuthStore.setState({
       menus: [],
+      permissions: [],
       isAuthenticated: false,
       logout: vi.fn().mockResolvedValue(undefined),
     })
@@ -66,6 +67,7 @@ describe('Error pages', () => {
       heading: '404',
       expectedRoute: '/dashboard',
       expectedPrimary: 'Back to Home',
+      permissions: ['dashboard.view'],
     },
     {
       label: '419',
@@ -76,7 +78,16 @@ describe('Error pages', () => {
     },
   ])(
     'renders localized $label error page and navigates from primary button',
-    async ({ Component, heading, expectedRoute, expectedPrimary }) => {
+    async ({
+      Component,
+      heading,
+      expectedRoute,
+      expectedPrimary,
+      permissions,
+    }) => {
+      if (permissions) {
+        useAuthStore.setState({ permissions })
+      }
       const screen = await render(
         <I18nextProvider i18n={i18n}>
           <Component />

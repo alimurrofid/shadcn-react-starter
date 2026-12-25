@@ -79,6 +79,7 @@ describe('route-guards', () => {
     useAuthStore.setState({
       bootstrap: vi.fn().mockResolvedValue(true),
       isAuthenticated: true,
+      permissions: ['dashboard.view'],
     })
 
     await expect(requireAuth('/products')).resolves.toBeUndefined()
@@ -87,6 +88,19 @@ describe('route-guards', () => {
       redirectIfAuthenticated('https://evil.example')
     )) as { options?: { to?: string } }
     expect(guestRedirect?.options?.to).toBe('/dashboard')
+  })
+
+  it('uses a permission-aware landing route for authenticated guest redirects', async () => {
+    useAuthStore.setState({
+      bootstrap: vi.fn().mockResolvedValue(true),
+      isAuthenticated: true,
+      permissions: ['products.view'],
+    })
+
+    const guestRedirect = (await captureRedirect(() =>
+      redirectIfAuthenticated()
+    )) as { options?: { to?: string } }
+    expect(guestRedirect?.options?.to).toBe('/products')
   })
 
   it('redirects to /403 when required permission is missing', async () => {

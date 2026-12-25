@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import type { LoginRequest } from '@/types/api'
 import { useAuthStore } from '@/stores/auth-store'
+import { resolveHomePath } from '@/lib/home-path'
 import { navigateToInternalUrl } from '@/lib/navigate'
 import { sanitizeRedirect } from '@/lib/redirect'
 import { LOGIN_PATH } from '@/constants/app'
@@ -30,7 +31,10 @@ export function useAuth() {
     async (payload: LoginRequest, redirectTo?: string) => {
       const context = await storeLogin(payload)
       toast.success(t('signIn.success'))
-      const target = sanitizeRedirect(redirectTo)
+      const fallbackHome = resolveHomePath({
+        hasPermission: (permission) => context.permissions.includes(permission),
+      })
+      const target = sanitizeRedirect(redirectTo, fallbackHome)
       await navigateToInternalUrl(navigate, target, { replace: true })
       return context
     },
@@ -39,11 +43,25 @@ export function useAuth() {
 
   const logout = useCallback(
     async (redirectCurrentHref?: string) => {
-      await storeLogout()
-      toast.success(t('logout.success'))
+      // Capture fallback before logout clears permissions and menus.
+      const fallbackHome = resolveHomePath(useAuthStore.getState())
       const safeRedirect = redirectCurrentHref
-        ? sanitizeRedirect(redirectCurrentHref)
+        ? sanitizeRedirect(redirectCurrentHref, fallbackHome)
         : undefined
+
+      let logoutFailed = false
+      try {
+        await storeLogout()
+      } catch {
+        logoutFailed = true
+      }
+
+      if (logoutFailed) {
+        toast.warning(t('logout.partialWarning'))
+      } else {
+        toast.success(t('logout.success'))
+      }
+
       await navigate({
         to: LOGIN_PATH,
         search: safeRedirect ? { redirect: safeRedirect } : undefined,

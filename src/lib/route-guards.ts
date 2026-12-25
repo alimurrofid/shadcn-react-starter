@@ -1,5 +1,6 @@
 import { redirect } from '@tanstack/react-router'
 import { useAuthStore } from '@/stores/auth-store'
+import { resolveHomePath } from '@/lib/home-path'
 import { sanitizeRedirect } from '@/lib/redirect'
 import { FORBIDDEN_PATH, LOGIN_PATH } from '@/constants/app'
 
@@ -45,7 +46,8 @@ export async function redirectIfAuthenticated(
   await useAuthStore.getState().bootstrap()
   if (!useAuthStore.getState().isAuthenticated) return
 
-  throwRedirectTarget(sanitizeRedirect(redirectTo))
+  const fallbackHome = resolveHomePath(useAuthStore.getState())
+  throwRedirectTarget(sanitizeRedirect(redirectTo, fallbackHome))
 }
 
 /**

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { useAuthStore } from '@/stores/auth-store'
+import { HOME_FALLBACK_PATH, resolveHomePath } from '@/lib/home-path'
 import { flattenNavTree } from '@/lib/menu-tree'
 import { navigateToInternalUrl } from '@/lib/navigate'
 import { isSafeInternalPath } from '@/lib/redirect'
@@ -16,8 +17,6 @@ interface ErrorPageProps {
   minimal?: boolean
 }
 
-const PROFILE_FALLBACK_PATH = '/settings/profile'
-
 export function ErrorPage({
   code,
   className,
@@ -28,8 +27,10 @@ export function ErrorPage({
   const { t } = useTranslation(['errors', 'common'])
   const menus = useAuthStore((state) => state.menus)
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+  const hasPermission = useAuthStore((state) => state.hasPermission)
   const logout = useAuthStore((state) => state.logout)
 
+  const homePath = resolveHomePath({ hasPermission })
   const firstAllowedRoute =
     code === '403'
       ? (flattenNavTree(menus).find(
@@ -37,14 +38,14 @@ export function ErrorPage({
         )?.url ?? null)
       : null
 
-  const forbiddenTarget = firstAllowedRoute ?? PROFILE_FALLBACK_PATH
+  const forbiddenTarget = firstAllowedRoute ?? homePath
   const primaryLabel =
     code === '403'
-      ? firstAllowedRoute === HOME_PATH
+      ? forbiddenTarget === HOME_PATH
         ? t('errors:pages.403.primaryAction')
-        : firstAllowedRoute
-          ? t('errors:pages.403.openAllowed')
-          : t('errors:pages.403.openProfile')
+        : forbiddenTarget === HOME_FALLBACK_PATH
+          ? t('errors:pages.403.openProfile')
+          : t('errors:pages.403.openAllowed')
       : t(`errors:pages.${code}.primaryAction`)
 
   const handlePrimaryAction = () => {
@@ -60,21 +61,23 @@ export function ErrorPage({
       window.location.reload()
       return
     }
-    void navigate({ to: HOME_PATH })
+    void navigateToInternalUrl(navigate, homePath)
   }
 
   const handleSecondaryAction = () => {
     if (code === '500') {
-      void navigate({ to: HOME_PATH })
+      void navigateToInternalUrl(navigate, homePath)
       return
     }
     history.go(-1)
   }
 
   const handleSignOut = () => {
-    void logout().finally(() => {
-      void navigate({ to: LOGIN_PATH, replace: true })
-    })
+    void logout()
+      .catch(() => undefined)
+      .finally(() => {
+        void navigate({ to: LOGIN_PATH, replace: true })
+      })
   }
 
   return (
