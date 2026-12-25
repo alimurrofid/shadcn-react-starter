@@ -4648,7 +4648,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description User updated. */
+            /** @description User updated. Unchanged inactive role assignments are preserved; newly added roles must be active. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7379,7 +7379,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Replaces all permissions assigned to the role. */
+            /** @description Replaces all permissions assigned to the role. Unchanged inactive assignments are preserved; newly added permissions must be active. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -7793,7 +7793,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Replaces all roles and direct permissions assigned to the user. */
+            /** @description Replaces all roles and direct permissions assigned to the user. Unchanged inactive assignments are preserved; newly added roles and permissions must be active. */
             200: {
                 headers: {
                     [name: string]: unknown;
