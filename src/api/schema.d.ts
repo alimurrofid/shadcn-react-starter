@@ -372,6 +372,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/role-permissions/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List role permissions (paginated) */
+        get: operations["rolePermissions.listPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/role-permissions": {
         parameters: {
             query?: never;
@@ -1050,6 +1067,17 @@ export interface components {
             permissions_count: number;
             /** @example 1 */
             users_count: number;
+        };
+        RolePermissionSummaryListEnvelope: {
+            /**
+             * @example true
+             * @constant
+             */
+            success: true;
+            /** @example OK */
+            message: string;
+            data: components["schemas"]["RolePermissionSummary"][];
+            meta: components["schemas"]["PaginationMeta"];
         };
         RolePermissionListEnvelope: {
             /**
@@ -2710,7 +2738,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -3844,7 +3872,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -5060,7 +5088,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -6229,7 +6257,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
                 filters?: string;
             };
             header?: never;
@@ -7189,6 +7217,197 @@ export interface operations {
             };
         };
     };
+    "rolePermissions.listPage": {
+        parameters: {
+            query?: {
+                /** @description Page number (starting at 1). */
+                page?: number;
+                /** @description Number of rows per page. */
+                per_page?: 10 | 20 | 50 | 100;
+                /** @description Free-text search keyword across searchable columns. */
+                search?: string;
+                /** @description Sort column name (must be in the resource allowlist). */
+                sort?: string;
+                /** @description Sort direction. */
+                dir?: "asc" | "desc";
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
+                filters?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated list of roles with assigned permission summaries, with server-side search, filters, and sorting. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": true,
+                     *       "message": "Fetched successfully.",
+                     *       "data": [
+                     *         {
+                     *           "m_roles_id": 2,
+                     *           "code": "admin",
+                     *           "name": "Admin",
+                     *           "is_active": true,
+                     *           "is_super_admin": false,
+                     *           "permission_ids": [
+                     *             1,
+                     *             2
+                     *           ],
+                     *           "permissions_count": 2,
+                     *           "users_count": 1
+                     *         }
+                     *       ],
+                     *       "meta": {
+                     *         "current_page": 1,
+                     *         "last_page": 10,
+                     *         "per_page": 10,
+                     *         "total": 100
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["RolePermissionSummaryListEnvelope"];
+                };
+            };
+            /** @description Malformed request (invalid JSON). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Invalid request format.",
+                     *       "code": "VALIDATION_ERROR",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthenticated or invalid session/token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Unauthenticated.",
+                     *       "code": "UNAUTHENTICATED",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing permission, invalid CSRF token, or rejected by business rule. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "You do not have permission to perform this action.",
+                     *       "code": "FORBIDDEN",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request payload exceeds the allowed limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Request payload is too large.",
+                     *       "code": "PAYLOAD_TOO_LARGE",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Validation failed.",
+                     *       "code": "VALIDATION_ERROR",
+                     *       "errors": {
+                     *         "name": [
+                     *           "name must be a string"
+                     *         ]
+                     *       },
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "Too many requests. Please try again later.",
+                     *       "code": "RATE_LIMITED",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal server error (generic message, no stack trace). */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "success": false,
+                     *       "message": "An internal server error occurred.",
+                     *       "code": "INTERNAL_ERROR",
+                     *       "request_id": "7f3a0d1e-2b3e-4c5d-9e6f-8a9b0c1d2e3f",
+                     *       "timestamp": "2026-01-01T00:00:00.000Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     "rolePermissions.list": {
         parameters: {
             query?: never;
@@ -7592,7 +7811,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort direction. */
                 dir?: "asc" | "desc";
-                /** @description JSON array of column filters: [{"id":"field","value":...}] (max 8 KB). */
+                /** @description JSON array of column filters, e.g. [{"id":"field","value":"text"}] or [{"id":"field","value":{"operator":"equals","value":"text"}}]. Supported operators: contains, startsWith, endsWith, equals, notEquals, in, notIn, blank, notBlank, between (from/to), gt, gte, lt, lte (max 8 KB). */
                 filters?: string;
             };
             header?: never;

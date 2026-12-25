@@ -17,6 +17,7 @@ import { UserAccessPage } from '../user-access'
 
 vi.mock('@/api/services/access', () => ({
   listRolePermissions: vi.fn(),
+  listRolePermissionsTable: vi.fn(),
   setRolePermissions: vi.fn(),
   listUserAccess: vi.fn(),
   setUserAccess: vi.fn(),
@@ -134,28 +135,31 @@ describe('RBAC and Menu Management pages', () => {
   })
 
   it('views and updates role permissions while locking super-admin', async () => {
-    vi.mocked(accessService.listRolePermissions).mockResolvedValue([
-      {
-        m_roles_id: 1,
-        code: 'super-admin',
-        name: 'Super Admin',
-        is_active: true,
-        is_super_admin: true,
-        permissions_count: 1,
-        users_count: 1,
-        permission_ids: [1],
-      },
-      {
-        m_roles_id: 2,
-        code: 'admin',
-        name: 'Admin',
-        is_active: true,
-        is_super_admin: false,
-        permissions_count: 1,
-        users_count: 1,
-        permission_ids: [1],
-      },
-    ])
+    vi.mocked(accessService.listRolePermissionsTable).mockResolvedValue({
+      data: [
+        {
+          m_roles_id: 1,
+          code: 'super-admin',
+          name: 'Super Admin',
+          is_active: true,
+          is_super_admin: true,
+          permissions_count: 1,
+          users_count: 1,
+          permission_ids: [1],
+        },
+        {
+          m_roles_id: 2,
+          code: 'admin',
+          name: 'Admin',
+          is_active: true,
+          is_super_admin: false,
+          permissions_count: 1,
+          users_count: 1,
+          permission_ids: [1],
+        },
+      ],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 2 },
+    })
     vi.mocked(permissionsService.listAllPermissions).mockResolvedValue(
       samplePermissions
     )
@@ -197,6 +201,56 @@ describe('RBAC and Menu Management pages', () => {
     await vi.waitFor(() =>
       expect(accessService.setRolePermissions).toHaveBeenCalledWith(2, [1, 2])
     )
+  })
+
+  it('keeps the default role name sort neutral and always offers Clear Sorting', async () => {
+    vi.mocked(accessService.listRolePermissionsTable).mockResolvedValue({
+      data: [
+        {
+          m_roles_id: 2,
+          code: 'admin',
+          name: 'Admin',
+          is_active: true,
+          is_super_admin: false,
+          permissions_count: 1,
+          users_count: 1,
+          permission_ids: [1],
+        },
+      ],
+      meta: { current_page: 1, last_page: 1, per_page: 10, total: 1 },
+    })
+    vi.mocked(permissionsService.listAllPermissions).mockResolvedValue(
+      samplePermissions
+    )
+
+    await renderWithProviders(<RolePermissionsPage />)
+
+    await expect
+      .element(page.getByText('Admin', { exact: true }))
+      .toBeInTheDocument()
+
+    const roleNameOptions = page.getByRole('button', {
+      name: 'Column options for Role Name',
+    })
+    expect(
+      roleNameOptions.element().querySelector('.lucide-chevrons-up-down')
+    ).not.toBeNull()
+    expect(
+      roleNameOptions.element().querySelector('.lucide-arrow-up')
+    ).toBeNull()
+    expect(
+      roleNameOptions.element().querySelector('.lucide-arrow-down')
+    ).toBeNull()
+
+    await userEvent.click(roleNameOptions)
+    await expect
+      .element(page.getByRole('menuitem', { name: 'Clear Sorting' }))
+      .toBeInTheDocument()
+
+    await userEvent.click(page.getByRole('menuitem', { name: 'Clear Sorting' }))
+    await expect
+      .element(page.getByRole('menuitem', { name: 'Clear Sorting' }))
+      .not.toBeInTheDocument()
   })
 
   it('updates user direct permissions with grouped checkboxes from UserAccessPage dialog', async () => {

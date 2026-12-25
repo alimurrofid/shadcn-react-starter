@@ -34,6 +34,8 @@ export const queryKeys = {
   },
   rolePermissions: {
     all: ['role-permissions'] as const,
+    list: (params: Partial<DataTableQuery> = {}) =>
+      ['role-permissions', 'list', params] as const,
   },
   userAccess: {
     all: ['user-access'] as const,

@@ -721,6 +721,12 @@ export const handlers = [
     return envelope({ deleted })
   }),
 
+  http.get(`${API}/role-permissions/list`, ({ request }) => {
+    const rows = roles.map(rolePermissionSummary)
+    const result = paginate(rows, request, ['code', 'name'])
+    return listEnvelope(result.data, result.meta)
+  }),
+
   http.get(`${API}/role-permissions`, () =>
     envelope(roles.map(rolePermissionSummary))
   ),

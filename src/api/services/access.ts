@@ -36,6 +36,22 @@ export async function setRolePermissions(
   return unwrap(result).data
 }
 
+export async function listRolePermissionsTable(
+  query: DataTableQuery,
+  signal?: AbortSignal
+): Promise<{ data: RolePermissionSummary[]; meta: PaginationMeta }> {
+  const result = await api.GET('/role-permissions/list', {
+    params: { query: buildDataTableQueryParams(query) },
+    signal,
+  })
+  const envelope = unwrap(result)
+
+  return {
+    data: envelope.data,
+    meta: envelope.meta,
+  }
+}
+
 export async function listUserAccess(
   query: DataTableQuery,
   signal?: AbortSignal
