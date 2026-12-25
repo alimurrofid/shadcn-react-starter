@@ -1,4 +1,6 @@
-export const DEFAULT_FORMAT_LOCALE = 'id-ID' as const
+import { resolveFormatLocale } from './locale'
+
+export { DEFAULT_FORMAT_LOCALE } from './locale'
 export const DEFAULT_TIMEZONE = 'Asia/Jakarta' as const
 
 interface DateFormatOptions {
@@ -22,7 +24,7 @@ export function formatDate(
   options: DateFormatOptions = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     timeZone = DEFAULT_TIMEZONE,
     fallback = '-',
     dateStyle = 'medium',
@@ -42,7 +44,7 @@ export function formatDateTime(
   options: DateFormatOptions = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     timeZone = DEFAULT_TIMEZONE,
     fallback = '-',
     dateStyle = 'medium',
@@ -64,7 +66,7 @@ export function formatRelativeTime(
   options: { locale?: string; fallback?: string; now?: Date } = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     fallback = '-',
     now = new Date(),
   } = options

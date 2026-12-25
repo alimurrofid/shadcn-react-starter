@@ -1,4 +1,4 @@
-import { DEFAULT_FORMAT_LOCALE } from './date'
+import { resolveFormatLocale } from './locale'
 
 export const DEFAULT_CURRENCY = 'IDR' as const
 
@@ -26,7 +26,7 @@ export function formatNumber(
   options: NumberFormatOptions = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     fallback = '-',
     minimumFractionDigits,
     maximumFractionDigits,
@@ -46,7 +46,7 @@ export function formatCurrency(
   options: CurrencyFormatOptions = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     currency = DEFAULT_CURRENCY,
     fallback = '-',
     minimumFractionDigits = 0,
@@ -69,7 +69,7 @@ export function formatPercent(
   options: NumberFormatOptions = {}
 ): string {
   const {
-    locale = DEFAULT_FORMAT_LOCALE,
+    locale = resolveFormatLocale(),
     fallback = '-',
     minimumFractionDigits = 0,
     maximumFractionDigits = 1,
