@@ -143,8 +143,8 @@ function paginate<T extends object>(
   }
 
   const total = filtered.length
-  const lastPage = Math.max(1, Math.ceil(total / perPage))
-  const safePage = Math.min(page, lastPage)
+  const lastPage = Math.ceil(total / perPage)
+  const safePage = lastPage === 0 ? 1 : Math.min(page, lastPage)
   const start = (safePage - 1) * perPage
 
   return {

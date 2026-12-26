@@ -515,7 +515,7 @@ describe('RBAC and Menu Management pages', () => {
     })
     vi.mocked(accessService.listUserAccess).mockResolvedValue({
       data: [],
-      meta: { current_page: 1, last_page: 1, per_page: 10, total: 0 },
+      meta: { current_page: 1, last_page: 0, per_page: 10, total: 0 },
     })
 
     const unpermitted = await renderWithProviders(<UserAccessPage />)
