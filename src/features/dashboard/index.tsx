@@ -290,26 +290,26 @@ export function Dashboard() {
               </Card>
             </div>
 
-            <div className='grid gap-4 lg:grid-cols-7'>
-              <Card className='lg:col-span-4'>
-                <CardHeader>
+            <div className='grid gap-4 @4xl/content:grid-cols-7'>
+              <Card className='min-w-0 @4xl/content:col-span-4'>
+                <CardHeader className='px-4 sm:px-6'>
                   <CardTitle className='flex items-center gap-2 text-base'>
-                    <BarChart3 className='size-4 text-primary' />
+                    <BarChart3 className='size-4 shrink-0 text-primary' />
                     {t('dashboard:chart.title')}
                   </CardTitle>
                   <CardDescription>
                     {t('dashboard:chart.description')}
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className='px-4 sm:px-6'>
                   <Suspense fallback={<Skeleton className='h-72 w-full' />}>
                     <DashboardChart data={chartData} config={chartConfig} />
                   </Suspense>
                 </CardContent>
               </Card>
 
-              <Card className='lg:col-span-3'>
-                <CardHeader>
+              <Card className='min-w-0 @4xl/content:col-span-3'>
+                <CardHeader className='px-4 sm:px-6'>
                   <CardTitle className='text-base'>
                     {t('dashboard:overview.title')}
                   </CardTitle>
@@ -317,7 +317,7 @@ export function Dashboard() {
                     {t('dashboard:overview.description')}
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className='px-4 sm:px-6'>
                   <div className='divide-y text-sm'>
                     {chartData.map((row) => {
                       const hasActiveCount = row.active !== undefined
@@ -328,16 +328,21 @@ export function Dashboard() {
                       return (
                         <div
                           key={row.module}
-                          className='flex items-center justify-between py-2.5'
+                          className='flex items-center justify-between gap-3 py-2.5'
                         >
-                          <span className='font-medium'>{row.module}</span>
-                          <div className='flex items-center gap-4 text-muted-foreground tabular-nums'>
-                            <span>
+                          <span
+                            className='min-w-0 truncate font-medium'
+                            title={row.module}
+                          >
+                            {row.module}
+                          </span>
+                          <div className='flex shrink-0 items-center gap-3 text-muted-foreground tabular-nums sm:gap-4'>
+                            <span className='whitespace-nowrap'>
                               {hasActiveCount
                                 ? `${formatNumber(row.active)} / ${formatNumber(row.total)}`
                                 : formatNumber(row.total)}
                             </span>
-                            <span className='w-12 text-right font-semibold text-foreground'>
+                            <span className='min-w-14 text-right font-semibold whitespace-nowrap text-foreground'>
                               {hasActiveCount ? formatPercent(ratio) : '—'}
                             </span>
                           </div>
