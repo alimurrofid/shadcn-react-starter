@@ -7,11 +7,11 @@
     "usersTitle": "Total Pengguna",
     "usersActive": "{{count}} pengguna aktif",
     "rolesTitle": "Total Role",
-    "rolesHint": "Peran kontrol akses terdaftar",
+    "rolesActive": "{{count}} role aktif",
     "permissionsTitle": "Total Permission",
-    "permissionsHint": "Izin granular aktif dalam sistem",
+    "permissionsActive": "{{count}} permission aktif",
     "menusTitle": "Total Menu",
-    "menusHint": "Node navigasi terkonfigurasi"
+    "menusActive": "{{count}} menu aktif"
   },
   "chart": {
     "title": "Distribusi Sumber Daya",
@@ -21,11 +21,7 @@
   },
   "overview": {
     "title": "Ringkasan Modul",
-    "description": "Status ketersediaan data utama pada workspace ini.",
-    "module": "Modul",
-    "total": "Total",
-    "active": "Aktif",
-    "ratio": "Rasio Aktif"
+    "description": "Status ketersediaan data utama pada workspace ini."
   },
   "empty": {
     "title": "Belum Ada Data Ringkasan",

@@ -86,14 +86,17 @@ export function Dashboard() {
       {
         module: t('common:nav.roles'),
         total: summary.roles.total,
+        active: summary.roles.active,
       },
       {
         module: t('common:nav.permissions'),
         total: summary.permissions.total,
+        active: summary.permissions.active,
       },
       {
         module: t('common:nav.menus'),
         total: summary.menus.total,
+        active: summary.menus.active,
       },
     ]
   }, [summary, t])
@@ -213,7 +216,7 @@ export function Dashboard() {
                   </div>
                   <p className='text-xs text-muted-foreground'>
                     {t('dashboard:kpi.productsActive', {
-                      count: summary.products.active,
+                      count: formatNumber(summary.products.active),
                     })}
                   </p>
                 </CardContent>
@@ -232,7 +235,7 @@ export function Dashboard() {
                   </div>
                   <p className='text-xs text-muted-foreground'>
                     {t('dashboard:kpi.usersActive', {
-                      count: summary.users.active,
+                      count: formatNumber(summary.users.active),
                     })}
                   </p>
                 </CardContent>
@@ -250,7 +253,9 @@ export function Dashboard() {
                     {formatNumber(summary.roles.total)}
                   </div>
                   <p className='text-xs text-muted-foreground'>
-                    {t('dashboard:kpi.rolesHint')}
+                    {t('dashboard:kpi.rolesActive', {
+                      count: formatNumber(summary.roles.active),
+                    })}
                   </p>
                 </CardContent>
               </Card>
@@ -267,7 +272,9 @@ export function Dashboard() {
                     {formatNumber(summary.permissions.total)}
                   </div>
                   <p className='text-xs text-muted-foreground'>
-                    {t('dashboard:kpi.permissionsHint')}
+                    {t('dashboard:kpi.permissionsActive', {
+                      count: formatNumber(summary.permissions.active),
+                    })}
                   </p>
                 </CardContent>
               </Card>
@@ -284,7 +291,9 @@ export function Dashboard() {
                     {formatNumber(summary.menus.total)}
                   </div>
                   <p className='text-xs text-muted-foreground'>
-                    {t('dashboard:kpi.menusHint')}
+                    {t('dashboard:kpi.menusActive', {
+                      count: formatNumber(summary.menus.active),
+                    })}
                   </p>
                 </CardContent>
               </Card>
@@ -320,11 +329,7 @@ export function Dashboard() {
                 <CardContent className='px-4 sm:px-6'>
                   <div className='divide-y text-sm'>
                     {chartData.map((row) => {
-                      const hasActiveCount = row.active !== undefined
-                      const ratio =
-                        hasActiveCount && row.total > 0
-                          ? row.active / row.total
-                          : 0
+                      const ratio = row.total > 0 ? row.active / row.total : 0
                       return (
                         <div
                           key={row.module}
@@ -338,12 +343,10 @@ export function Dashboard() {
                           </span>
                           <div className='flex shrink-0 items-center gap-3 text-muted-foreground tabular-nums sm:gap-4'>
                             <span className='whitespace-nowrap'>
-                              {hasActiveCount
-                                ? `${formatNumber(row.active)} / ${formatNumber(row.total)}`
-                                : formatNumber(row.total)}
+                              {`${formatNumber(row.active)} / ${formatNumber(row.total)}`}
                             </span>
                             <span className='min-w-14 text-right font-semibold whitespace-nowrap text-foreground'>
-                              {hasActiveCount ? formatPercent(ratio) : '—'}
+                              {formatPercent(ratio)}
                             </span>
                           </div>
                         </div>

@@ -13,9 +13,9 @@ vi.mock('@/api/client', () => ({
 const summary: DashboardSummary = {
   products: { total: 30, active: 22 },
   users: { total: 3, active: 3 },
-  roles: { total: 3 },
-  permissions: { total: 25 },
-  menus: { total: 9 },
+  roles: { total: 3, active: 2 },
+  permissions: { total: 25, active: 20 },
+  menus: { total: 9, active: 7 },
 }
 
 describe('dashboard service', () => {

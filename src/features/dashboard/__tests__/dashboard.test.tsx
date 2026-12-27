@@ -55,9 +55,9 @@ describe('Dashboard page', () => {
       .mockResolvedValueOnce({
         products: { total: 30, active: 25 },
         users: { total: 3, active: 3 },
-        roles: { total: 3 },
-        permissions: { total: 25 },
-        menus: { total: 9 },
+        roles: { total: 3, active: 2 },
+        permissions: { total: 25, active: 20 },
+        menus: { total: 9, active: 7 },
       })
 
     await render(
@@ -77,17 +77,23 @@ describe('Dashboard page', () => {
       .element(page.getByText('25 active products'))
       .toBeInTheDocument()
     await expect.element(page.getByText('3 active users')).toBeInTheDocument()
-    await expect.element(page.getByText('25 / 25')).not.toBeInTheDocument()
-    await expect.element(page.getByText('9 / 9')).not.toBeInTheDocument()
+    await expect.element(page.getByText('2 active roles')).toBeInTheDocument()
+    await expect
+      .element(page.getByText('20 active permissions'))
+      .toBeInTheDocument()
+    await expect.element(page.getByText('7 active menus')).toBeInTheDocument()
+    await expect.element(page.getByText('25 / 30')).toBeInTheDocument()
+    await expect.element(page.getByText('2 / 3')).toBeInTheDocument()
+    await expect.element(page.getByText('7 / 9')).toBeInTheDocument()
   })
 
   it('stacks chart and module summary by container width and avoids overflow', async () => {
     vi.mocked(dashboardService.getDashboardSummary).mockResolvedValueOnce({
       products: { total: 30, active: 25 },
       users: { total: 3, active: 3 },
-      roles: { total: 3 },
-      permissions: { total: 25 },
-      menus: { total: 9 },
+      roles: { total: 3, active: 2 },
+      permissions: { total: 25, active: 20 },
+      menus: { total: 9, active: 7 },
     })
 
     await page.viewport(375, 812)
@@ -198,6 +204,135 @@ describe('Dashboard page', () => {
         )
       })
       .toBe(true)
+
+    await page.viewport(1280, 720)
+  })
+
+  it('shows tooltip on desktop hover and toggles it with touch taps, closing when tapping outside', async () => {
+    vi.mocked(dashboardService.getDashboardSummary).mockResolvedValueOnce({
+      products: { total: 30, active: 25 },
+      users: { total: 3, active: 3 },
+      roles: { total: 3, active: 2 },
+      permissions: { total: 25, active: 20 },
+      menus: { total: 9, active: 7 },
+    })
+
+    await page.viewport(1024, 768)
+    await render(
+      <div className='@container/content w-full min-w-0'>
+        <I18nextProvider i18n={i18n}>
+          <QueryClientProvider client={createTestClient()}>
+            <Dashboard />
+          </QueryClientProvider>
+        </I18nextProvider>
+      </div>
+    )
+
+    await expect
+      .poll(() => {
+        const bar = document.querySelector('.recharts-bar-rectangle')
+        const wrapper = document.querySelector('[data-chart-wrapper]')
+        if (!bar || !wrapper) return null
+        const rect = bar.getBoundingClientRect()
+        return {
+          barCount: document.querySelectorAll('.recharts-bar-rectangle').length,
+          width: rect.width,
+          height: rect.height,
+        }
+      })
+      .toMatchObject({ barCount: 10 })
+    await expect
+      .poll(
+        () =>
+          document
+            .querySelector('.recharts-bar-rectangle')
+            ?.getBoundingClientRect().width
+      )
+      .toBeGreaterThan(0)
+
+    const wrapper = document.querySelector(
+      '[data-chart-wrapper]'
+    ) as HTMLElement
+    const firstBarRect = document
+      .querySelector('.recharts-bar-rectangle')
+      ?.getBoundingClientRect()
+    const x = firstBarRect!.left + firstBarRect!.width / 2
+    const y = firstBarRect!.top + firstBarRect!.height / 2
+
+    wrapper.dispatchEvent(
+      new PointerEvent('pointermove', {
+        bubbles: true,
+        pointerType: 'mouse',
+        clientX: x,
+        clientY: y,
+      })
+    )
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]')?.textContent)
+      .toContain('Products')
+    await expect
+      .poll(() =>
+        document.querySelector('[data-chart-hover-box]')?.getAttribute('style')
+      )
+      .toContain('width')
+
+    wrapper.dispatchEvent(
+      new PointerEvent('pointerout', {
+        bubbles: true,
+        pointerType: 'mouse',
+        relatedTarget: document.body,
+      })
+    )
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]'))
+      .toBeNull()
+
+    const tap = () => {
+      wrapper.dispatchEvent(
+        new PointerEvent('pointerdown', {
+          bubbles: true,
+          pointerType: 'touch',
+          pointerId: 1,
+          clientX: x,
+          clientY: y,
+        })
+      )
+      wrapper.dispatchEvent(
+        new PointerEvent('pointerup', {
+          bubbles: true,
+          pointerType: 'touch',
+          pointerId: 1,
+          clientX: x,
+          clientY: y,
+        })
+      )
+    }
+
+    tap()
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]')?.textContent)
+      .toContain('Products')
+    tap()
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]'))
+      .toBeNull()
+    tap()
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]')?.textContent)
+      .toContain('Products')
+
+    document.body.dispatchEvent(
+      new PointerEvent('pointerdown', {
+        bubbles: true,
+        pointerType: 'touch',
+        pointerId: 2,
+        clientX: 1,
+        clientY: 1,
+      })
+    )
+    await expect
+      .poll(() => document.querySelector('[data-chart-tooltip]'))
+      .toBeNull()
 
     await page.viewport(1280, 720)
   })

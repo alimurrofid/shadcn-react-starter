@@ -1228,30 +1228,17 @@ export interface components {
             items: components["schemas"]["ReorderItemDto"][];
         };
         DashboardSummary: {
-            products: {
-                /** @example 100 */
-                total: number;
-                /** @example 90 */
-                active: number;
-            };
-            users: {
-                /** @example 3 */
-                total: number;
-                /** @example 3 */
-                active: number;
-            };
-            roles: {
-                /** @example 3 */
-                total: number;
-            };
-            permissions: {
-                /** @example 25 */
-                total: number;
-            };
-            menus: {
-                /** @example 8 */
-                total: number;
-            };
+            products: components["schemas"]["CountActive"];
+            users: components["schemas"]["CountActive"];
+            roles: components["schemas"]["CountActive"];
+            permissions: components["schemas"]["CountActive"];
+            menus: components["schemas"]["CountActive"];
+        };
+        CountActive: {
+            /** @example 100 */
+            total: number;
+            /** @example 90 */
+            active: number;
         };
         DashboardSummaryEnvelope: {
             /**
@@ -9337,17 +9324,20 @@ export interface operations {
                      *           "active": 90
                      *         },
                      *         "users": {
-                     *           "total": 3,
-                     *           "active": 3
+                     *           "total": 100,
+                     *           "active": 90
                      *         },
                      *         "roles": {
-                     *           "total": 3
+                     *           "total": 100,
+                     *           "active": 90
                      *         },
                      *         "permissions": {
-                     *           "total": 25
+                     *           "total": 100,
+                     *           "active": 90
                      *         },
                      *         "menus": {
-                     *           "total": 8
+                     *           "total": 100,
+                     *           "active": 90
                      *         }
                      *       }
                      *     }

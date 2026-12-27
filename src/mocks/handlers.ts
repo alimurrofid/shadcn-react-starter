@@ -42,6 +42,10 @@ function envelope<T>(data: T) {
   })
 }
 
+function flattenMenus(list: MenuNode[]): MenuNode[] {
+  return list.flatMap((menu) => [menu, ...flattenMenus(menu.children)])
+}
+
 function listEnvelope<T>(data: T[], meta: PaginationMeta) {
   return HttpResponse.json({
     success: true,
@@ -360,10 +364,17 @@ export const handlers = [
         total: users.length,
         active: users.filter((user) => user.is_active).length,
       },
-      roles: { total: roles.length },
-      permissions: { total: permissions.length },
+      roles: {
+        total: roles.length,
+        active: roles.filter((role) => role.is_active).length,
+      },
+      permissions: {
+        total: permissions.length,
+        active: permissions.filter((permission) => permission.is_active).length,
+      },
       menus: {
-        total: menus.flatMap((menu) => [menu, ...menu.children]).length,
+        total: flattenMenus(menus).length,
+        active: flattenMenus(menus).filter((menu) => menu.is_active).length,
       },
     })
   ),

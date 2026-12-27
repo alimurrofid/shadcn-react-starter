@@ -8794,17 +8794,20 @@
                       "active": 90
                     },
                     "users": {
-                      "total": 3,
-                      "active": 3
+                      "total": 100,
+                      "active": 90
                     },
                     "roles": {
-                      "total": 3
+                      "total": 100,
+                      "active": 90
                     },
                     "permissions": {
-                      "total": 25
+                      "total": 100,
+                      "active": 90
                     },
                     "menus": {
-                      "total": 8
+                      "total": 100,
+                      "active": 90
                     }
                   }
                 }
@@ -11239,88 +11242,19 @@
         "type": "object",
         "properties": {
           "products": {
-            "type": "object",
-            "properties": {
-              "total": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 100
-              },
-              "active": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 90
-              }
-            },
-            "required": [
-              "total",
-              "active"
-            ]
+            "$ref": "#/components/schemas/CountActive"
           },
           "users": {
-            "type": "object",
-            "properties": {
-              "total": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 3
-              },
-              "active": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 3
-              }
-            },
-            "required": [
-              "total",
-              "active"
-            ]
+            "$ref": "#/components/schemas/CountActive"
           },
           "roles": {
-            "type": "object",
-            "properties": {
-              "total": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 3
-              }
-            },
-            "required": [
-              "total"
-            ]
+            "$ref": "#/components/schemas/CountActive"
           },
           "permissions": {
-            "type": "object",
-            "properties": {
-              "total": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 25
-              }
-            },
-            "required": [
-              "total"
-            ]
+            "$ref": "#/components/schemas/CountActive"
           },
           "menus": {
-            "type": "object",
-            "properties": {
-              "total": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "example": 8
-              }
-            },
-            "required": [
-              "total"
-            ]
+            "$ref": "#/components/schemas/CountActive"
           }
         },
         "required": [
@@ -11329,6 +11263,27 @@
           "roles",
           "permissions",
           "menus"
+        ]
+      },
+      "CountActive": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "example": 100
+          },
+          "active": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "example": 90
+          }
+        },
+        "required": [
+          "total",
+          "active"
         ]
       },
       "DashboardSummaryEnvelope": {

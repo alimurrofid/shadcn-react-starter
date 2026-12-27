@@ -257,9 +257,9 @@ describe('api client', () => {
           data: {
             products: { total: 1, active: 1 },
             users: { total: 1, active: 1 },
-            roles: { total: 1 },
-            permissions: { total: 1 },
-            menus: { total: 1 },
+            roles: { total: 1, active: 1 },
+            permissions: { total: 1, active: 1 },
+            menus: { total: 1, active: 1 },
           },
         })
       }
@@ -432,9 +432,9 @@ describe('api client', () => {
           data: {
             products: { total: 1, active: 1 },
             users: { total: 1, active: 1 },
-            roles: { total: 1 },
-            permissions: { total: 1 },
-            menus: { total: 1 },
+            roles: { total: 1, active: 1 },
+            permissions: { total: 1, active: 1 },
+            menus: { total: 1, active: 1 },
           },
         })
       }

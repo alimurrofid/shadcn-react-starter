@@ -7,11 +7,11 @@
     "usersTitle": "Total Users",
     "usersActive": "{{count}} active users",
     "rolesTitle": "Total Roles",
-    "rolesHint": "Registered RBAC role definitions",
+    "rolesActive": "{{count}} active roles",
     "permissionsTitle": "Total Permissions",
-    "permissionsHint": "Granular system permissions",
+    "permissionsActive": "{{count}} active permissions",
     "menusTitle": "Total Menus",
-    "menusHint": "Configured navigation nodes"
+    "menusActive": "{{count}} active menus"
   },
   "chart": {
     "title": "Resource Distribution",
@@ -21,11 +21,7 @@
   },
   "overview": {
     "title": "Module Summary",
-    "description": "Availability summary across resources in this workspace.",
-    "module": "Module",
-    "total": "Total",
-    "active": "Active",
-    "ratio": "Active Ratio"
+    "description": "Availability summary across resources in this workspace."
   },
   "empty": {
     "title": "No Summary Data",
